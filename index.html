@@ -85,8 +85,8 @@
   <!-- READ-ONLY BANNER FOR MEMBERS -->
   <div id="readOnlyBanner" style="display:none;" class="bg-amber-950/90 border-b border-amber-500/40 px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-amber-200 sticky top-[61px] z-20">
     <div class="flex items-center gap-1.5 min-w-0">
-      <span>👀</span>
-      <span id="t_readOnlyNotice" class="font-bold truncate">အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) - ပြင်ဆင်/ဖျက်သိမ်းခွင့် မရှိပါ</span>
+      <span>☁️</span>
+      <span id="t_readOnlyNotice" class="font-bold truncate">အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) • Cloud Auto-Sync</span>
     </div>
     <button type="button" onclick="openAdminLoginFromReadOnly()" id="t_adminLoginQuickBtn" class="shrink-0 px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-lg text-[10px] cursor-pointer">
       🔐 Admin
@@ -162,7 +162,7 @@
           <span>👀</span>
           <span>အဖွဲ့ဝင် စာရင်းကြည့်ရန် (Read-Only)</span>
         </button>
-        <p class="text-[10px] text-slate-500">🔒 Secure Ledger & Savings Management</p>
+        <p class="text-[10px] text-slate-500">☁️ Real-Time Cloud Sync • tz-gpro</p>
       </div>
     </div>
   </div>
@@ -177,6 +177,8 @@
       </div>
     </div>
     <div class="flex items-center space-x-1.5 shrink-0">
+      <span id="cloudSyncBadge" title="Cloud Status" class="px-1.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">☁️</span>
+
       <!-- Language Selector Dropdown -->
       <select id="langSelector" onchange="changeLanguage(this.value)" class="px-2 py-1.5 text-xs font-bold bg-darkBg border border-slate-700 text-amber-400 rounded-xl cursor-pointer shrink-0">
         <option value="my">🇲🇲 မြန်မာ</option>
@@ -750,7 +752,133 @@
     </div>
   </div>
 
-  <!-- APPLICATION SCRIPT -->
+  <!-- FIREBASE FIRESTORE REAL-TIME SYNC & APPLICATION SCRIPT -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBj_BMmxDvySTieC_w8siQxmYw0zT05Cm8",
+      authDomain: "tz-gpro.firebaseapp.com",
+      projectId: "tz-gpro",
+      storageBucket: "tz-gpro.firebasestorage.app",
+      messagingSenderId: "940824176229",
+      appId: "1:940824176229:web:18725ea1a3fc589dbbc88c",
+      measurementId: "G-9LMG5H0ZZZ"
+    };
+
+    let db = null;
+    let ledgerDocRef = null;
+    let isApplyingRemoteSync = false;
+    let hasInitialCloudSnapshot = false;
+
+    function updateCloudBadge(status) {
+      const badge = document.getElementById('cloudSyncBadge');
+      if (!badge) return;
+      if (status === 'live') {
+        badge.innerText = '☁️ Live';
+        badge.className = 'px-1.5 py-1 rounded-lg bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold';
+      } else if (status === 'syncing') {
+        badge.innerText = '🔄 Sync';
+        badge.className = 'px-1.5 py-1 rounded-lg bg-amber-950/90 border border-amber-500/40 text-amber-300 text-[10px] font-bold';
+      } else {
+        badge.innerText = '☁️ Local';
+        badge.className = 'px-1.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 text-[10px] font-bold';
+      }
+    }
+
+    function buildLedgerPayload() {
+      return {
+        members: window.members,
+        monthlyHistory: window.monthlyHistory,
+        manualTotalSavings: window.manualTotalSavings,
+        savedTeamName: window.savedTeamName,
+        currentUsername: window.currentUsername,
+        currentPassword: window.currentPassword,
+        activityLogs: window.activityLogs,
+        updatedAt: Date.now()
+      };
+    }
+
+    window.pushStateToCloud = async function() {
+      if (!ledgerDocRef || isApplyingRemoteSync) return;
+      try {
+        updateCloudBadge('syncing');
+        await setDoc(ledgerDocRef, buildLedgerPayload(), { merge: true });
+        updateCloudBadge('live');
+      } catch (err) {
+        console.warn('Firestore write skipped/failed:', err);
+        updateCloudBadge('local');
+      }
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      ledgerDocRef = doc(db, 'tz_gpro_ledger', 'main_state');
+
+      onSnapshot(ledgerDocRef, (snap) => {
+        if (!snap.exists()) {
+          if (!hasInitialCloudSnapshot && window.isAdminAuthenticated) {
+            hasInitialCloudSnapshot = true;
+            window.pushStateToCloud();
+          }
+          updateCloudBadge('live');
+          return;
+        }
+        const data = snap.data() || {};
+        isApplyingRemoteSync = true;
+        hasInitialCloudSnapshot = true;
+
+        if (Array.isArray(data.members)) {
+          window.members = data.members;
+          localStorage.setItem('app_members', JSON.stringify(window.members));
+        }
+        if (Array.isArray(data.monthlyHistory)) {
+          window.monthlyHistory = data.monthlyHistory;
+          localStorage.setItem('app_monthly_history', JSON.stringify(window.monthlyHistory));
+        }
+        if (Array.isArray(data.activityLogs)) {
+          window.activityLogs = data.activityLogs;
+          localStorage.setItem('app_activity_logs', JSON.stringify(window.activityLogs));
+        }
+        if (typeof data.manualTotalSavings === 'number') {
+          window.manualTotalSavings = data.manualTotalSavings;
+          localStorage.setItem('app_manual_savings', window.manualTotalSavings);
+        }
+        if (typeof data.savedTeamName === 'string' && data.savedTeamName.trim()) {
+          window.savedTeamName = data.savedTeamName;
+          localStorage.setItem('app_team_name', window.savedTeamName);
+        }
+        if (typeof data.currentUsername === 'string' && data.currentUsername.trim()) {
+          window.currentUsername = data.currentUsername;
+          localStorage.setItem('app_username', window.currentUsername);
+        }
+        if (typeof data.currentPassword === 'string' && data.currentPassword.trim()) {
+          window.currentPassword = data.currentPassword;
+          localStorage.setItem('app_password', window.currentPassword);
+        }
+
+        if (typeof window.translateUI === 'function') window.translateUI();
+        if (typeof window.renderMembersList === 'function') {
+          const sVal = document.getElementById('searchInput') ? document.getElementById('searchInput').value : '';
+          window.renderMembersList(sVal);
+        }
+        if (typeof window.renderMonthlyHistory === 'function') window.renderMonthlyHistory();
+        if (typeof window.renderActivityLogs === 'function') window.renderActivityLogs();
+
+        isApplyingRemoteSync = false;
+        updateCloudBadge('live');
+      }, (err) => {
+        console.warn('Firestore listener error:', err);
+        updateCloudBadge('local');
+      });
+    } catch (e) {
+      console.warn('Firebase init error:', e);
+      updateCloudBadge('local');
+    }
+  </script>
+
   <script>
     function generateAppIcon() {
       try {
@@ -759,7 +887,6 @@
         canvas.height = 180;
         const ctx = canvas.getContext('2d');
 
-        // Deep navy-slate rounded background
         const bgGrad = ctx.createLinearGradient(0, 0, 180, 180);
         bgGrad.addColorStop(0, '#132038');
         bgGrad.addColorStop(1, '#080d18');
@@ -772,7 +899,6 @@
         }
         ctx.fill();
 
-        // Outer golden trust border
         ctx.strokeStyle = 'rgba(245, 158, 11, 0.75)';
         ctx.lineWidth = 5;
         ctx.beginPath();
@@ -783,7 +909,6 @@
         }
         ctx.stroke();
 
-        // Subtle inner shield / emblem glow
         const glowGrad = ctx.createRadialGradient(90, 76, 8, 90, 76, 62);
         glowGrad.addColorStop(0, 'rgba(245, 158, 11, 0.32)');
         glowGrad.addColorStop(1, 'rgba(16, 185, 129, 0)');
@@ -792,8 +917,6 @@
         ctx.arc(90, 76, 62, 0, Math.PI * 2);
         ctx.fill();
 
-        // Gold Money Bag (ရွှေအိတ်) on top
-        // Bag tie / neck
         ctx.fillStyle = '#f59e0b';
         ctx.beginPath();
         ctx.moveTo(74, 43);
@@ -803,7 +926,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Bag gathered ribbon
         ctx.strokeStyle = '#fef08a';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -811,7 +933,6 @@
         ctx.quadraticCurveTo(90, 56, 102, 52);
         ctx.stroke();
 
-        // Bag rounded body gradient
         const bagGrad = ctx.createLinearGradient(0, 52, 0, 108);
         bagGrad.addColorStop(0, '#fde68a');
         bagGrad.addColorStop(0.55, '#f59e0b');
@@ -821,20 +942,17 @@
         ctx.ellipse(90, 81, 30, 27, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Subtle bag shine highlight
         ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
         ctx.beginPath();
         ctx.ellipse(78, 72, 7, 12, -0.35, 0, Math.PI * 2);
         ctx.fill();
 
-        // Money symbol on gold bag
         ctx.fillStyle = '#0f172a';
         ctx.font = '900 22px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('$', 90, 82);
 
-        // Bottom pill badge for blue "THAN ZAW"
         ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
         ctx.lineWidth = 2;
@@ -868,27 +986,32 @@
       }
     }
 
-    let members = JSON.parse(localStorage.getItem('app_members') || JSON.stringify([
+    var members = JSON.parse(localStorage.getItem('app_members') || JSON.stringify([
       { id: 'M_1', name: 'သန်းဇော်', savings: 2800, interestShare: 0, loan: 3200, interest: 76 },
       { id: 'M_2', name: 'သန္တာ', savings: 2800, interestShare: 0, loan: 2160, interest: 43.2 },
       { id: 'M_3', name: 'ဇင်မာခိုင်', savings: 2800, interestShare: 0, loan: 4860, interest: 159 }
     ]));
-    let monthlyHistory = JSON.parse(localStorage.getItem('app_monthly_history') || '[]');
-    let manualTotalSavings = parseFloat(localStorage.getItem('app_manual_savings') || '42000');
-    let savedTeamName = localStorage.getItem('app_team_name') || 'မိသားစု စီးပွားရေး စာရင်း';
-    let currentUsername = localStorage.getItem('app_username') || 'admin';
-    let currentPassword = localStorage.getItem('app_password') || '1234';
-    let currentLang = localStorage.getItem('app_lang') || 'my';
-    let activityLogs = JSON.parse(localStorage.getItem('app_activity_logs') || '[]');
+    var monthlyHistory = JSON.parse(localStorage.getItem('app_monthly_history') || '[]');
+    var manualTotalSavings = parseFloat(localStorage.getItem('app_manual_savings') || '42000');
+    var savedTeamName = localStorage.getItem('app_team_name') || 'မိသားစု စီးပွားရေး စာရင်း';
+    var currentUsername = localStorage.getItem('app_username') || 'admin';
+    var currentPassword = localStorage.getItem('app_password') || '1234';
+    var currentLang = localStorage.getItem('app_lang') || 'my';
+    var activityLogs = JSON.parse(localStorage.getItem('app_activity_logs') || '[]');
 
-    let isAdminAuthenticated = false;
-    let isReadOnlyMode = false;
+    var isAdminAuthenticated = false;
+    var isReadOnlyMode = false;
+
+    function syncAfterLocalWrite() {
+      if (typeof window.pushStateToCloud === 'function') {
+        window.pushStateToCloud();
+      }
+    }
 
     function applyAccessRoleUI() {
       const roBanner = document.getElementById('readOnlyBanner');
       const quickGrid = document.getElementById('quickOptionsGrid');
       const quickAddCard = document.getElementById('quickAddMemberCard');
-      const quickDashCard = document.getElementById('quickDashboardCard');
       const quickMonthlyCard = document.getElementById('quickMonthlyEntryCard');
       const membersAddBtn = document.getElementById('membersAddNewBtn');
       const headerSettingsBtn = document.getElementById('headerSettingsBtn');
@@ -932,7 +1055,7 @@
       document.getElementById('menuView').style.display = 'block';
       document.getElementById('membersView').style.display = 'none';
       applyAccessRoleUI();
-      showToast('👀 အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) ဖြင့် ဝင်ရောက်ပြီးပါပြီ');
+      showToast('☁️ အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) • Live Cloud Sync');
     }
 
     function openAdminLoginFromReadOnly() {
@@ -1004,7 +1127,7 @@
         passLabel: 'Password',
         loginBtn: 'ဝင်ရောက်မည် (Login)',
         memberViewBtn: 'အဖွဲ့ဝင် စာရင်းကြည့်ရန် (Read-Only)',
-        readOnlyNotice: 'အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) - ပြင်ဆင်/ဖျက်သိမ်းခွင့် မရှိပါ',
+        readOnlyNotice: 'အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) • Cloud Auto-Sync',
         headerSubtitle: 'အဖွဲ့လိုက် စုကြေး & ချေးငွေ စနစ်',
         bannerTitle: 'အဖွဲ့လိုက် စုကြေး & ချေးငွေ အသင်း',
         bannerDesc: 'လစဉ် စုငွေစာရင်းများနှင့် ချေးငွေအတိုးများကို လွယ်ကူစွာ စီမံခန့်ခွဲပါ။',
@@ -1052,7 +1175,7 @@
         setTeamName: 'အဖွဲ့/အစည်း အမည်',
         setUsername: 'Username အသစ်',
         setPassword: 'Password အသစ်',
-        toastSaved: '✅ အချက်အလက်များကို အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ',
+        toastSaved: '✅ သိမ်းဆည်းပြီး Cloud သို့ တိုက်ရိုက်ပို့ပြီးပါပြီ',
         toastLoginOk: 'အောင်မြင်စွာ ဝင်ရောက်ပြီးပါပြီ',
         toastLoginErr: 'Username သို့မဟုတ် Password မှားယွင်းနေပါသည်။',
         toastWrongUser: '⚠️ Username မှားယွင်းနေပါသည်။ ပြန်လည်စစ်ဆေးပါ။',
@@ -1127,7 +1250,7 @@
         passLabel: 'Password',
         loginBtn: 'Login',
         memberViewBtn: 'Member View (Read-Only)',
-        readOnlyNotice: 'Member Read-Only View - Editing & deletion disabled',
+        readOnlyNotice: 'Member Read-Only • Cloud Auto-Sync',
         headerSubtitle: 'Group Savings & Loan System',
         bannerTitle: 'Group Savings & Loan Association',
         bannerDesc: 'Easily manage monthly savings and loan interests.',
@@ -1175,7 +1298,7 @@
         setTeamName: 'Team / Organization Name',
         setUsername: 'New Username',
         setPassword: 'New Password',
-        toastSaved: '✅ Information successfully saved',
+        toastSaved: '✅ Saved & synced to Cloud',
         toastLoginOk: 'Successfully logged in',
         toastLoginErr: 'Incorrect Username or Password.',
         toastWrongUser: '⚠️ Incorrect Username. Please check and try again.',
@@ -1241,498 +1364,6 @@
         delConfirmHistoryMsg: (month) => `Delete "${month}" monthly entry and reverse distributed balances?`,
         delCancelBtn: 'Cancel',
         delProceedBtn: 'Delete'
-      },
-      ms: {
-        currency: 'RM',
-        loginTitle: 'Log Masuk Sistem',
-        loginSubtitle: 'Sila masukkan Nama Pengguna & Kata Laluan',
-        userLabel: 'Nama Pengguna',
-        passLabel: 'Kata Laluan',
-        loginBtn: 'Log Masuk',
-        memberViewBtn: 'Paparan Ahli (Baca Sahaja)',
-        readOnlyNotice: 'Paparan Baca Sahaja Ahli - Suntingan & padam disekat',
-        headerSubtitle: 'Sistem Simpanan & Pinjaman Kumpulan',
-        bannerTitle: 'Persatuan Simpanan & Pinjaman Kumpulan',
-        bannerDesc: 'Urus simpanan bulanan dan faedah pinjaman dengan mudah.',
-        viewMembersBtn: '👥 Lihat Senarai Ahli',
-        addMemberQuick: 'Tambah Ahli Baru',
-        dashboardQuick: 'Ringkasan Baki',
-        backMenu: '⬅️ Kembali ke Utama',
-        addNewBtn: '➕ Tambah Baru',
-        memberCount: (n) => `Senarai Ahli (${n})`,
-        searchPlaceholder: 'Cari nama ahli...',
-        editMember: '✍️ Edit',
-        viewSlip: '📄 Penyata',
-        delete: '🗑️ Padam',
-        modalTitle: 'Maklumat Ahli',
-        labelName: 'Nama Ahli',
-        labelSavings: 'Prinsipal Simpanan Bulanan',
-        labelInterestShare: 'Bahagian Faedah Diperolehi',
-        labelLoan: 'Prinsipal Pinjaman',
-        labelInterest: 'Faedah Bulanan Perlu Dibayar (Auto)',
-        cancelBtn: 'Batal',
-        saveBtn: 'Simpan',
-        dashTitle: '📈 Ringkasan Baki',
-        dashSec1: '1. Jumlah Dana & Perolehan Faedah',
-        dashSec2: '2. Jumlah Pinjaman (Prinsipal)',
-        dashSec3: 'Jumlah Baki Bersih',
-        dashFooter: 'Laporan ini dijana secara automatik oleh sistem.',
-        closeBtn: 'Tutup',
-        sharePdfBtn: '🚀 Kongsi PDF',
-        stmtSubTitle: 'Penyata Akaun Bulanan',
-        slipTeamHeader: 'Persatuan Simpanan & Pinjaman Kumpulan',
-        slipSec1: '1. Simpanan & Bahagian Faedah',
-        sSavingsLbl: 'Jumlah Prinsipal Simpanan',
-        sIntShareLbl: 'Jumlah Bahagian Faedah',
-        sTotSavLbl: 'Jumlah Dana Diterima',
-        slipSec2: '2. Baki Pinjaman',
-        sLoanLbl: 'Prinsipal Pinjaman',
-        sIntLbl: 'Faedah Bulanan',
-        sTotLoanLbl: 'Jumlah Pinjaman',
-        slipSec3: '3. Pengiraan Bersih',
-        calcPlusLbl: '(+) Jumlah Simpanan + Faedah',
-        calcMinusLbl: '(-) Tolak - Prinsipal Pinjaman + Faedah',
-        calcFinalLbl: 'Baki Bersih Akhir Diterima',
-        calcFinalPayableLbl: 'Baki Bersih Akhir Perlu Dibayar',
-        settingsTitle: '⚙️ Tetapan Kumpulan & Log Masuk',
-        setTeamName: 'Nama Kumpulan / Organisasi',
-        setUsername: 'Nama Pengguna Baru',
-        setPassword: 'Kata Laluan Baru',
-        toastSaved: '✅ Maklumat berjaya disimpan',
-        toastLoginOk: 'Berjaya log masuk',
-        toastLoginErr: 'Nama Pengguna atau Kata Laluan salah.',
-        toastWrongUser: '⚠️ Nama Pengguna salah. Sila semak semula.',
-        toastWrongPass: '⚠️ Kata Laluan salah. Sila semak semula.',
-        toastWrongBoth: '⚠️ Nama Pengguna dan Kata Laluan kedua-duanya salah.',
-        toastDeleted: '🗑️ Ahli berjaya dipadam',
-        memberNotFound: 'Tiada rekod ahli',
-        monthlyTitle: '💰 Tambah Simpanan & Faedah Bulanan',
-        monthlySub: 'Akan diagihkan secara saksama kepada semua ahli',
-        labelMonth: 'Bulan (contoh: Bulan 10)',
-        labelAddSavings: 'Simpanan Bulanan Diterima',
-        labelAddInterest: 'Faedah Bulanan Diperolehi',
-        mInfo1: '💡 Panduan Pengiraan Automatik:',
-        mInfo2: '• (Simpanan + Faedah) ditambah ke Jumlah Dana Ringkasan.',
-        mInfo3: '• Agih simpanan & faedah secara saksama kepada ahli.',
-        mSubmitBtn: 'Tambah & Agih',
-        historyTitle: '📜 Sejarah Kemasukan Bulanan',
-        activityLogTitle: '📝 Log Aktiviti & Perubahan',
-        noHistory: 'Tiada kemasukan rekod bulanan',
-        noActivityLog: 'Tiada log aktiviti direkodkan',
-        noMembersErr: 'Sekurang-kurangnya 1 ahli diperlukan.',
-        toastHistoryDeleted: '🗑️ Rekod bulanan dipadam dan baki diselaraskan',
-        recInterestTitle: 'Senarai Faedah Bulanan Diterima',
-        recInterestSub: 'Lihat pecahan kadar faedah 2% & 5%',
-        riTotalLabel: 'Jumlah Faedah Diterima Bulan Ini',
-        riRuleNote: '2% sehingga (Simpanan + Faedah), 5% atas pinjaman lebihan',
-        riListTitle: '👥 Faedah Perlu Dibayar Setiap Ahli',
-        riNoBorrowers: 'Tiada ahli perlu membayar faedah buat masa ini',
-        riRate2Label: 'Faedah dalam simpanan',
-        riRate5Label: 'Pinjaman lebihan',
-        autoInterestHint: '💡 Kira automatik 2% sehingga (Simpanan + Faedah) & 5% atas lebihan. Dikunci daripada suntingan manual.',
-        borrowersTitle: 'Senarai Peminjam Aktif',
-        borrowersSub: 'Lihat prinsipal pinjaman, faedah & jumlah keseluruhan',
-        blCountLabel: 'Jumlah Peminjam',
-        blPrincipalLabel: 'Jumlah Prinsipal Pinjaman',
-        blInterestLabel: 'Jumlah Faedah Perlu Dibayar',
-        blGrandLabel: 'Jumlah Prinsipal + Faedah',
-        blListHeader: '👥 Pecahan Setiap Peminjam',
-        blNoData: 'Tiada peminjam aktif buat masa ini',
-        unitPerson: 'Ahli',
-        shortPrincipal: 'Prinsipal',
-        shortInterest: 'Faedah',
-        shortSavings: 'Simpanan',
-        shortTotal: 'Jumlah',
-        riSavingsEquityLbl: 'Simpanan + Faedah',
-        riLoanPrincipalLbl: 'Prinsipal Pinjaman',
-        thNo: 'Bil',
-        pdfCreating: 'Menjana fail PDF...',
-        pdfSharedOk: 'Berjaya dikongsi',
-        pdfDownloadedOk: 'Fail PDF berjaya dimuat turun',
-        pdfError: 'Ralat menjana fail PDF',
-        backupExportOk: '✅ Fail backup berjaya disimpan',
-        backupInvalid: '❌ Format fail backup tidak sah',
-        backupImportOk: (n) => `✅ Data backup (${n} ahli) berjaya dipulihkan`,
-        backupReadErr: '❌ Ralat membaca fail backup',
-        namePlaceholder: 'Masukkan nama ahli',
-        monthPlaceholder: 'contoh: Bulan 10 (Okt)',
-        backupSectionTitle: '💾 Simpan & Pulihkan Data Backup',
-        backupExportBtn: '📤 Simpan Fail Backup',
-        backupRestoreBtn: '📥 Pulihkan Fail Backup',
-        delConfirmTitle: 'Sahkan Pemadaman',
-        delConfirmMemberMsg: (name) => `Adakah anda pasti mahu memadam rekod "${name}"?`,
-        delConfirmHistoryMsg: (month) => `Padam rekod bulanan "${month}" dan selaraskan semula baki?`,
-        delCancelBtn: 'Batal',
-        delProceedBtn: 'Padam'
-      },
-      ne: {
-        currency: 'NPR',
-        loginTitle: 'प्रणाली लगइन',
-        loginSubtitle: 'प्रयोगकर्ता नाम र पासवर्ड प्रविष्ट गर्नुहोस्',
-        userLabel: 'प्रयोगकर्ता नाम',
-        passLabel: 'पासवर्ड',
-        loginBtn: 'लगइन गर्नुहोस्',
-        memberViewBtn: 'सदस्य दृश्य (पढ्न मात्र)',
-        readOnlyNotice: 'सदस्य पढ्न मात्र दृश्य - सम्पादन र मेटाउन निषेध',
-        headerSubtitle: 'समूह बचत तथा ऋण प्रणाली',
-        bannerTitle: 'समूह बचत तथा ऋण संघ',
-        bannerDesc: 'मासिक बचत र ऋण ब्याज सजिलै व्यवस्थापन गर्नुहोस्।',
-        viewMembersBtn: '👥 सदस्य सूची हेर्नुहोस्',
-        addMemberQuick: 'नयाँ सदस्य थप्नुहोस्',
-        dashboardQuick: 'मौज्दात सारांश',
-        backMenu: '⬅️ मुख्य पृष्ठमा फर्कनुहोस्',
-        addNewBtn: '➕ नयाँ थप्नुहोस्',
-        memberCount: (n) => `सदस्य सूची (${n})`,
-        searchPlaceholder: 'सदस्यको नाम खोज्नुहोस्...',
-        editMember: '✍️ सम्पादन',
-        viewSlip: '📄 विवरण',
-        delete: '🗑️ हटाउनुहोस्',
-        modalTitle: 'सदस्य विवरण सम्पादन',
-        labelName: 'सदस्यको नाम',
-        labelSavings: 'मासिक बचत साँवा',
-        labelInterestShare: 'प्राप्त ब्याज हिस्सा',
-        labelLoan: 'ऋण साँवा रकम',
-        labelInterest: 'तिर्नुपर्ने मासिक ब्याज (स्वतः)',
-        cancelBtn: 'रद्द गर्नुहोस्',
-        saveBtn: 'सुरक्षित गर्नुहोस्',
-        dashTitle: '📈 मौज्दात सारांश',
-        dashSec1: '१. कुल कोष र ब्याज आम्दानी',
-        dashSec2: '२. कुल ऋण (साँवा)',
-        dashSec3: 'कुल खुद मौज्दात',
-        dashFooter: 'यो प्रतिवेदन प्रणालीद्वारा स्वतः तयार पारिएको हो।',
-        closeBtn: 'बन्द गर्नुहोस्',
-        sharePdfBtn: '🚀 PDF पठाउनुहोस्',
-        stmtSubTitle: 'मासिक खाता विवरण (Monthly Statement)',
-        slipTeamHeader: 'समूह बचत तथा ऋण संघ',
-        slipSec1: '१. बचत र प्राप्त ब्याज हिस्सा',
-        sSavingsLbl: 'कुल जम्मा बचत साँवा',
-        sIntShareLbl: 'कुल प्राप्त ब्याज हिस्सा',
-        sTotSavLbl: 'कुल प्राप्त हुने रकम',
-        slipSec2: '२. ऋण मौज्दात विवरण',
-        sLoanLbl: 'लिइएको ऋण साँवा',
-        sIntLbl: 'मासिक तिर्नुपर्ने ब्याज',
-        sTotLoanLbl: 'कुल ऋण रकम',
-        slipSec3: '३. खुद हिसाब मिलान (Net Calculation)',
-        calcPlusLbl: '(+) कुल बचत + प्राप्त ब्याज',
-        calcMinusLbl: '(-) घटाउ - ऋण साँवा + ब्याज',
-        calcFinalLbl: 'अन्तिम प्राप्त हुने खुद मौज्दात',
-        calcFinalPayableLbl: 'अन्तिम तिर्नुपर्ने बाँकी रकम',
-        settingsTitle: '⚙️ समूह र लगइन सेटिङ',
-        setTeamName: 'समूह / संस्थाको नाम',
-        setUsername: 'नयाँ प्रयोगकर्ता नाम',
-        setPassword: 'नयाँ पासवर्ड',
-        toastSaved: '✅ विवरण सफलतापूर्वक सुरक्षित भयो',
-        toastLoginOk: 'सफलतापूर्वक लगइन भयो',
-        toastLoginErr: 'प्रयोगकर्ता नाम वा पासवर्ड मिलेन।',
-        toastWrongUser: '⚠️ प्रयोगकर्ता नाम मिलेन। कृपया पुनः जाँच्नुहोस्।',
-        toastWrongPass: '⚠️ पासवर्ड मिलेन। कृपया पुनः जाँच्नुहोस्।',
-        toastWrongBoth: '⚠️ प्रयोगकर्ता नाम र पासवर्ड दुवै मिलेनन्।',
-        toastDeleted: '🗑️ सदस्य सफलतापूर्वक हटाइयो',
-        memberNotFound: 'कुनै सदस्य फेला परेन',
-        monthlyTitle: '💰 मासिक बचत र ब्याज आम्दानी प्रविष्टि',
-        monthlySub: 'सबै सदस्यहरूलाई स्वतः बराबर बाँडफाँड गरिनेछ',
-        labelMonth: 'महिनाको नाम (उदाहरण: कार्तिक)',
-        labelAddSavings: 'यस महिना प्राप्त बचत',
-        labelAddInterest: 'यस महिना प्राप्त ब्याज',
-        mInfo1: '💡 स्वतः गणना निर्देशिका:',
-        mInfo2: '• (बचत + ब्याज) कुल कोष सारांशमा जोडिनेछ।',
-        mInfo3: '• सबै सदस्यहरूलाई बचत र ब्याज बराबर बाँडिनेछ।',
-        mSubmitBtn: 'थप्नुहोस् र बाँड्नुहोस्',
-        historyTitle: '📜 मासिक प्रविष्टि इतिहास',
-        activityLogTitle: '📝 गतिविधि लग',
-        noHistory: 'अहिलेसम्म कुनै मासिक रेकर्ड छैन',
-        noActivityLog: 'कुनै गतिविधि लग छैन',
-        noMembersErr: 'कम्तीमा १ सदस्य आवश्यक छ।',
-        toastHistoryDeleted: '🗑️ मासिक रेकर्ड हटाइयो र हिसाब मिलाइयो',
-        recInterestTitle: 'यस महिना प्राप्त हुने ब्याज सूची',
-        recInterestSub: '२% र ५% ब्याज दर विवरण हेर्नुहोस्',
-        riTotalLabel: 'यस महिना प्राप्त हुने कुल ब्याज',
-        riRuleNote: '(बचत + ब्याज) सम्म २% र बढी ऋणमा ५% ब्याज लाग्नेछ',
-        riListTitle: '👥 प्रत्येक सदस्यले तिर्नुपर्ने ब्याज',
-        riNoBorrowers: 'हाल ब्याज तिर्नुपर्ने सदस्य छैनन्',
-        riRate2Label: 'सामान्य ब्याज',
-        riRate5Label: 'अतिरिक्त ऋण',
-        autoInterestHint: '💡 (बचत + ब्याज) सम्म २% र अतिरिक्त ऋणमा ५% स्वतः गणना हुन्छ।',
-        borrowersTitle: 'ऋण लिने सदस्यहरूको सूची',
-        borrowersSub: 'ऋण साँवा, तिर्नुपर्ने ब्याज र कुल रकम हेर्नुहोस्',
-        blCountLabel: 'कुल ऋणी सदस्य',
-        blPrincipalLabel: 'कुल ऋण साँवा',
-        blInterestLabel: 'कुल तिर्नुपर्ने ब्याज',
-        blGrandLabel: 'कुल साँवा + ब्याज',
-        blListHeader: '👥 व्यक्तिगत ऋण र ब्याज विवरण',
-        blNoData: 'हाल सक्रिय ऋणी सदस्य छैनन्',
-        unitPerson: 'जना',
-        shortPrincipal: 'साँवा',
-        shortInterest: 'ब्याज',
-        shortSavings: 'बचत',
-        shortTotal: 'जम्मा',
-        riSavingsEquityLbl: 'बचत + ब्याज',
-        riLoanPrincipalLbl: 'ऋण साँवा',
-        thNo: 'क्र.सं.',
-        pdfCreating: 'PDF फाइल बन्दैछ...',
-        pdfSharedOk: 'सफलतापूर्वक पठाइयो',
-        pdfDownloadedOk: 'PDF डाउनलोड भयो',
-        pdfError: 'PDF बनाउँदा त्रुटि भयो',
-        backupExportOk: '✅ ब्याकअप फाइल सुरक्षित भयो',
-        backupInvalid: '❌ ब्याकअप फाइल ढाँचा मिलेन',
-        backupImportOk: (n) => `✅ ब्याकअप डाटा (${n} सदस्य) पुनःस्थापना भयो`,
-        backupReadErr: '❌ ब्याकअप फाइल पढ्न त्रुटि भयो',
-        namePlaceholder: 'सदस्यको नाम लेख्नुहोस्',
-        monthPlaceholder: 'उदाहरण: कार्तिक (Oct)',
-        backupSectionTitle: '💾 डाटा ब्याकअप र पुनःस्थापना',
-        backupExportBtn: '📤 ब्याकअप सुरक्षित गर्नुहोस्',
-        backupRestoreBtn: '📥 ब्याकअप पुनःस्थापना गर्नुहोस्',
-        delConfirmTitle: 'हटाउन पुष्टि गर्नुहोस्',
-        delConfirmMemberMsg: (name) => `के तपाईं साँच्चै "${name}" को विवरण हटाउन चाहनुहुन्छ?`,
-        delConfirmHistoryMsg: (month) => `के तपाईं "${month}" को मासिक रेकर्ड हटाउन चाहनुहुन्छ?`,
-        delCancelBtn: 'रद्द गर्नुहोस्',
-        delProceedBtn: 'हटाउनुहोस्'
-      },
-      bn: {
-        currency: 'BDT',
-        loginTitle: 'সিস্টেম লগইন',
-        loginSubtitle: 'ইউজারনেম এবং পাসওয়ার্ড দিন',
-        userLabel: 'ইউজারনেম',
-        passLabel: 'পাসওয়ার্ড',
-        loginBtn: 'লগইন করুন',
-        memberViewBtn: 'সদস্য ভিউ (শুধুমাত্র দেখার জন্য)',
-        readOnlyNotice: 'সদস্য রিড-ওনলি ভিউ - এডিট ও ডিলিট অনুমোদিত নয়',
-        headerSubtitle: 'দলগত সঞ্চয় ও ঋণ ব্যবস্থা',
-        bannerTitle: 'দলগত সঞ্চয় ও ঋণ সমিতি',
-        bannerDesc: 'মাসিক সঞ্চয় এবং ঋণের সুদ সহজে পরিচালনা করুন।',
-        viewMembersBtn: '👥 সদস্য তালিকা দেখুন',
-        addMemberQuick: 'নতুন সদস্য যোগ করুন',
-        dashboardQuick: 'ব্যালেন্স সারসংক্ষেপ',
-        backMenu: '⬅️ মূল পাতায় ফিরুন',
-        addNewBtn: '➕ নতুন যোগ করুন',
-        memberCount: (n) => `সদস্য তালিকা (${n} জন)`,
-        searchPlaceholder: 'সদস্যের নাম খুঁজুন...',
-        editMember: '✍️ সম্পাদনা',
-        viewSlip: '📄 বিবরণী',
-        delete: '🗑️ মুছুন',
-        modalTitle: 'সদস্যের তথ্য সম্পাদনা',
-        labelName: 'সদস্যের নাম',
-        labelSavings: 'মাসিক সঞ্চয় আসল',
-        labelInterestShare: 'প্রাপ্ত সুদের অংশ',
-        labelLoan: 'ঋণের আসল টাকা',
-        labelInterest: 'প্রদেয় মাসিক সুদ (স্বয়ংক্রিয়)',
-        cancelBtn: 'বাতিল',
-        saveBtn: 'সংরক্ষণ করুন',
-        dashTitle: '📈 ব্যালেন্স সারসংক্ষেপ',
-        dashSec1: '১. মোট তহবিল ও সুদ আয়',
-        dashSec2: '২. মোট ঋণ (আসল)',
-        dashSec3: 'মোট নিট ব্যালেন্স',
-        dashFooter: 'এই প্রতিবেদনটি সিস্টেম দ্বারা স্বয়ংক্রিয়ভাবে তৈরি করা হয়েছে।',
-        closeBtn: 'বন্ধ করুন',
-        sharePdfBtn: '🚀 PDF পাঠান',
-        stmtSubTitle: 'মাসিক হিসাব বিবরণী (Monthly Statement)',
-        slipTeamHeader: 'দলগত সঞ্চয় ও ঋণ সমিতি',
-        slipSec1: '১. সঞ্চয় এবং প্রাপ্ত সুদের অংশ',
-        sSavingsLbl: 'মোট জমাকৃত সঞ্চয় আসল',
-        sIntShareLbl: 'মোট প্রাপ্ত সুদের অংশ',
-        sTotSavLbl: 'মোট প্রাপ্য টাকা',
-        slipSec2: '২. ঋণের ব্যালেন্স বিবরণী',
-        sLoanLbl: 'গৃহীত ঋণের আসল',
-        sIntLbl: 'মাসিক প্রদেয় সুদ',
-        sTotLoanLbl: 'মোট ঋণ',
-        slipSec3: '৩. চূড়ান্ত নিট হিসাব (Net Calculation)',
-        calcPlusLbl: '(+) মোট সঞ্চয় + প্রাপ্ত সুদ',
-        calcMinusLbl: '(-) বিয়োগ - ঋণের আসল + সুদ',
-        calcFinalLbl: 'চূড়ান্ত প্রাপ্য নিট ব্যালেন্স',
-        calcFinalPayableLbl: 'চূড়ান্ত পরিশোধযোগ্য বকেয়া',
-        settingsTitle: '⚙️ দল ও লগইন সেটিংস',
-        setTeamName: 'দল / প্রতিষ্ঠানের নাম',
-        setUsername: 'নতুন ইউজারনেম',
-        setPassword: 'নতুন পাসওয়ার্ড',
-        toastSaved: '✅ তথ্য সফলভাবে সংরক্ষিত হয়েছে',
-        toastLoginOk: 'সফলভাবে লগইন হয়েছে',
-        toastLoginErr: 'ইউজারনেম বা পাসওয়ার্ড ভুল হয়েছে।',
-        toastWrongUser: '⚠️ ইউজারনেম ভুল হয়েছে। অনুগ্রহ করে আবার যাচাই করুন।',
-        toastWrongPass: '⚠️ পাসওয়ার্ড ভুল হয়েছে। অনুগ্রহ করে আবার যাচাই করুন।',
-        toastWrongBoth: '⚠️ ইউজারনেম এবং পাসওয়ার্ড দুটোই ভুল হয়েছে।',
-        toastDeleted: '🗑️ সদস্য সফলভাবে মুছে ফেলা হয়েছে',
-        memberNotFound: 'কোনো সদস্য পাওয়া যায়নি',
-        monthlyTitle: '💰 মাসিক সঞ্চয় ও সুদ আয় যুক্ত করুন',
-        monthlySub: 'সকল সদস্যের মধ্যে স্বয়ংক্রিয়ভাবে সমানভাবে ভাগ হবে',
-        labelMonth: 'মাসের নাম (যেমন: অক্টোবর)',
-        labelAddSavings: 'এই মাসে প্রাপ্ত সঞ্চয়',
-        labelAddInterest: 'এই মাসে প্রাপ্ত সুদ',
-        mInfo1: '💡 স্বয়ংক্রিয় হিসাব নির্দেশিকা:',
-        mInfo2: '• (সঞ্চয় + সুদ) মোট তহবিল সারসংক্ষেপে যোগ হবে।',
-        mInfo3: '• সকল সদস্যের মধ্যে সঞ্চয় ও সুদ সমানভাবে বণ্টন হবে।',
-        mSubmitBtn: 'যুক্ত ও বণ্টন করুন',
-        historyTitle: '📜 মাসিক জমার ইতিহাস',
-        activityLogTitle: '📝 কার্যকলাপ লগ',
-        noHistory: 'এখনো কোনো মাসিক রেকর্ড যুক্ত হয়নি',
-        noActivityLog: 'কোনো কার্যকলাপ লগ নেই',
-        noMembersErr: 'কমপক্ষে ১ জন সদস্য থাকা প্রয়োজন।',
-        toastHistoryDeleted: '🗑️ মাসিক রেকর্ড মুছে ফেলা হয়েছে এবং হিসাব সমন্বয় করা হয়েছে',
-        recInterestTitle: 'এই মাসে প্রাপ্য সুদের তালিকা',
-        recInterestSub: '২% এবং ৫% সুদের হারের বিবরণ দেখুন',
-        riTotalLabel: 'এই মাসে প্রাপ্য মোট সুদ',
-        riRuleNote: '(সঞ্চয় + সুদ) পর্যন্ত ২% এবং অতিরিক্ত ঋণের ওপর ৫%',
-        riListTitle: '👥 প্রত্যেক সদস্যের প্রদেয় সুদ',
-        riNoBorrowers: 'বর্তমানে সুদ প্রদানকারী কোনো সদস্য নেই',
-        riRate2Label: 'সাধারণ সুদ',
-        riRate5Label: 'অতিরিক্ত ঋণ',
-        autoInterestHint: '💡 (সঞ্চয় + সুদ) পর্যন্ত ২% এবং অতিরিক্ত ঋণে ৫% স্বয়ংক্রিয়ভাবে হিসাব হয়।',
-        borrowersTitle: 'ঋণগ্রহীতাদের তালিকা',
-        borrowersSub: 'ঋণের আসল, প্রদেয় সুদ ও সর্বমোট দেখুন',
-        blCountLabel: 'মোট ঋণগ্রহীতা',
-        blPrincipalLabel: 'মোট ঋণের আসল',
-        blInterestLabel: 'মোট প্রদেয় সুদ',
-        blGrandLabel: 'মোট আসল + সুদ',
-        blListHeader: '👥 ব্যক্তিগত ঋণ ও সুদের বিবরণ',
-        blNoData: 'বর্তমানে কোনো সক্রিয় ঋণগ্রহীতা নেই',
-        unitPerson: 'জন',
-        shortPrincipal: 'আসল',
-        shortInterest: 'সুদ',
-        shortSavings: 'সঞ্চয়',
-        shortTotal: 'মোট',
-        riSavingsEquityLbl: 'সঞ্চয় + সুদ',
-        riLoanPrincipalLbl: 'ঋণের আসল',
-        thNo: 'ক্রমিক',
-        pdfCreating: 'PDF ফাইল তৈরি হচ্ছে...',
-        pdfSharedOk: 'সফলভাবে পাঠানো হয়েছে',
-        pdfDownloadedOk: 'PDF ডাউনলোড সম্পন্ন হয়েছে',
-        pdfError: 'PDF তৈরিতে ত্রুটি হয়েছে',
-        backupExportOk: '✅ ব্যাকআপ ফাইল সংরক্ষিত হয়েছে',
-        backupInvalid: '❌ ব্যাকআপ ফাইলের ফরম্যাট সঠিক নয়',
-        backupImportOk: (n) => `✅ ব্যাকআপ তথ্য (${n} জন সদস্য) পুনরুদ্ধার হয়েছে`,
-        backupReadErr: '❌ ব্যাকআপ ফাইল পড়তে ত্রুটি হয়েছে',
-        namePlaceholder: 'সদস্যের নাম লিখুন',
-        monthPlaceholder: 'যেমন: অক্টোবর (Oct)',
-        backupSectionTitle: '💾 ডাটা ব্যাকআপ ও পুনরুদ্ধার',
-        backupExportBtn: '📤 ব্যাকআপ সংরক্ষণ করুন',
-        backupRestoreBtn: '📥 ব্যাকআপ পুনরুদ্ধার করুন',
-        delConfirmTitle: 'মুছে ফেলা নিশ্চিত করুন',
-        delConfirmMemberMsg: (name) => `আপনি কি নিশ্চিতভাবে "${name}"-এর তথ্য মুছে ফেলতে চান?`,
-        delConfirmHistoryMsg: (month) => `"${month}"-এর মাসিক রেকর্ড মুছে ফেলে হিসাব সমন্বয় করতে চান?`,
-        delCancelBtn: 'বাতিল',
-        delProceedBtn: 'মুছে ফেলুন'
-      },
-      th: {
-        currency: 'THB',
-        loginTitle: 'เข้าสู่ระบบ',
-        loginSubtitle: 'กรุณากรอกชื่อผู้ใช้และรหัสผ่าน',
-        userLabel: 'ชื่อผู้ใช้',
-        passLabel: 'รหัสผ่าน',
-        loginBtn: 'เข้าสู่ระบบ',
-        memberViewBtn: 'มุมมองสมาชิก (อ่านอย่างเดียว)',
-        readOnlyNotice: 'มุมมองอ่านอย่างเดียวสำหรับสมาชิก - ไม่สามารถแก้ไขหรือลบได้',
-        headerSubtitle: 'ระบบเงินออมและสินเชื่อกลุ่ม',
-        bannerTitle: 'สมาคมเงินออมและสินเชื่อกลุ่ม',
-        bannerDesc: 'จัดการเงินออมรายเดือนและดอกเบี้ยเงินกู้ได้อย่างง่ายดาย',
-        viewMembersBtn: '👥 ดูรายชื่อสมาชิก',
-        addMemberQuick: 'เพิ่มสมาชิกใหม่',
-        dashboardQuick: 'สรุปยอดคงเหลือ',
-        backMenu: '⬅️ กลับหน้าหลัก',
-        addNewBtn: '➕ เพิ่มใหม่',
-        memberCount: (n) => `รายชื่อสมาชิก (${n} คน)`,
-        searchPlaceholder: 'ค้นหาชื่อสมาชิก...',
-        editMember: '✍️ แก้ไข',
-        viewSlip: '📄 ใบแจ้งยอด',
-        delete: '🗑️ ลบ',
-        modalTitle: 'แก้ไขข้อมูลสมาชิก',
-        labelName: 'ชื่อสมาชิก',
-        labelSavings: 'เงินออมต้นงวดรายเดือน',
-        labelInterestShare: 'ส่วนแบ่งดอกเบี้ยที่ได้รับ',
-        labelLoan: 'เงินต้นที่กู้ยืม',
-        labelInterest: 'ดอกเบี้ยรายเดือนที่ต้องชำระ (อัตโนมัติ)',
-        cancelBtn: 'ยกเลิก',
-        saveBtn: 'บันทึก',
-        dashTitle: '📈 สรุปยอดคงเหลือ',
-        dashSec1: '๑. เงินกองทุนรวมและดอกเบี้ยรับ',
-        dashSec2: '๒. ยอดเงินกู้รวม (เงินต้น)',
-        dashSec3: 'ยอดคงเหลือสุทธิรวม',
-        dashFooter: 'รายงานนี้คำนวณโดยระบบอัตโนมัติ',
-        closeBtn: 'ปิด',
-        sharePdfBtn: '🚀 ส่ง PDF',
-        stmtSubTitle: 'ใบแจ้งยอดบัญชีรายเดือน (Monthly Statement)',
-        slipTeamHeader: 'สมาคมเงินออมและสินเชื่อกลุ่ม',
-        slipSec1: '๑. เงินออมและส่วนแบ่งดอกเบี้ย',
-        sSavingsLbl: 'เงินออมสะสมรวม',
-        sIntShareLbl: 'ส่วนแบ่งดอกเบี้ยที่ได้รับรวม',
-        sTotSavLbl: 'ยอดเงินที่จะได้รับรวม',
-        slipSec2: '๒. ยอดคงเหลือเงินกู้',
-        sLoanLbl: 'เงินต้นที่กู้ยืม',
-        sIntLbl: 'ดอกเบี้ยรายเดือนที่ต้องชำระ',
-        sTotLoanLbl: 'ยอดเงินกู้รวม',
-        slipSec3: '๓. สรุปยอดสุทธิ (Net Calculation)',
-        calcPlusLbl: '(+) เงินออมรวม + ดอกเบี้ยรับ',
-        calcMinusLbl: '(-) หัก - เงินต้นกู้ยืม + ดอกเบี้ย',
-        calcFinalLbl: 'ยอดคงเหลือสุทธิที่จะได้รับ',
-        calcFinalPayableLbl: 'ยอดคงเหลือสุทธิที่ต้องชำระ',
-        settingsTitle: '⚙️ ตั้งค่ากลุ่มและเข้าสู่ระบบ',
-        setTeamName: 'ชื่อกลุ่ม / องค์กร',
-        setUsername: 'ชื่อผู้ใช้ใหม่',
-        setPassword: 'รหัสผ่านใหม่',
-        toastSaved: '✅ บันทึกข้อมูลเรียบร้อยแล้ว',
-        toastLoginOk: 'เข้าสู่ระบบสำเร็จ',
-        toastLoginErr: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',
-        toastWrongUser: '⚠️ ชื่อผู้ใช้ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง',
-        toastWrongPass: '⚠️ รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง',
-        toastWrongBoth: '⚠️ ชื่อผู้ใช้และรหัสผ่านไม่ถูกต้องทั้งคู่',
-        toastDeleted: '🗑️ ลบสมาชิกเรียบร้อยแล้ว',
-        memberNotFound: 'ไม่พบข้อมูลสมาชิก',
-        monthlyTitle: '💰 บันทึกเงินออมและดอกเบี้ยรายเดือน',
-        monthlySub: 'ระบบจะแบ่งเฉลี่ยให้สมาชิกทุกคนอย่างเท่าเทียม',
-        labelMonth: 'ชื่อเดือน (เช่น ตุลาคม)',
-        labelAddSavings: 'เงินออมที่ได้รับเดือนนี้',
-        labelAddInterest: 'ดอกเบี้ยที่ได้รับเดือนนี้',
-        mInfo1: '💡 วิธีการคำนวณอัตโนมัติ:',
-        mInfo2: '• (เงินออม + ดอกเบี้ย) จะถูกบวกเพิ่มในสรุปยอดกองทุน',
-        mInfo3: '• แบ่งเงินออมและดอกเบี้ยให้สมาชิกทุกคนเท่าๆ กัน',
-        mSubmitBtn: 'บันทึกและแบ่งยอด',
-        historyTitle: '📜 ประวัติการบันทึกรายเดือน',
-        activityLogTitle: '📝 บันทึกการทำงาน',
-        noHistory: 'ยังไม่มีประวัติการบันทึกรายเดือน',
-        noActivityLog: 'ยังไม่มีบันทึกการทำงาน',
-        noMembersErr: 'ต้องมีสมาชิกอย่างน้อย 1 คน',
-        toastHistoryDeleted: '🗑️ ลบรายการรายเดือนและปรับปรุงยอดเรียบร้อยแล้ว',
-        recInterestTitle: 'รายการดอกเบี้ยที่จะได้รับเดือนนี้',
-        recInterestSub: 'ดูรายละเอียดดอกเบี้ยอัตรา 2% และ 5%',
-        riTotalLabel: 'ดอกเบี้ยรวมที่จะได้รับเดือนนี้',
-        riRuleNote: 'คิดดอกเบี้ย 2% ไม่เกิน (เงินออม+ดอกเบี้ย) และ 5% ส่วนที่เกิน',
-        riListTitle: '👥 ดอกเบี้ยที่ต้องชำระรายบุคคล',
-        riNoBorrowers: 'ไม่มีสมาชิกที่ต้องชำระดอกเบี้ยในขณะนี้',
-        riRate2Label: 'ดอกเบี้ยปกติ',
-        riRate5Label: 'เงินกู้ส่วนเกิน',
-        autoInterestHint: '💡 คำนวณอัตโนมัติ 2% ไม่เกินยอดออม และ 5% สำหรับส่วนที่เกิน',
-        borrowersTitle: 'รายชื่อผู้กู้ยืมเงิน',
-        borrowersSub: 'ดูเงินต้น ดอกเบี้ยที่ต้องชำระ และยอดรวม',
-        blCountLabel: 'ผู้กู้ทั้งหมด',
-        blPrincipalLabel: 'เงินต้นกู้ยืมรวม',
-        blInterestLabel: 'ดอกเบี้ยที่ต้องชำระรวม',
-        blGrandLabel: 'รวมเงินต้น + ดอกเบี้ย',
-        blListHeader: '👥 รายละเอียดผู้กู้รายบุคคล',
-        blNoData: 'ไม่มีผู้กู้ยืมในขณะนี้',
-        unitPerson: 'คน',
-        shortPrincipal: 'เงินต้น',
-        shortInterest: 'ดอกเบี้ย',
-        shortSavings: 'เงินออม',
-        shortTotal: 'รวม',
-        riSavingsEquityLbl: 'เงินออม + ดอกเบี้ย',
-        riLoanPrincipalLbl: 'เงินต้นกู้ยืม',
-        thNo: 'ลำดับ',
-        pdfCreating: 'กำลังสร้างไฟล์ PDF...',
-        pdfSharedOk: 'ส่งไฟล์เรียบร้อยแล้ว',
-        pdfDownloadedOk: 'ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว',
-        pdfError: 'เกิดข้อผิดพลาดในการสร้างไฟล์ PDF',
-        backupExportOk: '✅ สำรองข้อมูลเรียบร้อยแล้ว',
-        backupInvalid: '❌ รูปแบบไฟล์สำรองข้อมูลไม่ถูกต้อง',
-        backupImportOk: (n) => `✅ กู้คืนข้อมูล (${n} สมาชิก) เรียบร้อยแล้ว`,
-        backupReadErr: '❌ เกิดข้อผิดพลาดในการอ่านไฟล์สำรองข้อมูล',
-        namePlaceholder: 'กรอกชื่อสมาชิก',
-        monthPlaceholder: 'เช่น ตุลาคม (Oct)',
-        backupSectionTitle: '💾 สำรองข้อมูลและกู้คืนข้อมูล',
-        backupExportBtn: '📤 บันทึกไฟล์สำรองข้อมูล',
-        backupRestoreBtn: '📥 กู้คืนไฟล์สำรองข้อมูล',
-        delConfirmTitle: 'ยืนยันการลบข้อมูล',
-        delConfirmMemberMsg: (name) => `คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลของ "${name}"?`,
-        delConfirmHistoryMsg: (month) => `ลบรายการรายเดือน "${month}" และปรับปรุงยอดเงินคืนหรือไม่?`,
-        delCancelBtn: 'ยกเลิก',
-        delProceedBtn: 'ลบข้อมูล'
       }
     };
 
@@ -1859,7 +1490,6 @@
       if (delCancel) delCancel.innerText = t.delCancelBtn;
       if (delProceed) delProceed.innerText = t.delProceedBtn;
 
-      // Translate PDF Templates
       const pdfBlSub = document.getElementById('pdfBlSubtitle');
       if (pdfBlSub) pdfBlSub.innerText = '💳 ' + t.borrowersTitle;
       const pdfBlCL = document.getElementById('pdfBlCountLbl');
@@ -2005,6 +1635,7 @@
         document.getElementById('mainHeader').style.display = 'flex';
         document.getElementById('menuView').style.display = 'block';
         applyAccessRoleUI();
+        syncAfterLocalWrite();
         showToast(t.toastLoginOk);
       } else {
         let errMsg = t.toastLoginErr;
@@ -2023,7 +1654,7 @@
 
     function exportBackupJSON() {
       const backupData = {
-        version: '1.2',
+        version: '1.3',
         exportedAt: new Date().toISOString(),
         teamName: savedTeamName,
         currency: getCurrency(),
@@ -2077,6 +1708,7 @@
           localStorage.setItem('app_password', currentPassword);
 
           recordActivityLog('Backup ပြန်ထည့်ခြင်း', `အဖွဲ့ဝင် ${members.length} ဦး စာရင်း ပြန်လည်ထည့်သွင်းပြီးပါပြီ`);
+          syncAfterLocalWrite();
           translateUI();
           renderMembersList();
           renderMonthlyHistory();
@@ -2283,12 +1915,13 @@
         recordActivityLog(`အသစ်ထည့်: ${name}`, `စုကြေး ${formatNumber(savings)}, အတိုးဝေစု ${formatNumber(interestShare)}, ချေးငွေ ${formatNumber(loan)}, ပေးရန်အတိုး ${formatNumber(interest)}`);
       }
       localStorage.setItem('app_members', JSON.stringify(members));
+      syncAfterLocalWrite();
       closeMemberModal();
       renderMembersList();
       showToast(t.toastSaved);
     }
 
-    let pendingDeleteAction = null;
+    var pendingDeleteAction = null;
 
     function openDeleteConfirmModal(messageText, onConfirmCallback) {
       pendingDeleteAction = onConfirmCallback;
@@ -2322,6 +1955,7 @@
         members = members.filter(m => m.id !== id);
         recordActivityLog(`ဖျက်သိမ်း: ${target.name}`, `ချေးငွေ ${formatNumber(target.loan || 0)} ရှိခဲ့သော စာရင်းကို ဖျက်လိုက်ပါသည်။`);
         localStorage.setItem('app_members', JSON.stringify(members));
+        syncAfterLocalWrite();
         renderMembersList();
         showToast(t.toastDeleted);
       });
@@ -2601,6 +2235,7 @@
       });
       localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
       recordActivityLog(`လစဉ်ခွဲဝေမှု: ${monthName}`, `စုကြေး +${formatNumber(addSavings)}, အတိုး +${formatNumber(addInterest)} (${count} ဦး ခွဲဝေ)`);
+      syncAfterLocalWrite();
 
       showToast(t.toastSaved);
       renderMonthlyHistory();
@@ -2648,6 +2283,7 @@
         localStorage.setItem('app_manual_savings', manualTotalSavings);
         localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
         recordActivityLog(`လစဉ်မှတ်တမ်း ဖျက်ခြင်း: ${currentEntry.month}`, `စုကြေး -${formatNumber(addSavings)}, အတိုး -${formatNumber(addInterest)} ပြန်ညှိပြီးပါပြီ`);
+        syncAfterLocalWrite();
 
         showToast(t.toastHistoryDeleted);
         renderMonthlyHistory();
@@ -2741,10 +2377,11 @@
       if (isAdminAuthenticated && !isReadOnlyMode) {
         manualTotalSavings = savingsVal;
         localStorage.setItem('app_manual_savings', manualTotalSavings);
+        syncAfterLocalWrite();
       }
     }
 
-    let currentShareMember = null;
+    var currentShareMember = null;
 
     function openStatementModal(id) {
       const m = members.find(item => item.id === id);
@@ -2853,6 +2490,7 @@
       }
 
       recordActivityLog('ဆက်တင်ပြင်ဆင်မှု', `အဖွဲ့အမည်: ${savedTeamName}`);
+      syncAfterLocalWrite();
       showToast(t.toastSaved);
       closeChangePasswordModal();
       translateUI();
@@ -2946,7 +2584,7 @@
         }
         if (pdfCalcNet) {
           pdfCalcNet.className = 'text-base font-black text-emerald-950';
-          netFinalEl.innerText = '+' + formatNumber(netFinal) + ' ' + curr;
+          pdfCalcNet.innerText = '+' + formatNumber(netFinal) + ' ' + curr;
         }
       } else {
         if (pdfFinalBox) pdfFinalBox.className = 'bg-rose-100 border border-rose-400 rounded-xl p-3 text-center mt-2';

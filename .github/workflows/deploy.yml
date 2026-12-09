@@ -1,6 +1,6 @@
 name: Deploy to Firebase Hosting (tz-gpro)
 on:
-push:
+push: 
 branches:
 - main
 jobs:

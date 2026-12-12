@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="my" class="dark">
-<head> 
+<head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>အဖွဲ့လိုက် စုကြေး & ချေးငွေ စာရင်း</title>
 
   <!-- Dynamic Home Screen PNG Icon Generator for iOS / Android -->
@@ -14,6 +14,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-title" content="စုကြေး&ချေးငွေ">
+
+  <!-- Universal Multi-Script Web Fonts for Windows 7 / PC / Mobile & PDF Rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -37,14 +42,19 @@
   </script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&display=swap');
-    html, body {
-      font-family: 'Pyidaungsu', sans-serif;
+    :root {
+      --app-font: 'Noto Sans Myanmar', 'Padauk', 'Pyidaungsu', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
+    }
+    html, body, button, input, select, textarea, table, th, td {
+      font-family: var(--app-font) !important;
       box-sizing: border-box;
+    }
+    html, body {
       background-color: #0b0f19;
       color: #f1f5f9;
       overflow-x: hidden;
       max-width: 100%;
+      line-height: 1.55;
     }
     *, *::before, *::after {
       box-sizing: border-box;
@@ -60,7 +70,7 @@
       min-width: 0;
       max-width: 100%;
     }
-    input:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: #f59e0b;
     }
@@ -72,6 +82,7 @@
     .pdf-bold-frame {
       border: 3.5px solid #1e293b;
       border-radius: 1.25rem;
+      font-family: var(--app-font) !important;
     }
   </style>
 </head>
@@ -83,31 +94,45 @@
   </div>
 
   <!-- READ-ONLY BANNER FOR MEMBERS -->
-  <div id="readOnlyBanner" style="display:none;" class="bg-amber-950/90 border-b border-amber-500/40 px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-amber-200 sticky top-[61px] z-20">
-    <div class="flex items-center gap-1.5 min-w-0">
-      <span>☁️</span>
-      <span id="t_readOnlyNotice" class="font-bold truncate">အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) • Cloud Auto-Sync</span>
+  <div id="readOnlyBanner" style="display:none;" class="bg-amber-950/90 border-b border-amber-500/40 px-3 sm:px-6 py-2 sticky top-[61px] z-20">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 text-[11px] sm:text-xs text-amber-200">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span>☁️</span>
+        <span id="t_readOnlyNotice" class="font-bold truncate">အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) • Cloud Auto-Sync</span>
+      </div>
+      <button type="button" onclick="openAdminLoginFromReadOnly()" id="t_adminLoginQuickBtn" class="shrink-0 px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-lg text-[10px] sm:text-xs cursor-pointer">
+        🔐 Admin
+      </button>
     </div>
-    <button type="button" onclick="openAdminLoginFromReadOnly()" id="t_adminLoginQuickBtn" class="shrink-0 px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-lg text-[10px] cursor-pointer">
-      🔐 Admin
-    </button>
   </div>
 
   <!-- LOGIN VIEW (Upgraded Modern Premium Design) -->
   <div id="loginView" class="fixed inset-0 z-50 bg-[#070b14] flex items-start sm:items-center justify-center p-4 overflow-y-auto overflow-x-hidden">
     <!-- Decorative Ambient Background Glows -->
     <div class="pointer-events-none fixed inset-0 overflow-hidden">
-      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-24 right-1/4 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 sm:w-[32rem] h-80 sm:h-[32rem] bg-amber-500/15 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
     </div>
 
-    <div class="relative bg-gradient-to-b from-[#162036]/95 to-[#0f1626]/95 backdrop-blur-xl border border-slate-700/70 w-full max-w-sm rounded-[2rem] p-6 sm:p-7 space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.75)] my-auto">
+    <div class="relative bg-gradient-to-b from-[#162036]/95 to-[#0f1626]/95 backdrop-blur-xl border border-slate-700/70 w-full max-w-sm sm:max-w-md rounded-[2rem] p-6 sm:p-8 space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.75)] my-auto">
       <!-- Top Accent Highlight Line -->
       <div class="absolute inset-x-10 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/80 to-transparent rounded-full"></div>
 
+      <!-- Language Selector on Login Screen -->
+      <div class="flex justify-end">
+        <select id="loginLangSelector" onchange="changeLanguage(this.value)" class="px-2.5 py-1 text-xs font-bold bg-[#090d16] border border-slate-700 text-amber-400 rounded-xl cursor-pointer">
+          <option value="my">🇲🇲 မြန်မာ</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ms">🇲🇾 Malaysia</option>
+          <option value="ne">🇳🇵 Nepal</option>
+          <option value="bn">🇧🇩 Bangladesh</option>
+          <option value="th">🇹🇭 Thailand</option>
+        </select>
+      </div>
+
       <!-- Brand & Security Emblem -->
-      <div class="text-center space-y-2.5 pt-1">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[10px] font-bold tracking-wide">
+      <div class="text-center space-y-2.5">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[10px] sm:text-xs font-bold tracking-wide">
           <span>📊</span>
           <span id="loginTeamBadge">မိသားစု စီးပွားရေး စာရင်း</span>
         </div>
@@ -118,8 +143,8 @@
         </div>
 
         <div class="space-y-1">
-          <h2 id="t_loginTitle" class="text-lg font-bold text-white tracking-tight">စနစ်သို့ ဝင်ရောက်ရန်</h2>
-          <p id="t_loginSubtitle" class="text-[11px] text-slate-400">Username နှင့် Password ဖြင့် ဝင်ရောက်ပါ</p>
+          <h2 id="t_loginTitle" class="text-lg sm:text-xl font-bold text-white tracking-tight">စနစ်သို့ ဝင်ရောက်ရန်</h2>
+          <p id="t_loginSubtitle" class="text-[11px] sm:text-xs text-slate-400">Username နှင့် Password ဖြင့် ဝင်ရောက်ပါ</p>
         </div>
       </div>
 
@@ -134,7 +159,7 @@
           <label id="t_userLabel" class="block text-xs font-bold text-slate-300 pl-1">Username</label>
           <div class="relative flex items-center">
             <span class="absolute left-3.5 text-slate-400 text-sm pointer-events-none">👤</span>
-            <input type="text" id="loginUser" required autocomplete="off" oninput="clearLoginError()" class="w-full pl-10 pr-3.5 py-3 text-xs font-bold bg-[#090d16]/90 border border-slate-700/80 focus:border-amber-400 rounded-2xl transition-colors" placeholder="">
+            <input type="text" id="loginUser" required autocomplete="off" oninput="clearLoginError()" class="w-full pl-10 pr-3.5 py-3 text-xs sm:text-sm font-bold bg-[#090d16]/90 border border-slate-700/80 focus:border-amber-400 rounded-2xl transition-colors" placeholder="">
           </div>
         </div>
 
@@ -142,7 +167,7 @@
           <label id="t_passLabel" class="block text-xs font-bold text-slate-300 pl-1">Password</label>
           <div class="relative flex items-center">
             <span class="absolute left-3.5 text-slate-400 text-sm pointer-events-none">🔑</span>
-            <input type="password" id="loginPass" required autocomplete="off" oninput="clearLoginError()" class="w-full pl-10 pr-10 py-3 text-xs font-bold bg-[#090d16]/90 border border-slate-700/80 focus:border-amber-400 rounded-2xl transition-colors" placeholder="">
+            <input type="password" id="loginPass" required autocomplete="off" oninput="clearLoginError()" class="w-full pl-10 pr-10 py-3 text-xs sm:text-sm font-bold bg-[#090d16]/90 border border-slate-700/80 focus:border-amber-400 rounded-2xl transition-colors" placeholder="">
             <button type="button" onclick="toggleLoginPasswordVisibility()" class="absolute right-3 text-slate-400 hover:text-amber-400 text-xs px-1 py-1 cursor-pointer" title="Show/Hide Password">
               <span id="loginEyeIcon">👁️</span>
             </button>
@@ -150,7 +175,7 @@
         </div>
 
         <div class="pt-1">
-          <button type="submit" id="t_loginBtn" onclick="handleLogin(event)" class="w-full py-3.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 active:scale-[0.99] text-slate-950 font-black rounded-2xl text-xs shadow-[0_10px_25px_rgba(245,158,11,0.3)] flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <button type="submit" id="t_loginBtn" onclick="handleLogin(event)" class="w-full py-3.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 active:scale-[0.99] text-slate-950 font-black rounded-2xl text-xs sm:text-sm shadow-[0_10px_25px_rgba(245,158,11,0.3)] flex items-center justify-center gap-2 transition-all cursor-pointer">
             <span>ဝင်ရောက်မည် (Login)</span>
             <span class="text-sm">➔</span>
           </button>
@@ -158,7 +183,7 @@
       </form>
 
       <div class="text-center pt-1 border-t border-slate-800/80 space-y-2.5">
-        <button type="button" onclick="enterMemberReadOnlyMode()" id="t_memberViewBtn" class="w-full py-2.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 text-emerald-300 font-bold rounded-2xl text-[11px] flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+        <button type="button" onclick="enterMemberReadOnlyMode()" id="t_memberViewBtn" class="w-full py-2.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 text-emerald-300 font-bold rounded-2xl text-[11px] sm:text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
           <span>👀</span>
           <span>အဖွဲ့ဝင် စာရင်းကြည့်ရန် (Read-Only)</span>
         </button>
@@ -167,160 +192,169 @@
     </div>
   </div>
 
-  <!-- HEADER -->
-  <header id="mainHeader" style="display:none;" class="bg-cardBg border-b border-slate-800 sticky top-0 z-30 px-3 py-3 flex items-center justify-between gap-2 shadow-md w-full max-w-full overflow-x-hidden">
-    <div class="flex items-center space-x-2 min-w-0 flex-1">
-      <img id="headerAppIconImg" alt="TZ Icon" class="w-9 h-9 shrink-0 rounded-xl border border-amber-500/40 object-cover bg-[#080d18]">
-      <div class="min-w-0 flex-1">
-        <h1 id="appHeaderTitle" class="text-sm font-bold text-slate-100 truncate">မိသားစု စီးပွားရေး စာရင်း</h1>
-        <p id="t_headerSubtitle" class="text-[10px] text-slate-400 truncate">အဖွဲ့လိုက် စုကြေး & ချေးငွေ စနစ်</p>
+  <!-- HEADER (Responsive Full-Width Container) -->
+  <header id="mainHeader" style="display:none;" class="bg-cardBg/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30 px-3 sm:px-6 py-3 shadow-md w-full">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-4 w-full">
+      <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 flex-1">
+        <img id="headerAppIconImg" alt="TZ Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl border border-amber-500/40 object-cover bg-[#080d18]">
+        <div class="min-w-0 flex-1">
+          <h1 id="appHeaderTitle" class="text-sm sm:text-base lg:text-lg font-bold text-slate-100 truncate">မိသားစု စီးပွားရေး စာရင်း</h1>
+          <p id="t_headerSubtitle" class="text-[10px] sm:text-xs text-slate-400 truncate">အဖွဲ့လိုက် စုကြေး & ချေးငွေ စနစ်</p>
+        </div>
       </div>
-    </div>
-    <div class="flex items-center space-x-1.5 shrink-0">
-      <span id="cloudSyncBadge" title="Cloud Status" class="px-1.5 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">☁️</span>
+      <div class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
+        <span id="cloudSyncBadge" title="Cloud Status" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-[10px] sm:text-xs font-bold">☁️ Live</span>
 
-      <!-- Language Selector Dropdown -->
-      <select id="langSelector" onchange="changeLanguage(this.value)" class="px-2 py-1.5 text-xs font-bold bg-darkBg border border-slate-700 text-amber-400 rounded-xl cursor-pointer shrink-0">
-        <option value="my">🇲🇲 မြန်မာ</option>
-        <option value="en">🇬🇧 English</option>
-        <option value="ms">🇲🇾 Malaysia</option>
-        <option value="ne">🇳🇵 Nepal</option>
-        <option value="bn">🇧🇩 Bangladesh</option>
-        <option value="th">🇹🇭 Thailand</option>
-      </select>
+        <!-- Language Selector Dropdown -->
+        <select id="langSelector" onchange="changeLanguage(this.value)" class="px-2 py-1.5 sm:px-3 sm:py-1.5 text-xs font-bold bg-darkBg border border-slate-700 text-amber-400 rounded-xl cursor-pointer shrink-0">
+          <option value="my">🇲🇲 မြန်မာ</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ms">🇲🇾 Malaysia</option>
+          <option value="ne">🇳🇵 Nepal</option>
+          <option value="bn">🇧🇩 Bangladesh</option>
+          <option value="th">🇹🇭 Thailand</option>
+        </select>
 
-      <button id="headerSettingsBtn" onclick="openChangePasswordModal()" class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 text-sm shadow-sm cursor-pointer" title="Settings">
-        ⚙️
-      </button>
+        <button id="headerSettingsBtn" onclick="openChangePasswordModal()" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-300 text-sm shadow-sm cursor-pointer transition-colors" title="Settings">
+          ⚙️
+        </button>
 
-      <button id="headerLockBtn" onclick="lockOrLoginAdmin()" class="px-2.5 h-8 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 flex items-center justify-center text-amber-300 text-[11px] font-bold shadow-sm cursor-pointer shrink-0" title="Admin / Lock">
-        🔒
-      </button>
+        <button id="headerLockBtn" onclick="lockOrLoginAdmin()" class="px-2.5 sm:px-3 h-8 sm:h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 flex items-center justify-center text-amber-300 text-[11px] sm:text-xs font-bold shadow-sm cursor-pointer shrink-0 transition-colors" title="Admin / Lock">
+          🔒
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- MAIN MENU VIEW -->
-  <main id="menuView" style="display:none;" class="p-4 space-y-4 w-full max-w-md mx-auto overflow-x-hidden">
+  <!-- MAIN MENU VIEW (Responsive Desktop + Mobile Grid) -->
+  <main id="menuView" style="display:none;" class="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto overflow-x-hidden">
     <!-- Hero Banner Card -->
-    <div class="bg-gradient-to-br from-cardBg to-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg relative overflow-hidden w-full">
-      <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none"></div>
-      <h2 id="t_bannerTitle" class="text-base font-bold text-slate-100 mb-1 break-words">အဖွဲ့လိုက် စုကြေး & ချေးငွေ အသင်း</h2>
-      <p id="t_bannerDesc" class="text-xs text-slate-400 mb-4 break-words">လစဉ် စုငွေစာရင်းများနှင့် ချေးငွေအတိုးများကို လွယ်ကူစွာ စီမံခန့်ခွဲပါ။</p>
-      <button onclick="switchView('members')" class="w-full py-3 px-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs flex items-center justify-center space-x-2 shadow-lg transition-all cursor-pointer">
-        <span id="t_viewMembersBtn" class="truncate">👥 အဖွဲ့ဝင် စာရင်းများ ကြည့်ရန်</span>
-      </button>
+    <div class="bg-gradient-to-br from-cardBg via-[#162038] to-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-7 shadow-xl relative overflow-hidden w-full">
+      <div class="absolute -right-6 -bottom-6 w-28 sm:w-48 h-28 sm:h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="md:flex md:items-center md:justify-between md:gap-6">
+        <div class="space-y-1.5 mb-4 md:mb-0">
+          <h2 id="t_bannerTitle" class="text-base sm:text-xl lg:text-2xl font-bold text-slate-100 break-words">အဖွဲ့လိုက် စုကြေး & ချေးငွေ အသင်း</h2>
+          <p id="t_bannerDesc" class="text-xs sm:text-sm text-slate-400 break-words">လစဉ် စုငွေစာရင်းများနှင့် ချေးငွေအတိုးများကို လွယ်ကူစွာ စီမံခန့်ခွဲပါ။</p>
+        </div>
+        <button onclick="switchView('members')" class="w-full md:w-auto md:min-w-[240px] py-3 sm:py-3.5 px-5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl sm:rounded-2xl text-xs sm:text-sm flex items-center justify-center space-x-2 shadow-lg transition-all cursor-pointer shrink-0">
+          <span id="t_viewMembersBtn" class="truncate">👥 အဖွဲ့ဝင် စာရင်းများ ကြည့်ရန်</span>
+        </button>
+      </div>
     </div>
 
     <!-- Quick Options Grid -->
-    <div id="quickOptionsGrid" class="grid grid-cols-2 gap-3 w-full">
-      <div id="quickAddMemberCard" onclick="openMemberModal('add')" class="bg-cardBg border border-slate-800 hover:border-slate-700 p-3.5 sm:p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 cursor-pointer shadow-sm transition-all min-w-0">
-        <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg">➕</div>
-        <span id="t_addMemberQuick" class="text-xs font-bold text-slate-200 break-words leading-snug">အဖွဲ့ဝင် အသစ်ထည့်ရန်</span>
+    <div id="quickOptionsGrid" class="grid grid-cols-2 gap-3 sm:gap-5 w-full">
+      <div id="quickAddMemberCard" onclick="openMemberModal('add')" class="bg-cardBg border border-slate-800 hover:border-emerald-500/40 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl flex flex-col sm:flex-row items-center justify-center sm:justify-start text-center sm:text-left gap-2.5 sm:gap-4 cursor-pointer shadow-sm transition-all min-w-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl sm:rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg sm:text-xl">➕</div>
+        <span id="t_addMemberQuick" class="text-xs sm:text-sm lg:text-base font-bold text-slate-200 break-words leading-snug">အဖွဲ့ဝင် အသစ်ထည့်ရန်</span>
       </div>
-      <div id="quickDashboardCard" onclick="openDashboardModal()" class="bg-cardBg border border-slate-800 hover:border-slate-700 p-3.5 sm:p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 cursor-pointer shadow-sm transition-all min-w-0">
-        <div class="w-10 h-10 shrink-0 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-lg">📋</div>
-        <span id="t_dashboardQuick" class="text-xs font-bold text-slate-200 break-words leading-snug">လက်ကျန်ငွေ စာရင်းချုပ်</span>
+      <div id="quickDashboardCard" onclick="openDashboardModal()" class="bg-cardBg border border-slate-800 hover:border-indigo-500/40 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl flex flex-col sm:flex-row items-center justify-center sm:justify-start text-center sm:text-left gap-2.5 sm:gap-4 cursor-pointer shadow-sm transition-all min-w-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl sm:rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-lg sm:text-xl">📋</div>
+        <span id="t_dashboardQuick" class="text-xs sm:text-sm lg:text-base font-bold text-slate-200 break-words leading-snug">လက်ကျန်ငွေ စာရင်းချုပ်</span>
       </div>
     </div>
 
-    <!-- Active Borrowers Summary Card -->
-    <div onclick="openBorrowersListModal()" class="bg-cardBg border border-rose-900/50 hover:border-rose-500/50 p-4 rounded-2xl flex items-center justify-between gap-2.5 cursor-pointer shadow-sm transition-all w-full min-w-0">
-      <div class="flex items-center space-x-3 min-w-0 flex-1">
-        <div class="w-10 h-10 shrink-0 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-xl">💳</div>
-        <div class="min-w-0 flex-1">
-          <h3 id="t_borrowersTitle" class="text-xs font-bold text-rose-400 break-words leading-snug">ချေးငွေရယူထားသူများ စာရင်း</h3>
-          <p id="t_borrowersSub" class="text-[10px] text-slate-400 break-words leading-snug mt-0.5">ချေးငွေအရင်း၊ ပေးရန်အတိုး နှင့် စုစုပေါင်း ကြည့်ရှုရန်</p>
+    <!-- Summary & Action Cards Grid (1 col on Mobile, 2/3 cols on PC) -->
+    <div id="summaryCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 w-full">
+      <!-- Active Borrowers Summary Card -->
+      <div onclick="openBorrowersListModal()" class="bg-cardBg border border-rose-900/50 hover:border-rose-500/60 p-4 sm:p-5 rounded-2xl sm:rounded-3xl flex items-center justify-between gap-3 cursor-pointer shadow-sm transition-all w-full min-w-0">
+        <div class="flex items-center space-x-3 sm:space-x-3.5 min-w-0 flex-1">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl sm:rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-xl sm:text-2xl">💳</div>
+          <div class="min-w-0 flex-1">
+            <h3 id="t_borrowersTitle" class="text-xs sm:text-sm font-bold text-rose-400 break-words leading-snug">ချေးငွေရယူထားသူများ စာရင်း</h3>
+            <p id="t_borrowersSub" class="text-[10px] sm:text-xs text-slate-400 break-words leading-snug mt-0.5">ချေးငွေအရင်း၊ ပေးရန်အတိုး နှင့် စုစုပေါင်း ကြည့်ရှုရန်</p>
+          </div>
         </div>
+        <span class="text-rose-400 font-bold text-sm sm:text-base shrink-0">➔</span>
       </div>
-      <span class="text-rose-400 font-bold text-sm shrink-0">➔</span>
-    </div>
 
-    <!-- Receivable Interest Summary Card -->
-    <div onclick="openReceivableInterestModal()" class="bg-cardBg border border-amber-900/50 hover:border-amber-500/50 p-4 rounded-2xl flex items-center justify-between gap-2.5 cursor-pointer shadow-sm transition-all w-full min-w-0">
-      <div class="flex items-center space-x-3 min-w-0 flex-1">
-        <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl">📊</div>
-        <div class="min-w-0 flex-1">
-          <h3 id="t_recInterestTitle" class="text-xs font-bold text-amber-400 break-words leading-snug">ဒီလ ရမည့် အတိုးစာရင်း</h3>
-          <p id="t_recInterestSub" class="text-[10px] text-slate-400 break-words leading-snug mt-0.5">၂% နှင့် ၅% အတိုးနှုန်း ခွဲခြမ်းစိတ်ဖြာ ကြည့်ရှုရန်</p>
+      <!-- Receivable Interest Summary Card -->
+      <div onclick="openReceivableInterestModal()" class="bg-cardBg border border-amber-900/50 hover:border-amber-500/60 p-4 sm:p-5 rounded-2xl sm:rounded-3xl flex items-center justify-between gap-3 cursor-pointer shadow-sm transition-all w-full min-w-0">
+        <div class="flex items-center space-x-3 sm:space-x-3.5 min-w-0 flex-1">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl sm:rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl sm:text-2xl">📊</div>
+          <div class="min-w-0 flex-1">
+            <h3 id="t_recInterestTitle" class="text-xs sm:text-sm font-bold text-amber-400 break-words leading-snug">ဒီလ ရမည့် အတိုးစာရင်း</h3>
+            <p id="t_recInterestSub" class="text-[10px] sm:text-xs text-slate-400 break-words leading-snug mt-0.5">၂% နှင့် ၅% အတိုးနှုန်း ခွဲခြမ်းစိတ်ဖြာ ကြည့်ရှုရန်</p>
+          </div>
         </div>
+        <span class="text-amber-400 font-bold text-sm sm:text-base shrink-0">➔</span>
       </div>
-      <span class="text-amber-400 font-bold text-sm shrink-0">➔</span>
-    </div>
 
-    <!-- Monthly Entry Button Card -->
-    <div id="quickMonthlyEntryCard" onclick="openMonthlyModal()" class="bg-cardBg border border-emerald-900/50 hover:border-emerald-500/50 p-4 rounded-2xl flex items-center justify-between gap-2.5 cursor-pointer shadow-sm transition-all w-full min-w-0">
-      <div class="flex items-center space-x-3 min-w-0 flex-1">
-        <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">💰</div>
-        <div class="min-w-0 flex-1">
-          <h3 id="t_monthlyEntryTitle" class="text-xs font-bold text-emerald-400 break-words leading-snug">လစဉ် စုငွေ & အတိုးရရှိမှု ထည့်သွင်းရန်</h3>
-          <p id="t_monthlyEntrySub" class="text-[10px] text-slate-400 break-words leading-snug mt-0.5">အဖွဲ့ဝင်များသို့ အလိုအလျောက် ညီတူညီမျှ ခွဲဝေပေးမည်</p>
+      <!-- Monthly Entry Button Card -->
+      <div id="quickMonthlyEntryCard" onclick="openMonthlyModal()" class="bg-cardBg border border-emerald-900/50 hover:border-emerald-500/60 p-4 sm:p-5 rounded-2xl sm:rounded-3xl flex items-center justify-between gap-3 cursor-pointer shadow-sm transition-all w-full min-w-0 md:col-span-2 lg:col-span-1">
+        <div class="flex items-center space-x-3 sm:space-x-3.5 min-w-0 flex-1">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl sm:rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl sm:text-2xl">💰</div>
+          <div class="min-w-0 flex-1">
+            <h3 id="t_monthlyEntryTitle" class="text-xs sm:text-sm font-bold text-emerald-400 break-words leading-snug">လစဉ် စုငွေ & အတိုးရရှိမှု ထည့်သွင်းရန်</h3>
+            <p id="t_monthlyEntrySub" class="text-[10px] sm:text-xs text-slate-400 break-words leading-snug mt-0.5">အဖွဲ့ဝင်များသို့ အလိုအလျောက် ညီတူညီမျှ ခွဲဝေပေးမည်</p>
+          </div>
         </div>
+        <span class="text-emerald-400 font-bold text-sm sm:text-base shrink-0">➔</span>
       </div>
-      <span class="text-emerald-400 font-bold text-sm shrink-0">➔</span>
     </div>
   </main>
 
-  <!-- MEMBERS LIST VIEW -->
-  <section id="membersView" style="display:none;" class="p-4 space-y-4 w-full max-w-md mx-auto overflow-x-hidden">
-    <div class="flex items-center justify-between">
-      <button onclick="switchView('menu')" class="bg-slate-800 border border-slate-700 text-slate-300 px-3 py-2 rounded-xl text-xs font-bold flex items-center space-x-1 cursor-pointer">
+  <!-- MEMBERS LIST VIEW (Responsive Multi-Column Grid on Desktop) -->
+  <section id="membersView" style="display:none;" class="p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto overflow-x-hidden">
+    <div class="flex items-center justify-between gap-3">
+      <button onclick="switchView('menu')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-1 cursor-pointer transition-colors">
         <span id="t_backMenu">⬅️ ပင်မစာမျက်နှာသို့</span>
       </button>
-      <button id="membersAddNewBtn" onclick="openMemberModal('add')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center space-x-1 shadow-md cursor-pointer">
+      <button id="membersAddNewBtn" onclick="openMemberModal('add')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center space-x-1 shadow-md cursor-pointer transition-colors">
         <span id="t_addNewBtn">➕ အသစ်ထည့်ရန်</span>
       </button>
     </div>
 
     <!-- Search & Counter -->
-    <div class="bg-cardBg border border-slate-800 rounded-2xl p-3.5 space-y-3">
+    <div class="bg-cardBg border border-slate-800 rounded-2xl p-3.5 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="flex items-center justify-between">
-        <h2 id="memberCountTitle" class="text-xs font-bold text-slate-300">အဖွဲ့ဝင် (0) ဦး စာရင်း</h2>
+        <h2 id="memberCountTitle" class="text-xs sm:text-sm font-bold text-slate-300">အဖွဲ့ဝင် (0) ဦး စာရင်း</h2>
       </div>
-      <div>
-        <input type="text" id="searchInput" oninput="filterMembers()" placeholder="အဖွဲ့ဝင် အမည်ဖြင့် ရှာရန်..." class="w-full px-3.5 py-2.5 text-xs">
+      <div class="w-full md:w-80">
+        <input type="text" id="searchInput" oninput="filterMembers()" placeholder="အဖွဲ့ဝင် အမည်ဖြင့် ရှာရန်..." class="w-full px-3.5 py-2.5 text-xs sm:text-sm">
       </div>
     </div>
 
-    <!-- Members Container -->
-    <div id="membersContainer" class="space-y-3">
+    <!-- Members Container (1 col mobile, 2 cols tablet, 3 cols desktop) -->
+    <div id="membersContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
       <!-- Dynamic list rendered here -->
     </div>
   </section>
 
   <!-- RECEIVABLE INTEREST SUMMARY MODAL -->
   <div id="receivableInterestModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardBg border border-slate-800 w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl my-auto">
+    <div class="bg-cardBg border border-slate-800 w-full max-w-md md:max-w-2xl rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 id="t_riModalTitle" class="text-sm font-bold text-amber-400">📊 ဒီလ ရမည့် အတိုးစာရင်း</h3>
+        <h3 id="t_riModalTitle" class="text-sm sm:text-base font-bold text-amber-400">📊 ဒီလ ရမည့် အတိုးစာရင်း</h3>
         <button onclick="closeReceivableInterestModal()" class="text-slate-400 hover:text-white text-base font-bold px-2 py-1 cursor-pointer">✕</button>
       </div>
 
       <div class="bg-gradient-to-br from-amber-950/40 to-slate-900 border border-amber-500/30 rounded-2xl p-4 text-center space-y-1">
-        <span id="t_riTotalLabel" class="block text-[11px] font-bold text-slate-300">ဒီလ ရရှိမည့် စုစုပေါင်း အတိုးငွေ</span>
-        <div id="riGrandTotalDisplay" class="text-xl font-black text-amber-400">0 ကျပ်</div>
-        <p id="t_riRuleNote" class="text-[10px] text-slate-400 pt-1">(စုကြေးအရင်း + ရရှိအတိုး) ပမာဏအထိ ၂% ၊ ကျော်လွန်ချေးငွေအတွက် ၅%</p>
+        <span id="t_riTotalLabel" class="block text-[11px] sm:text-xs font-bold text-slate-300">ဒီလ ရရှိမည့် စုစုပေါင်း အတိုးငွေ</span>
+        <div id="riGrandTotalDisplay" class="text-xl sm:text-2xl font-black text-amber-400">0 ကျပ်</div>
+        <p id="t_riRuleNote" class="text-[10px] sm:text-xs text-slate-400 pt-1">(စုကြေးအရင်း + ရရှိအတိုး) ပမာဏအထိ ၂% ၊ ကျော်လွန်ချေးငွေအတွက် ၅%</p>
       </div>
 
       <div class="space-y-2">
-        <h4 id="t_riListTitle" class="text-xs font-bold text-slate-300">👥 အဖွဲ့ဝင် တစ်ဦးချင်း ပေးရန် အတိုးစာရင်း</h4>
-        <div id="riBreakdownContainer" class="max-h-64 overflow-y-auto space-y-2.5 pr-1"></div>
+        <h4 id="t_riListTitle" class="text-xs sm:text-sm font-bold text-slate-300">👥 အဖွဲ့ဝင် တစ်ဦးချင်း ပေးရန် အတိုးစာရင်း</h4>
+        <div id="riBreakdownContainer" class="max-h-72 sm:max-h-80 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-2.5 pr-1"></div>
       </div>
 
       <div class="pt-2 border-t border-slate-800">
-        <button type="button" id="t_riCloseBtn" onclick="closeReceivableInterestModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-xl cursor-pointer">ပိတ်မည်</button>
+        <button type="button" id="t_riCloseBtn" onclick="closeReceivableInterestModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold rounded-xl cursor-pointer">ပိတ်မည်</button>
       </div>
     </div>
   </div>
 
   <!-- ACTIVE BORROWERS SUMMARY MODAL -->
   <div id="borrowersListModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardBg border border-slate-800 w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl my-auto">
+    <div class="bg-cardBg border border-slate-800 w-full max-w-md md:max-w-2xl rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 id="t_blModalTitle" class="text-sm font-bold text-rose-400">💳 ချေးငွေရယူထားသူများ စာရင်း</h3>
+        <h3 id="t_blModalTitle" class="text-sm sm:text-base font-bold text-rose-400">💳 ချေးငွေရယူထားသူများ စာရင်း</h3>
         <button onclick="closeBorrowersListModal()" class="text-slate-400 hover:text-white text-base font-bold px-2 py-1 cursor-pointer">✕</button>
       </div>
 
-      <div class="bg-gradient-to-br from-rose-950/30 to-slate-900 border border-rose-500/30 rounded-2xl p-3.5 space-y-2 text-xs">
+      <div class="bg-gradient-to-br from-rose-950/30 to-slate-900 border border-rose-500/30 rounded-2xl p-3.5 sm:p-4 space-y-2 text-xs sm:text-sm">
         <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
           <span id="t_blCountLabel" class="text-slate-300 font-bold">ချေးယူထားသူ စုစုပေါင်း</span>
           <span id="blTotalCount" class="font-bold text-slate-100">0 ဦး</span>
@@ -335,18 +369,18 @@
         </div>
         <div class="flex justify-between items-center border-t border-slate-800 pt-2">
           <span id="t_blGrandLabel" class="font-bold text-slate-100">အရင်း + အတိုး စုစုပေါင်း</span>
-          <span id="blGrandTotal" class="font-black text-sm text-emerald-400">0 ကျပ်</span>
+          <span id="blGrandTotal" class="font-black text-sm sm:text-base text-emerald-400">0 ကျပ်</span>
         </div>
       </div>
 
       <div class="space-y-2">
-        <h4 id="t_blListHeader" class="text-xs font-bold text-slate-300">👥 တစ်ဦးချင်း ချေးငွေနှင့် အတိုးစာရင်း</h4>
-        <div id="blContainer" class="max-h-64 overflow-y-auto space-y-2.5 pr-1"></div>
+        <h4 id="t_blListHeader" class="text-xs sm:text-sm font-bold text-slate-300">👥 တစ်ဦးချင်း ချေးငွေနှင့် အတိုးစာရင်း</h4>
+        <div id="blContainer" class="max-h-72 sm:max-h-80 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-2.5 pr-1"></div>
       </div>
 
       <div class="flex space-x-2 pt-2 border-t border-slate-800">
-        <button type="button" id="t_blCloseBtn" onclick="closeBorrowersListModal()" class="w-1/2 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-xl cursor-pointer">ပိတ်မည်</button>
-        <button type="button" onclick="shareBorrowersPDF()" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-1 shadow-md cursor-pointer">
+        <button type="button" id="t_blCloseBtn" onclick="closeBorrowersListModal()" class="w-1/2 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold rounded-xl cursor-pointer">ပိတ်မည်</button>
+        <button type="button" onclick="shareBorrowersPDF()" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center space-x-1 shadow-md cursor-pointer">
           <span id="t_blSharePdfBtn">🚀 PDF ပို့မည်</span>
         </button>
       </div>
@@ -355,43 +389,43 @@
 
   <!-- MONTHLY SAVINGS & INTEREST ENTRY MODAL -->
   <div id="monthlyModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardBg border border-slate-800 w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl my-auto">
+    <div class="bg-cardBg border border-slate-800 w-full max-w-md md:max-w-xl rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 id="t_mModalTitle" class="text-sm font-bold text-emerald-400">💰 လစဉ် စုငွေ & အတိုး ရရှိမှု ထည့်သွင်းရန်</h3>
+        <h3 id="t_mModalTitle" class="text-sm sm:text-base font-bold text-emerald-400">💰 လစဉ် စုငွေ & အတိုး ရရှိမှု ထည့်သွင်းရန်</h3>
         <button onclick="closeMonthlyModal()" class="text-slate-400 hover:text-white text-base font-bold px-2 py-1 cursor-pointer">✕</button>
       </div>
 
       <form onsubmit="saveMonthlyEntry(event)" class="space-y-3.5">
         <div>
           <label id="t_mLabelMonth" class="block text-xs font-bold text-slate-300 mb-1.5">လအမည် (ဥပမာ - ၁၀ လပိုင်း)</label>
-          <input type="text" id="mMonthName" required class="w-full px-3 py-2.5 text-xs font-bold" placeholder="ဥပမာ - ၁၀ လပိုင်း (Oct)">
+          <input type="text" id="mMonthName" required class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold" placeholder="ဥပမာ - ၁၀ လပိုင်း (Oct)">
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label id="t_mLabelSavings" class="block text-xs font-bold text-slate-300 mb-1.5">ဒီလ ရရှိသော စုကြေးငွေ</label>
-            <input type="text" id="mAddSavings" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this)" class="w-full px-3 py-2.5 text-xs font-bold text-emerald-400">
+            <input type="text" id="mAddSavings" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this)" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold text-emerald-400">
           </div>
           <div>
             <label id="t_mLabelInterest" class="block text-xs font-bold text-slate-300 mb-1.5">ဒီလ ရရှိသော အတိုးငွေ</label>
-            <input type="text" id="mAddInterest" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this)" class="w-full px-3 py-2.5 text-xs font-bold text-emerald-400">
+            <input type="text" id="mAddInterest" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this)" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold text-emerald-400">
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 space-y-1">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-[11px] sm:text-xs text-slate-300 space-y-1">
           <p id="t_mInfo1" class="text-amber-400 font-bold">💡 အလိုအလျောက် တွက်ချက်ပုံ -</p>
           <p id="t_mInfo2">• စုကြေး + အတိုး စုစုပေါင်းကို "လက်ကျန်ငွေ စာရင်းချုပ်" တွင် ပေါင်းထည့်ပေးမည်။</p>
           <p id="t_mInfo3">• ရှိပြီးသား အဖွဲ့ဝင်များထံ စုကြေးအရင်း သီးသန့်၊ အတိုး သီးသန့် ညီတူညီမျှ ခွဲဝေပေးမည်။</p>
         </div>
 
         <div class="flex space-x-2 pt-2 border-t border-slate-800">
-          <button type="button" id="t_mCancelBtn" onclick="closeMonthlyModal()" class="w-1/2 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer">မလုပ်တော့ပါ</button>
-          <button type="submit" id="t_mSaveBtn" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md cursor-pointer">ထည့်သွင်း ခွဲဝေမည်</button>
+          <button type="button" id="t_mCancelBtn" onclick="closeMonthlyModal()" class="w-1/2 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-bold rounded-xl cursor-pointer">မလုပ်တော့ပါ</button>
+          <button type="submit" id="t_mSaveBtn" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md cursor-pointer">ထည့်သွင်း ခွဲဝေမည်</button>
         </div>
       </form>
 
       <div class="border-t border-slate-800 pt-3 space-y-2">
-        <h4 id="t_mHistoryTitle" class="text-xs font-bold text-slate-300">📜 ထည့်သွင်းပြီးလများ မှတ်တမ်း</h4>
+        <h4 id="t_mHistoryTitle" class="text-xs sm:text-sm font-bold text-slate-300">📜 ထည့်သွင်းပြီးလများ မှတ်တမ်း</h4>
         <div id="monthlyHistoryContainer" class="max-h-40 overflow-y-auto space-y-2 pr-1"></div>
       </div>
 
@@ -409,9 +443,9 @@
 
   <!-- MEMBER EDIT/ADD MODAL -->
   <div id="memberModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto overflow-x-hidden">
-    <div class="bg-cardBg border border-slate-800 w-full max-w-md rounded-3xl p-4 sm:p-5 space-y-4 shadow-2xl my-auto min-w-0 overflow-hidden">
+    <div class="bg-cardBg border border-slate-800 w-full max-w-md md:max-w-lg rounded-3xl p-4 sm:p-6 space-y-4 shadow-2xl my-auto min-w-0 overflow-hidden">
       <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
-        <h3 id="t_modalTitle" class="text-sm font-bold text-amber-400 break-words min-w-0 flex-1">အဖွဲ့ဝင် အချက်အလက် ပြင်ဆင်ရန်</h3>
+        <h3 id="t_modalTitle" class="text-sm sm:text-base font-bold text-amber-400 break-words min-w-0 flex-1">အဖွဲ့ဝင် အချက်အလက် ပြင်ဆင်ရန်</h3>
         <button onclick="closeMemberModal()" class="text-slate-400 hover:text-white text-base font-bold px-2 py-1 cursor-pointer shrink-0">✕</button>
       </div>
 
@@ -420,37 +454,37 @@
 
         <div class="min-w-0">
           <label id="t_labelName" class="block text-xs font-bold text-slate-300 mb-1.5 break-words">အဖွဲ့ဝင် အမည်</label>
-          <input type="text" id="mName" required class="w-full px-3 py-2.5 text-xs font-bold" placeholder="အမည်ထည့်ရန်">
+          <input type="text" id="mName" required class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold" placeholder="အမည်ထည့်ရန်">
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 sm:gap-3 min-w-0">
           <div class="min-w-0">
             <label id="t_labelSavings" class="block text-[11px] sm:text-xs font-bold text-slate-300 mb-1.5 break-words leading-snug">လစဉ် စုကြေး အရင်း</label>
-            <input type="text" id="mSavings" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this); autoCalculateSplitInterest();" class="w-full px-2.5 sm:px-3 py-2.5 text-xs font-bold text-emerald-400">
+            <input type="text" id="mSavings" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this); autoCalculateSplitInterest();" class="w-full px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm font-bold text-emerald-400">
           </div>
           <div class="min-w-0">
             <label id="t_labelInterestShare" class="block text-[11px] sm:text-xs font-bold text-slate-300 mb-1.5 break-words leading-snug">ရရှိထားသော အတိုး</label>
-            <input type="text" id="mInterestShare" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this); autoCalculateSplitInterest();" class="w-full px-2.5 sm:px-3 py-2.5 text-xs font-bold text-emerald-400">
+            <input type="text" id="mInterestShare" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this); autoCalculateSplitInterest();" class="w-full px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm font-bold text-emerald-400">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 sm:gap-3 min-w-0">
           <div class="min-w-0">
             <label id="t_labelLoan" class="block text-[11px] sm:text-xs font-bold text-slate-300 mb-1.5 break-words leading-snug">ချေးငွေ စုစုပေါင်း (အရင်း)</label>
-            <input type="text" id="mLoan" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this); autoCalculateSplitInterest();" onchange="autoCalculateSplitInterest()" onkeyup="autoCalculateSplitInterest()" onblur="restoreZeroOnBlur(this); autoCalculateSplitInterest();" class="w-full px-2.5 sm:px-3 py-2.5 text-xs font-bold text-amber-400">
+            <input type="text" id="mLoan" inputmode="decimal" value="0" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this); autoCalculateSplitInterest();" onchange="autoCalculateSplitInterest()" onkeyup="autoCalculateSplitInterest()" onblur="restoreZeroOnBlur(this); autoCalculateSplitInterest();" class="w-full px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm font-bold text-amber-400">
           </div>
           <div class="min-w-0">
             <label id="t_labelInterest" class="block text-[11px] sm:text-xs font-bold text-rose-500 mb-1.5 break-words leading-snug">ပေးရန် အတိုး (အလိုအလျောက်)</label>
-            <input type="text" id="mInterest" value="0" readonly tabindex="-1" class="w-full px-2.5 sm:px-3 py-2.5 text-xs font-bold text-rose-500 border-rose-500/40 select-none">
+            <input type="text" id="mInterest" value="0" readonly tabindex="-1" class="w-full px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm font-bold text-rose-500 border-rose-500/40 select-none">
           </div>
         </div>
-        <p id="t_autoInterestHint" class="text-[10px] text-slate-400 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-1.5 break-words leading-relaxed">
+        <p id="t_autoInterestHint" class="text-[10px] sm:text-xs text-slate-400 bg-slate-900/80 border border-slate-800 rounded-lg px-2.5 py-2 break-words leading-relaxed">
           💡 (စုကြေးအရင်း + ရရှိအတိုး) အထိ ၂% နှင့် ပိုချေးငွေအပေါ် ၅% ဖြင့် အလိုအလျောက် တွက်ချက်ပေးပါသည်။ ပေးရန် အတိုးကို ကိုယ်တိုင်ပြင်ဆင်မရအောင် ထိန်းချုပ်ထားပါသည်။
         </p>
 
         <div class="flex gap-2 pt-2 border-t border-slate-800 w-full min-w-0">
-          <button type="button" id="t_cancelBtn" onclick="closeMemberModal()" class="w-1/2 min-w-0 py-2.5 px-2 bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer truncate">မလုပ်တော့ပါ</button>
-          <button type="submit" id="t_saveBtn" class="w-1/2 min-w-0 py-2.5 px-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl shadow-md cursor-pointer truncate">သိမ်းဆည်းမည်</button>
+          <button type="button" id="t_cancelBtn" onclick="closeMemberModal()" class="w-1/2 min-w-0 py-2.5 px-2 bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-bold rounded-xl cursor-pointer truncate">မလုပ်တော့ပါ</button>
+          <button type="submit" id="t_saveBtn" class="w-1/2 min-w-0 py-2.5 px-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold rounded-xl shadow-md cursor-pointer truncate">သိမ်းဆည်းမည်</button>
         </div>
       </form>
     </div>
@@ -458,40 +492,40 @@
 
   <!-- DASHBOARD / NET CALCULATION MODAL -->
   <div id="dashboardModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardBg border border-slate-800 w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl my-auto">
+    <div class="bg-cardBg border border-slate-800 w-full max-w-md md:max-w-lg rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 id="t_dashTitle" class="text-sm font-bold text-amber-400">📈 လက်ကျန်ငွေ စာရင်းချုပ်</h3>
+        <h3 id="t_dashTitle" class="text-sm sm:text-base font-bold text-amber-400">📈 လက်ကျန်ငွေ စာရင်းချုပ်</h3>
         <button onclick="closeDashboardModal()" class="text-slate-400 hover:text-white text-base font-bold px-2 py-1 cursor-pointer">✕</button>
       </div>
 
-      <div class="space-y-3.5 text-xs">
-        <div class="bg-emerald-950/20 border border-emerald-900/40 rounded-2xl p-3.5 space-y-1.5">
+      <div class="space-y-3.5 text-xs sm:text-sm">
+        <div class="bg-emerald-950/20 border border-emerald-900/40 rounded-2xl p-3.5 sm:p-4 space-y-1.5">
           <label id="t_dashSec1" class="block font-bold text-emerald-400">၁။ စုစုပေါင်း ငွေကြေးနှင့် အတိုးရရှိမှု</label>
-          <div class="flex items-center justify-between">
-            <input type="text" id="dashTotalSavingsInput" inputmode="decimal" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this); calculateDashboardNet();" class="w-2/3 bg-darkBg border border-emerald-800/60 rounded-xl px-3 py-2 text-xs font-bold text-right text-emerald-400">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" id="dashTotalSavingsInput" inputmode="decimal" onfocus="clearZeroOnFocus(this)" oninput="handleFormattedInput(this)" onblur="restoreZeroOnBlur(this); calculateDashboardNet();" class="w-2/3 bg-darkBg border border-emerald-800/60 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-right text-emerald-400">
             <span class="font-bold text-emerald-400 currency-label">ကျပ်</span>
           </div>
         </div>
 
-        <div class="bg-amber-950/20 border border-amber-900/40 rounded-2xl p-3.5 space-y-1.5">
+        <div class="bg-amber-950/20 border border-amber-900/40 rounded-2xl p-3.5 sm:p-4 space-y-1.5">
           <label id="t_dashSec2" class="block font-bold text-amber-400">၂။ ချေးငွေ စုစုပေါင်း (အရင်း)</label>
-          <div class="flex items-center justify-between">
-            <input type="text" id="dashTotalLoanInput" readonly class="w-2/3 bg-darkBg border border-amber-800/60 rounded-xl px-3 py-2 text-xs font-bold text-right text-amber-400">
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" id="dashTotalLoanInput" readonly class="w-2/3 bg-darkBg border border-amber-800/60 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-right text-amber-400">
             <span class="font-bold text-amber-400 currency-label">ကျပ်</span>
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between">
           <span id="t_dashSec3" class="font-bold text-slate-200">လက်ကျန်ငွေ စုစုပေါင်း</span>
-          <span id="dashNetBalanceDisplay" class="font-black text-sm text-indigo-400">0 ကျပ်</span>
+          <span id="dashNetBalanceDisplay" class="font-black text-sm sm:text-base text-indigo-400">0 ကျပ်</span>
         </div>
 
-        <p id="t_dashFooter" class="text-[10px] text-slate-400 text-center">ဤ စာရင်းဇယားသည် စနစ်မှ စာရင်းများအတိုင်း အလိုအလျောက် ထုတ်ပေးခြင်း ဖြစ်ပါသည်။</p>
+        <p id="t_dashFooter" class="text-[10px] sm:text-xs text-slate-400 text-center">ဤ စာရင်းဇယားသည် စနစ်မှ စာရင်းများအတိုင်း အလိုအလျောက် ထုတ်ပေးခြင်း ဖြစ်ပါသည်။</p>
       </div>
 
       <div class="flex space-x-2 pt-2 border-t border-slate-800">
-        <button type="button" id="t_closeBtn" onclick="closeDashboardModal()" class="w-1/2 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold rounded-xl shadow-sm cursor-pointer">ပိတ်မည်</button>
-        <button type="button" onclick="shareDashboardPDF()" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-1 shadow-md cursor-pointer">
+        <button type="button" id="t_closeBtn" onclick="closeDashboardModal()" class="w-1/2 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-bold rounded-xl shadow-sm cursor-pointer">ပိတ်မည်</button>
+        <button type="button" onclick="shareDashboardPDF()" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center space-x-1 shadow-md cursor-pointer">
           <span id="t_sharePdfBtn">🚀 PDF ပို့မည်</span>
         </button>
       </div>
@@ -500,16 +534,16 @@
 
   <!-- STATEMENT MODAL -->
   <div id="statementModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
-    <div class="bg-white text-slate-900 w-full max-w-sm rounded-3xl p-5 space-y-3.5 shadow-2xl my-auto relative">
+    <div class="bg-white text-slate-900 w-full max-w-sm md:max-w-md rounded-3xl p-5 space-y-3.5 shadow-2xl my-auto relative">
       <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
         <div>
-          <h3 id="stmtName" class="text-sm font-bold text-slate-900">အမည်</h3>
-          <p id="t_stmtSubTitle" class="text-[10px] text-slate-500">အဖွဲ့ဝင် လစဉ် ငွေစာရင်း အခိုင်အမာ (Monthly Statement)</p>
+          <h3 id="stmtName" class="text-sm sm:text-base font-bold text-slate-900">အမည်</h3>
+          <p id="t_stmtSubTitle" class="text-[10px] sm:text-xs text-slate-500">အဖွဲ့ဝင် လစဉ် ငွေစာရင်း အခိုင်အမာ (Monthly Statement)</p>
         </div>
         <button onclick="closeStatementModal()" class="text-slate-400 hover:text-slate-900 text-base font-bold px-2 py-1 cursor-pointer">✕</button>
       </div>
 
-      <div id="printableSlip" class="bg-white rounded-2xl p-3 space-y-3 border border-slate-200 text-xs">
+      <div id="printableSlip" class="bg-white rounded-2xl p-3.5 space-y-3 border border-slate-200 text-xs">
         <div class="text-center pb-2 border-b border-dashed border-slate-300">
           <h4 id="t_slipTeamHeader" class="font-bold text-sm text-indigo-950">အဖွဲ့လိုက် စုကြေး & ချေးငွေ အသင်း</h4>
           <p class="text-[10px] text-slate-500">Date: <span id="stmtDate">27-10-2026</span></p>
@@ -551,8 +585,8 @@
       </div>
 
       <div class="flex space-x-2 pt-2">
-        <button type="button" id="t_stmtCloseBtn" onclick="closeStatementModal()" class="w-1/2 py-2.5 bg-slate-200 text-slate-700 text-xs font-bold rounded-xl shadow-sm cursor-pointer">ပိတ်မည်</button>
-        <button type="button" onclick="shareMemberPDF()" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-1 shadow-md cursor-pointer">
+        <button type="button" id="t_stmtCloseBtn" onclick="closeStatementModal()" class="w-1/2 py-2.5 bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold rounded-xl shadow-sm cursor-pointer">ပိတ်မည်</button>
+        <button type="button" onclick="shareMemberPDF()" class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold rounded-xl flex items-center justify-center space-x-1 shadow-md cursor-pointer">
           <span id="t_stmtSharePdfBtn">🚀 PDF ပို့မည်</span>
         </button>
       </div>
@@ -561,24 +595,24 @@
 
   <!-- PASSWORD / TEAM NAME / BACKUP SETTINGS MODAL -->
   <div id="passwordModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardBg border border-slate-800 w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl my-auto">
+    <div class="bg-cardBg border border-slate-800 w-full max-w-sm md:max-w-md rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 id="t_settingsTitle" class="text-sm font-bold text-slate-100">⚙️ အဖွဲ့ & လော့ဂ်အင် ပြင်ဆင်ရန်</h3>
+        <h3 id="t_settingsTitle" class="text-sm sm:text-base font-bold text-slate-100">⚙️ အဖွဲ့ & လော့ဂ်အင် ပြင်ဆင်ရန်</h3>
         <button onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-white text-base font-bold px-2 py-1 cursor-pointer">✕</button>
       </div>
 
       <div class="space-y-3">
         <div>
           <label id="t_setTeamName" class="block text-xs font-bold text-slate-300 mb-1.5">အဖွဲ့/အစည်း အမည်</label>
-          <input type="text" id="newTeamName" class="w-full px-3 py-2.5 text-xs font-bold">
+          <input type="text" id="newTeamName" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold">
         </div>
         <div>
           <label id="t_setUsername" class="block text-xs font-bold text-slate-300 mb-1.5">Username အသစ်</label>
-          <input type="text" id="newUsername" class="w-full px-3 py-2.5 text-xs font-bold" placeholder="Username အသစ်">
+          <input type="text" id="newUsername" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold" placeholder="Username အသစ်">
         </div>
         <div>
           <label id="t_setPassword" class="block text-xs font-bold text-slate-300 mb-1.5">Password အသစ်</label>
-          <input type="password" id="newPassword" class="w-full px-3 py-2.5 text-xs font-bold" placeholder="Password အသစ်">
+          <input type="password" id="newPassword" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold" placeholder="Password အသစ်">
         </div>
       </div>
 
@@ -597,15 +631,15 @@
       </div>
 
       <div class="flex space-x-2 pt-2 border-t border-slate-800">
-        <button type="button" id="t_setCancelBtn" onclick="closeChangePasswordModal()" class="w-1/2 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer">မလုပ်တော့ပါ</button>
-        <button type="button" id="t_setSaveBtn" onclick="saveSettings()" class="w-1/2 py-2.5 bg-amber-500 text-slate-950 text-xs font-bold rounded-xl shadow-md cursor-pointer">သိမ်းဆည်းမည်</button>
+        <button type="button" id="t_setCancelBtn" onclick="closeChangePasswordModal()" class="w-1/2 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 text-xs sm:text-sm font-bold rounded-xl cursor-pointer">မလုပ်တော့ပါ</button>
+        <button type="button" id="t_setSaveBtn" onclick="saveSettings()" class="w-1/2 py-2.5 bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl shadow-md cursor-pointer">သိမ်းဆည်းမည်</button>
       </div>
     </div>
   </div>
 
   <!-- CUSTOM DELETE CONFIRMATION MODAL -->
   <div id="deleteConfirmModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardBg border border-rose-500/40 w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-2xl my-auto text-center">
+    <div class="bg-cardBg border border-rose-500/40 w-full max-w-xs sm:max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl my-auto text-center">
       <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-400 text-xl">🗑️</div>
       <div class="space-y-1.5">
         <h3 id="t_delConfirmTitle" class="text-sm font-bold text-rose-400">ဖျက်သိမ်းရန် အတည်ပြုပါ</h3>
@@ -621,7 +655,7 @@
   <!-- HIDDEN PDF TEMPLATES FOR html2canvas -->
   <div style="position: fixed; left: -9999px; top: 0; width: 650px; pointer-events: none;">
     <!-- Borrowers Compact Table PDF Template (Supports Auto Multi-Page) -->
-    <div id="pdfBorrowersTemplate" class="bg-white text-slate-900 p-7 pdf-bold-frame space-y-4" style="width: 650px; font-family: 'Pyidaungsu', sans-serif; letter-spacing: 0;">
+    <div id="pdfBorrowersTemplate" class="bg-white text-slate-900 p-7 pdf-bold-frame space-y-4" style="width: 650px; letter-spacing: 0;">
       <div class="text-center border-b-2 border-slate-300 pb-3 space-y-1">
         <h2 id="pdfBlTeamName" class="text-2xl font-bold text-indigo-950" style="letter-spacing: 0; line-height: 1.5;">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfBlSubtitle" class="text-base font-bold text-rose-700" style="letter-spacing: 0; line-height: 1.4;">💳 ချေးငွေရယူထားသူများ စာရင်းချုပ်</p>
@@ -674,7 +708,7 @@
     </div>
 
     <!-- Upgraded Dashboard PDF Template -->
-    <div id="pdfDashboardTemplate" class="bg-white text-slate-900 p-8 pdf-bold-frame space-y-6" style="width: 600px; font-family: 'Pyidaungsu', sans-serif; letter-spacing: 0;">
+    <div id="pdfDashboardTemplate" class="bg-white text-slate-900 p-8 pdf-bold-frame space-y-6" style="width: 600px; letter-spacing: 0;">
       <div class="text-center border-b-2 border-slate-300 pb-4 space-y-1">
         <h2 id="pdfDashTeamName" class="text-2xl font-bold text-indigo-950" style="letter-spacing: 0; line-height: 1.5;">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfDashSubtitle" class="text-sm font-bold text-slate-600" style="letter-spacing: 0; line-height: 1.4;">အဖွဲ့လိုက် စုကြေး & ချေးငွေ အကျဉ်းချုပ်</p>
@@ -698,7 +732,7 @@
     </div>
 
     <!-- Member Statement PDF Template -->
-    <div id="pdfStatementTemplate" class="bg-white text-slate-900 p-7 pdf-bold-frame space-y-4" style="width: 600px; font-family: 'Pyidaungsu', sans-serif; letter-spacing: 0;">
+    <div id="pdfStatementTemplate" class="bg-white text-slate-900 p-7 pdf-bold-frame space-y-4" style="width: 600px; letter-spacing: 0;">
       <div class="text-center border-b-2 border-slate-800 pb-3.5">
         <h2 id="pdfStmtTeamName" class="text-2xl font-bold text-indigo-950" style="letter-spacing: 0; line-height: 1.5;">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfStmtSubTitle" class="text-sm text-slate-500">အဖွဲ့ဝင် လစဉ် ငွေစာရင်း အခိုင်အမာ (Monthly Statement)</p>
@@ -777,13 +811,13 @@
       if (!badge) return;
       if (status === 'live') {
         badge.innerText = '☁️ Live';
-        badge.className = 'px-1.5 py-1 rounded-lg bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold';
+        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] sm:text-xs font-bold';
       } else if (status === 'syncing') {
         badge.innerText = '🔄 Sync';
-        badge.className = 'px-1.5 py-1 rounded-lg bg-amber-950/90 border border-amber-500/40 text-amber-300 text-[10px] font-bold';
+        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-amber-950/90 border border-amber-500/40 text-amber-300 text-[10px] sm:text-xs font-bold';
       } else {
         badge.innerText = '☁️ Local';
-        badge.className = 'px-1.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 text-[10px] font-bold';
+        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 text-[10px] sm:text-xs font-bold';
       }
     }
 
@@ -1013,16 +1047,18 @@
       const quickGrid = document.getElementById('quickOptionsGrid');
       const quickAddCard = document.getElementById('quickAddMemberCard');
       const quickMonthlyCard = document.getElementById('quickMonthlyEntryCard');
+      const summaryGrid = document.getElementById('summaryCardsGrid');
       const membersAddBtn = document.getElementById('membersAddNewBtn');
       const headerSettingsBtn = document.getElementById('headerSettingsBtn');
       const headerLockBtn = document.getElementById('headerLockBtn');
       const dashSavingsInput = document.getElementById('dashTotalSavingsInput');
 
       if (isReadOnlyMode && !isAdminAuthenticated) {
-        if (roBanner) roBanner.style.display = 'flex';
+        if (roBanner) roBanner.style.display = 'block';
         if (quickAddCard) quickAddCard.style.display = 'none';
-        if (quickGrid) quickGrid.className = 'grid grid-cols-1 gap-3 w-full';
+        if (quickGrid) quickGrid.className = 'grid grid-cols-1 gap-3 sm:gap-5 w-full';
         if (quickMonthlyCard) quickMonthlyCard.style.display = 'none';
+        if (summaryGrid) summaryGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5 w-full';
         if (membersAddBtn) membersAddBtn.style.display = 'none';
         if (headerSettingsBtn) headerSettingsBtn.style.display = 'none';
         if (headerLockBtn) {
@@ -1033,8 +1069,9 @@
       } else {
         if (roBanner) roBanner.style.display = 'none';
         if (quickAddCard) quickAddCard.style.display = 'flex';
-        if (quickGrid) quickGrid.className = 'grid grid-cols-2 gap-3 w-full';
+        if (quickGrid) quickGrid.className = 'grid grid-cols-2 gap-3 sm:gap-5 w-full';
         if (quickMonthlyCard) quickMonthlyCard.style.display = 'flex';
+        if (summaryGrid) summaryGrid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 w-full';
         if (membersAddBtn) membersAddBtn.style.display = 'flex';
         if (headerSettingsBtn) headerSettingsBtn.style.display = 'flex';
         if (headerLockBtn) {
@@ -1047,15 +1084,16 @@
     }
 
     function enterMemberReadOnlyMode() {
+      const t = translations[currentLang] || translations.my;
       isAdminAuthenticated = false;
       isReadOnlyMode = true;
       clearLoginError();
       document.getElementById('loginView').style.display = 'none';
-      document.getElementById('mainHeader').style.display = 'flex';
+      document.getElementById('mainHeader').style.display = 'block';
       document.getElementById('menuView').style.display = 'block';
       document.getElementById('membersView').style.display = 'none';
       applyAccessRoleUI();
-      showToast('☁️ အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) • Live Cloud Sync');
+      showToast('☁️ ' + t.readOnlyNotice);
     }
 
     function openAdminLoginFromReadOnly() {
@@ -1083,8 +1121,9 @@
     }
 
     function requireAdminPermission() {
+      const t = translations[currentLang] || translations.my;
       if (isAdminAuthenticated && !isReadOnlyMode) return true;
-      showToast('🔒 ဤလုပ်ဆောင်ချက်ကို Admin သာ ပြုလုပ်နိုင်ပါသည်');
+      showToast(t.adminOnlyToast || '🔒 ဤလုပ်ဆောင်ချက်ကို Admin သာ ပြုလုပ်နိုင်ပါသည်');
       return false;
     }
 
@@ -1121,6 +1160,7 @@
     const translations = {
       my: {
         currency: 'ကျပ်',
+        adminOnlyToast: '🔒 ဤလုပ်ဆောင်ချက်ကို Admin သာ ပြုလုပ်နိုင်ပါသည်',
         loginTitle: 'စနစ်သို့ ဝင်ရောက်ရန်',
         loginSubtitle: 'Username နှင့် Password ဖြင့် ဝင်ရောက်ပါ',
         userLabel: 'Username',
@@ -1166,6 +1206,8 @@
         sLoanLbl: 'ချေးယူထားသော အရင်း',
         sIntLbl: 'လစဉ် ပေးရန် အတိုး',
         sTotLoanLbl: 'ချေးငွေ စုစုပေါင်း',
+        tier2Fmt: (amt, curr) => `• ၂% အတိုး (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• ၅% အတိုး (${amt} ${curr})`,
         slipSec3: '၃။ အပြီးသတ် စာရင်းချုပ် (Net Calculation)',
         calcPlusLbl: '(+) စုစုပေါင်း ငွေစု + အတိုးရရှိမှု',
         calcMinusLbl: '(-) နှုတ် - ချေးယူထားသော အရင်း + အတိုး',
@@ -1244,6 +1286,7 @@
       },
       en: {
         currency: 'MMK',
+        adminOnlyToast: '🔒 Only Admin can perform this action',
         loginTitle: 'System Login',
         loginSubtitle: 'Enter with Username and Password',
         userLabel: 'Username',
@@ -1289,6 +1332,8 @@
         sLoanLbl: 'Principal Loan',
         sIntLbl: 'Monthly Interest',
         sTotLoanLbl: 'Total Loan',
+        tier2Fmt: (amt, curr) => `• 2% Interest (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• 5% Interest (${amt} ${curr})`,
         slipSec3: '3. Net Calculation',
         calcPlusLbl: '(+) Total Savings + Interest',
         calcMinusLbl: '(-) Less - Principal Loan + Interest',
@@ -1364,11 +1409,522 @@
         delConfirmHistoryMsg: (month) => `Delete "${month}" monthly entry and reverse distributed balances?`,
         delCancelBtn: 'Cancel',
         delProceedBtn: 'Delete'
+      },
+      ms: {
+        currency: 'RM',
+        adminOnlyToast: '🔒 Hanya Admin boleh melakukan tindakan ini',
+        loginTitle: 'Log Masuk Sistem',
+        loginSubtitle: 'Masukkan Nama Pengguna dan Kata Laluan',
+        userLabel: 'Nama Pengguna',
+        passLabel: 'Kata Laluan',
+        loginBtn: 'Log Masuk',
+        memberViewBtn: 'Paparan Ahli (Baca Sahaja)',
+        readOnlyNotice: 'Mod Baca Sahaja Ahli • Auto-Segerak Awan',
+        headerSubtitle: 'Sistem Simpanan & Pinjaman Kumpulan',
+        bannerTitle: 'Persatuan Simpanan & Pinjaman Kumpulan',
+        bannerDesc: 'Urus simpanan bulanan dan faedah pinjaman dengan mudah.',
+        viewMembersBtn: '👥 Lihat Senarai Ahli',
+        addMemberQuick: 'Tambah Ahli Baru',
+        dashboardQuick: 'Ringkasan Baki',
+        backMenu: '⬅️ Kembali ke Utama',
+        addNewBtn: '➕ Tambah Baru',
+        memberCount: (n) => `Senarai Ahli (${n})`,
+        searchPlaceholder: 'Cari nama ahli...',
+        editMember: '✍️ Edit',
+        viewSlip: '📄 Penyata',
+        delete: '🗑️ Padam',
+        modalTitle: 'Butiran Maklumat Ahli',
+        labelName: 'Nama Ahli',
+        labelSavings: 'Pokok Simpanan Bulanan',
+        labelInterestShare: 'Bahagian Faedah Terkumpul',
+        labelLoan: 'Pinjaman Pokok',
+        labelInterest: 'Faedah Bulanan (Auto)',
+        cancelBtn: 'Batal',
+        saveBtn: 'Simpan',
+        dashTitle: '📈 Ringkasan Baki Keseluruhan',
+        dashSec1: '1. Jumlah Dana & Faedah Diperoleh',
+        dashSec2: '2. Jumlah Pinjaman (Pokok)',
+        dashSec3: 'Jumlah Baki Bersih',
+        dashFooter: 'Laporan ini dijana secara automatik oleh sistem.',
+        closeBtn: 'Tutup',
+        sharePdfBtn: '🚀 Kongsi PDF',
+        stmtSubTitle: 'Penyata Akaun Bulanan Ahli',
+        slipTeamHeader: 'Persatuan Simpanan & Pinjaman Kumpulan',
+        slipSec1: '1. Simpanan & Bahagian Faedah',
+        sSavingsLbl: 'Jumlah Pokok Simpanan',
+        sIntShareLbl: 'Jumlah Bahagian Faedah',
+        sTotSavLbl: 'Jumlah Dana Boleh Terima',
+        slipSec2: '2. Baki Pinjaman',
+        sLoanLbl: 'Pinjaman Pokok',
+        sIntLbl: 'Faedah Bulanan',
+        sTotLoanLbl: 'Jumlah Pinjaman',
+        tier2Fmt: (amt, curr) => `• Faedah 2% (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• Faedah 5% (${amt} ${curr})`,
+        slipSec3: '3. Pengiraan Bersih (Net)',
+        calcPlusLbl: '(+) Jumlah Simpanan + Faedah',
+        calcMinusLbl: '(-) Tolak - Pinjaman Pokok + Faedah',
+        calcFinalLbl: 'Baki Bersih Akhir Boleh Terima',
+        calcFinalPayableLbl: 'Baki Bersih Akhir Perlu Dibayar',
+        settingsTitle: '⚙️ Tetapan Kumpulan & Log Masuk',
+        setTeamName: 'Nama Kumpulan / Organisasi',
+        setUsername: 'Nama Pengguna Baru',
+        setPassword: 'Kata Laluan Baru',
+        toastSaved: '✅ Disimpan & disegerakkan ke Awan',
+        toastLoginOk: 'Berjaya log masuk',
+        toastLoginErr: 'Nama Pengguna atau Kata Laluan salah.',
+        toastWrongUser: '⚠️ Nama Pengguna salah. Sila semak semula.',
+        toastWrongPass: '⚠️ Kata Laluan salah. Sila semak semula.',
+        toastWrongBoth: '⚠️ Nama Pengguna dan Kata Laluan kedua-duanya salah.',
+        toastDeleted: '🗑️ Ahli berjaya dipadamkan',
+        memberNotFound: 'Tiada rekod ahli ditemui',
+        monthlyTitle: '💰 Tambah Simpanan & Faedah Bulanan',
+        monthlySub: 'Diagihkan secara sama rata kepada ahli secara automatik',
+        labelMonth: 'Bulan (cth: Bulan 10 / Okt)',
+        labelAddSavings: 'Simpanan Bulanan Diterima',
+        labelAddInterest: 'Faedah Bulanan Diperoleh',
+        mInfo1: '💡 Panduan Pengiraan Auto:',
+        mInfo2: '• (Simpanan + Faedah) akan ditambah ke Jumlah Dana dalam Ringkasan.',
+        mInfo3: '• Mengagihkan Simpanan & Faedah sama rata kepada semua ahli.',
+        mSubmitBtn: 'Tambah & Agihkan',
+        historyTitle: '📜 Sejarah Kemasukan Bulanan',
+        activityLogTitle: '📝 Log Aktiviti & Perubahan',
+        noHistory: 'Tiada rekod bulanan ditambah lagi',
+        noActivityLog: 'Tiada log aktiviti direkodkan lagi',
+        noMembersErr: 'Sekurang-kurangnya 1 ahli diperlukan.',
+        toastHistoryDeleted: '🗑️ Rekod bulanan dipadam dan baki diselaraskan',
+        recInterestTitle: 'Faedah Boleh Terima Bulan Ini',
+        recInterestSub: 'Lihat pecahan faedah kadar 2% & 5%',
+        riTotalLabel: 'Jumlah Faedah Boleh Terima Bulan Ini',
+        riRuleNote: '2% sehingga (Simpanan + Faedah), 5% atas pinjaman berlebihan',
+        riListTitle: '👥 Faedah Perlu Dibayar Setiap Ahli',
+        riNoBorrowers: 'Tiada ahli perlu membayar faedah buat masa ini',
+        riRate2Label: 'Faedah berjamin simpanan',
+        riRate5Label: 'Pinjaman berlebihan',
+        autoInterestHint: '💡 Mengira 2% sehingga (Simpanan + Faedah) & 5% atas pinjaman lebihan secara auto.',
+        borrowersTitle: 'Senarai Peminjam Aktif',
+        borrowersSub: 'Lihat pinjaman pokok, faedah & jumlah keseluruhan',
+        blCountLabel: 'Jumlah Peminjam',
+        blPrincipalLabel: 'Jumlah Pinjaman Pokok',
+        blInterestLabel: 'Jumlah Faedah Perlu Dibayar',
+        blGrandLabel: 'Jumlah Pokok + Faedah',
+        blListHeader: '👥 Pecahan Setiap Peminjam',
+        blNoData: 'Tiada peminjam aktif ditemui buat masa ini',
+        unitPerson: 'Orang',
+        shortPrincipal: 'Pokok',
+        shortInterest: 'Faedah',
+        shortSavings: 'Simpanan',
+        shortTotal: 'Jumlah',
+        riSavingsEquityLbl: 'Simpanan + Faedah',
+        riLoanPrincipalLbl: 'Pinjaman Pokok',
+        thNo: 'Bil.',
+        pdfCreating: 'Menjana fail PDF...',
+        pdfSharedOk: 'Berjaya dikongsi',
+        pdfDownloadedOk: 'PDF berjaya dimuat turun',
+        pdfError: 'Ralat menjana fail PDF',
+        backupExportOk: '✅ Fail sandaran (Backup) berjaya dieksport',
+        backupInvalid: '❌ Format fail sandaran tidak sah',
+        backupImportOk: (n) => `✅ Sandaran dipulihkan (${n} ahli)`,
+        backupReadErr: '❌ Ralat membaca fail sandaran',
+        namePlaceholder: 'Masukkan nama ahli',
+        monthPlaceholder: 'cth: Bulan 10 (Okt)',
+        backupSectionTitle: '💾 Sandaran & Pulihkan Data (Backup)',
+        backupExportBtn: '📤 Eksport Fail Backup',
+        backupRestoreBtn: '📥 Pulihkan Fail Backup',
+        delConfirmTitle: 'Sahkan Pemadaman',
+        delConfirmMemberMsg: (name) => `Adakah anda pasti mahu memadam "${name}"?`,
+        delConfirmHistoryMsg: (month) => `Padam rekod "${month}" dan tolak semula baki agihan?`,
+        delCancelBtn: 'Batal',
+        delProceedBtn: 'Padam'
+      },
+      ne: {
+        currency: 'NPR',
+        adminOnlyToast: '🔒 यो कार्य केवल एडमिनले मात्र गर्न सक्नुहुन्छ',
+        loginTitle: 'प्रणाली लगइन',
+        loginSubtitle: 'प्रयोगकर्ता नाम र पासवर्ड प्रविष्ट गर्नुहोस्',
+        userLabel: 'प्रयोगकर्ता नाम (Username)',
+        passLabel: 'पासवर्ड (Password)',
+        loginBtn: 'लगइन गर्नुहोस्',
+        memberViewBtn: 'सदस्य दृश्य (हेर्ने मात्र)',
+        readOnlyNotice: 'सदस्य दृश्य (Read-Only) • क्लाउड सिंक',
+        headerSubtitle: 'समूह बचत तथा ऋण प्रणाली',
+        bannerTitle: 'समूह बचत तथा ऋण संघ',
+        bannerDesc: 'मासिक बचत र ऋणको ब्याज सजिलै व्यवस्थापन गर्नुहोस्।',
+        viewMembersBtn: '👥 सदस्यहरूको सूची हेर्नुहोस्',
+        addMemberQuick: 'नयाँ सदस्य थप्नुहोस्',
+        dashboardQuick: 'बाँकी रकम सारांश',
+        backMenu: '⬅️ मुख्य पृष्ठमा फर्कनुहोस्',
+        addNewBtn: '➕ नयाँ थप्नुहोस्',
+        memberCount: (n) => `सदस्यहरू (${n}) को सूची`,
+        searchPlaceholder: 'सदस्यको नाम खोज्नुहोस्...',
+        editMember: '✍️ सम्पादन',
+        viewSlip: '📄 विवरण',
+        delete: '🗑️ हटाउनुहोस्',
+        modalTitle: 'सदस्य विवरण सम्पादन',
+        labelName: 'सदस्यको नाम',
+        labelSavings: 'मासिक बचत साँवा',
+        labelInterestShare: 'प्राप्त ब्याज हिस्सा',
+        labelLoan: 'कुल ऋण (साँवा)',
+        labelInterest: 'तिर्नुपर्ने मासिक ब्याज (स्वचालित)',
+        cancelBtn: 'रद्द गर्नुहोस्',
+        saveBtn: 'सुरक्षित गर्नुहोस्',
+        dashTitle: '📈 बाँकी रकम सारांश',
+        dashSec1: '१. कुल बचत तथा प्राप्त ब्याज',
+        dashSec2: '२. कुल ऋण (साँवा)',
+        dashSec3: 'कुल खुद बाँकी रकम',
+        dashFooter: 'यो विवरण प्रणालीद्वारा स्वचालित रूपमा तयार गरिएको हो।',
+        closeBtn: 'बन्द गर्नुहोस्',
+        sharePdfBtn: '🚀 PDF पठाउनुहोस्',
+        stmtSubTitle: 'सदस्य मासिक खाता विवरण',
+        slipTeamHeader: 'समूह बचत तथा ऋण संघ',
+        slipSec1: '१. बचत तथा ब्याज हिस्सा',
+        sSavingsLbl: 'कुल जम्मा बचत साँवा',
+        sIntShareLbl: 'कुल प्राप्त ब्याज हिस्सा',
+        sTotSavLbl: 'कुल प्राप्त हुने रकम',
+        slipSec2: '२. ऋण विवरण बाँकी',
+        sLoanLbl: 'लिएको ऋण साँवा',
+        sIntLbl: 'मासिक तिर्नुपर्ने ब्याज',
+        sTotLoanLbl: 'कुल ऋण रकम',
+        tier2Fmt: (amt, curr) => `• २% ब्याज (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• ५% ब्याज (${amt} ${curr})`,
+        slipSec3: '३. अन्तिम हिसाब (Net Calculation)',
+        calcPlusLbl: '(+) कुल बचत + प्राप्त ब्याज',
+        calcMinusLbl: '(-) घटाउ - ऋण साँवा + ब्याज',
+        calcFinalLbl: 'अन्तिम प्राप्त हुने खुद बाँकी रकम',
+        calcFinalPayableLbl: 'अन्तिम तिर्नुपर्ने खुद बाँकी रकम',
+        settingsTitle: '⚙️ समूह र लगइन सेटिङ',
+        setTeamName: 'समूह / संस्थाको नाम',
+        setUsername: 'नयाँ प्रयोगकर्ता नाम',
+        setPassword: 'नयाँ पासवर्ड',
+        toastSaved: '✅ सुरक्षित गरी क्लाउडमा पठाइयो',
+        toastLoginOk: 'सफलतापूर्वक लगइन भयो',
+        toastLoginErr: 'प्रयोगकर्ता नाम वा पासवर्ड गलत छ।',
+        toastWrongUser: '⚠️ प्रयोगकर्ता नाम गलत छ। कृपया जाँच गर्नुहोस्।',
+        toastWrongPass: '⚠️ पासवर्ड गलत छ। कृपया जाँच गर्नुहोस्।',
+        toastWrongBoth: '⚠️ प्रयोगकर्ता नाम र पासवर्ड दुवै गलत छन्।',
+        toastDeleted: '🗑️ सदस्य सफलतापूर्वक हटाइयो',
+        memberNotFound: 'कुनै सदस्य फेला परेन',
+        monthlyTitle: '💰 मासिक बचत र ब्याज प्रविष्टि',
+        monthlySub: 'सदस्यहरूलाई स्वचालित रूपमा बराबर बाँडिनेछ',
+        labelMonth: 'महिनाको नाम (जस्तै: असोज / Oct)',
+        labelAddSavings: 'यस महिना प्राप्त बचत',
+        labelAddInterest: 'यस महिना प्राप्त ब्याज',
+        mInfo1: '💡 स्वचालित गणना नियम:',
+        mInfo2: '• (बचत + ब्याज) कुल कोष सारांशमा जोडिनेछ।',
+        mInfo3: '• सबै सदस्यहरूलाई बचत र ब्याज बराबर बाँडिनेछ।',
+        mSubmitBtn: 'थप्नुहोस् र बाँड्नुहोस्',
+        historyTitle: '📜 मासिक प्रविष्टि इतिहास',
+        activityLogTitle: '📝 गतिविधि लग अभिलेख',
+        noHistory: 'अहिलेसम्म मासिक विवरण थपिएको छैन',
+        noActivityLog: 'कुनै गतिविधि अभिलेख छैन',
+        noMembersErr: 'कम्तिमा १ सदस्य आवश्यक छ।',
+        toastHistoryDeleted: '🗑️ मासिक विवरण हटाइयो र हिसाब समायोजन गरियो',
+        recInterestTitle: 'यस महिना प्राप्त हुने ब्याज',
+        recInterestSub: '२% र ५% ब्याजदरको विवरण हेर्नुहोस्',
+        riTotalLabel: 'यस महिना प्राप्त हुने कुल ब्याज',
+        riRuleNote: '(बचत + ब्याज) सम्म २%, बढी ऋणमा ५% ब्याज लाग्नेछ',
+        riListTitle: '👥 प्रत्येक सदस्यले तिर्नुपर्ने ब्याज',
+        riNoBorrowers: 'हाल ब्याज तिर्नुपर्ने सदस्य कोही छैनन्',
+        riRate2Label: 'नियमित ब्याज',
+        riRate5Label: 'अतिरिक्त ऋण ब्याज',
+        autoInterestHint: '💡 (बचत + ब्याज) सम्म २% र बढी ऋणमा ५% स्वचालित गणना हुन्छ।',
+        borrowersTitle: 'ऋण लिने सदस्यहरूको सूची',
+        borrowersSub: 'ऋण साँवा, तिर्नुपर्ने ब्याज र कुल रकम हेर्नुहोस्',
+        blCountLabel: 'कुल ऋणी सदस्य',
+        blPrincipalLabel: 'कुल ऋण साँवा',
+        blInterestLabel: 'कुल तिर्नुपर्ने ब्याज',
+        blGrandLabel: 'कुल साँवा + ब्याज',
+        blListHeader: '👥 व्यक्तिगत ऋण र ब्याज विवरण',
+        blNoData: 'हाल ऋण लिने सदस्य कोही छैनन्',
+        unitPerson: 'जना',
+        shortPrincipal: 'साँवा',
+        shortInterest: 'ब्याज',
+        shortSavings: 'बचत',
+        shortTotal: 'जम्मा',
+        riSavingsEquityLbl: 'बचत + ब्याज',
+        riLoanPrincipalLbl: 'ऋण साँवा',
+        thNo: 'क्र.सं.',
+        pdfCreating: 'PDF फाइल बन्दैछ...',
+        pdfSharedOk: 'सफलतापूर्वक पठाइयो',
+        pdfDownloadedOk: 'PDF डाउनलोड भयो',
+        pdfError: 'PDF बनाउँदा त्रुटि भयो',
+        backupExportOk: '✅ ब्याकअप फाइल सुरक्षित गरियो',
+        backupInvalid: '❌ ब्याकअप फाइल ढाँचा गलत छ',
+        backupImportOk: (n) => `✅ ब्याकअप पुनर्स्थापित भयो (${n} सदस्य)`,
+        backupReadErr: '❌ ब्याकअप फाइल पढ्न समस्या भयो',
+        namePlaceholder: 'सदस्यको नाम लेख्नुहोस्',
+        monthPlaceholder: 'जस्तै: असोज (Oct)',
+        backupSectionTitle: '💾 डाटा ब्याकअप र पुनर्स्थापना',
+        backupExportBtn: '📤 ब्याकअप सुरक्षित गर्नुहोस्',
+        backupRestoreBtn: '📥 ब्याकअप पुनः राख्नुहोस्',
+        delConfirmTitle: 'हटाउने पुष्टि गर्नुहोस्',
+        delConfirmMemberMsg: (name) => `के तपाईं "${name}" को विवरण हटाउन निश्चित हुनुहुन्छ?`,
+        delConfirmHistoryMsg: (month) => `"${month}" को विवरण हटाएर हिसाब घटाउने हो?`,
+        delCancelBtn: 'रद्द गर्नुहोस्',
+        delProceedBtn: 'हटाउनुहोस्'
+      },
+      bn: {
+        currency: 'BDT',
+        adminOnlyToast: '🔒 শুধুমাত্র অ্যাডমিন এই কাজটি করতে পারবেন',
+        loginTitle: 'সিস্টেম লগইন',
+        loginSubtitle: 'ইউজারনেম এবং পাসওয়ার্ড দিয়ে প্রবেশ করুন',
+        userLabel: 'ইউজারনেম (Username)',
+        passLabel: 'পাসওয়ার্ড (Password)',
+        loginBtn: 'লগইন করুন',
+        memberViewBtn: 'সদস্য ভিউ (শুধুমাত্র দেখার জন্য)',
+        readOnlyNotice: 'সদস্য ভিউ (Read-Only) • ক্লাউড সিঙ্ক',
+        headerSubtitle: 'দলগত সঞ্চয় ও ঋণ ব্যবস্থাপনা',
+        bannerTitle: 'দলগত সঞ্চয় ও ঋণ সমিতি',
+        bannerDesc: 'মাসিক সঞ্চয় এবং ঋণের সুদ সহজে পরিচালনা করুন।',
+        viewMembersBtn: '👥 সদস্যদের তালিকা দেখুন',
+        addMemberQuick: 'নতুন সদস্য যোগ করুন',
+        dashboardQuick: 'অবশিষ্ট টাকার সারসংক্ষেপ',
+        backMenu: '⬅️ মূল পাতায় ফিরে যান',
+        addNewBtn: '➕ নতুন যোগ করুন',
+        memberCount: (n) => `সদস্যদের (${n}) তালিকা`,
+        searchPlaceholder: 'সদস্যের নাম খুঁজুন...',
+        editMember: '✍️ সম্পাদনা',
+        viewSlip: '📄 বিবরণী',
+        delete: '🗑️ মুছুন',
+        modalTitle: 'সদস্যের তথ্য সম্পাদনা',
+        labelName: 'সদস্যের নাম',
+        labelSavings: 'মাসিক সঞ্চয় আসল',
+        labelInterestShare: 'প্রাপ্ত সুদের অংশ',
+        labelLoan: 'মোট ঋণ (আসল)',
+        labelInterest: 'প্রদেয় মাসিক সুদ (স্বয়ংক্রিয়)',
+        cancelBtn: 'বাতিল',
+        saveBtn: 'সংরক্ষণ করুন',
+        dashTitle: '📈 অবশিষ্ট টাকার সারসংক্ষেপ',
+        dashSec1: '১. মোট তহবিল ও প্রাপ্ত সুদ',
+        dashSec2: '২. মোট ঋণ (আসল)',
+        dashSec3: 'মোট নিট ব্যালেন্স',
+        dashFooter: 'এই প্রতিবেদনটি সিস্টেম দ্বারা স্বয়ংক্রিয়ভাবে তৈরি করা হয়েছে।',
+        closeBtn: 'বন্ধ করুন',
+        sharePdfBtn: '🚀 PDF পাঠান',
+        stmtSubTitle: 'সদস্যের মাসিক হিসাব বিবরণী',
+        slipTeamHeader: 'দলগত সঞ্চয় ও ঋণ সমিতি',
+        slipSec1: '১. সঞ্চয় ও সুদের অংশ',
+        sSavingsLbl: 'মোট জমাকৃত সঞ্চয় আসল',
+        sIntShareLbl: 'মোট প্রাপ্ত সুদের অংশ',
+        sTotSavLbl: 'মোট প্রাপ্য টাকা',
+        slipSec2: '২. ঋণের হিসাব',
+        sLoanLbl: 'গৃহীত ঋণ আসল',
+        sIntLbl: 'মাসিক প্রদেয় সুদ',
+        sTotLoanLbl: 'মোট ঋণ',
+        tier2Fmt: (amt, curr) => `• ২% সুদ (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• ৫% সুদ (${amt} ${curr})`,
+        slipSec3: '৩. চূড়ান্ত হিসাব (Net Calculation)',
+        calcPlusLbl: '(+) মোট সঞ্চয় + প্রাপ্ত সুদ',
+        calcMinusLbl: '(-) বিয়োগ - ঋণ আসল + সুদ',
+        calcFinalLbl: 'চূড়ান্ত প্রাপ্য নিট ব্যালেন্স',
+        calcFinalPayableLbl: 'চূড়ান্ত প্রদেয় নিট ব্যালেন্স',
+        settingsTitle: '⚙️ দল ও লগইন সেটিংস',
+        setTeamName: 'দল / প্রতিষ্ঠানের নাম',
+        setUsername: 'নতুন ইউজারনেম',
+        setPassword: 'নতুন পাসওয়ার্ড',
+        toastSaved: '✅ সংরক্ষিত এবং ক্লাউডে সিঙ্ক হয়েছে',
+        toastLoginOk: 'সফলভাবে লগইন হয়েছে',
+        toastLoginErr: 'ইউজারনেম বা পাসওয়ার্ড ভুল হয়েছে।',
+        toastWrongUser: '⚠️ ইউজারনেম ভুল হয়েছে। অনুগ্রহ করে যাচাই করুন।',
+        toastWrongPass: '⚠️ পাসওয়ার্ড ভুল হয়েছে। অনুগ্রহ করে যাচাই করুন।',
+        toastWrongBoth: '⚠️ ইউজারনেম এবং পাসওয়ার্ড উভয়ই ভুল।',
+        toastDeleted: '🗑️ সদস্য সফলভাবে মুছে ফেলা হয়েছে',
+        memberNotFound: 'কোনো সদস্যের তথ্য পাওয়া যায়নি',
+        monthlyTitle: '💰 মাসিক সঞ্চয় ও সুদ এন্ট্রি',
+        monthlySub: 'সদস্যদের মধ্যে স্বয়ংক্রিয়ভাবে সমানভাবে বণ্টন হবে',
+        labelMonth: 'মাসের নাম (যেমন: অক্টোবর / Oct)',
+        labelAddSavings: 'এই মাসে প্রাপ্ত সঞ্চয়',
+        labelAddInterest: 'এই মাসে প্রাপ্ত সুদ',
+        mInfo1: '💡 স্বয়ংক্রিয় গণনার নিয়ম:',
+        mInfo2: '• (সঞ্চয় + সুদ) ড্যাশবোর্ডের মোট তহবিলে যোগ হবে।',
+        mInfo3: '• সকল সদস্যের মধ্যে সঞ্চয় ও সুদ সমানভাবে ভাগ হবে।',
+        mSubmitBtn: 'যোগ ও বণ্টন করুন',
+        historyTitle: '📜 মাসিক এন্ট্রির ইতিহাস',
+        activityLogTitle: '📝 পরিবর্তন ও অডিট লগ',
+        noHistory: 'এখনো কোনো মাসিক তথ্য যোগ করা হয়নি',
+        noActivityLog: 'কোনো অডিট লগ রেকর্ড নেই',
+        noMembersErr: 'কমপক্ষে ১ জন সদস্য থাকা প্রয়োজন।',
+        toastHistoryDeleted: '🗑️ মাসিক রেকর্ড মুছে ফেলা হয়েছে এবং ব্যালেন্স সমন্বয় করা হয়েছে',
+        recInterestTitle: 'এই মাসে প্রাপ্য সুদের তালিকা',
+        recInterestSub: '২% এবং ৫% সুদের হারের বিশ্লেষণ দেখুন',
+        riTotalLabel: 'এই মাসে প্রাপ্ত মোট সুদ',
+        riRuleNote: '(সঞ্চয় + সুদ) পর্যন্ত ২% এবং অতিরিক্ত ঋণের উপর ৫% সুদ',
+        riListTitle: '👥 প্রত্যেক সদস্যের প্রদেয় সুদ',
+        riNoBorrowers: 'বর্তমানে সুদ প্রদেয় কোনো সদস্য নেই',
+        riRate2Label: 'নিয়মিত সুদ',
+        riRate5Label: 'অতিরিক্ত ঋণ সুদ',
+        autoInterestHint: '💡 (সঞ্চয় + সুদ) পর্যন্ত ২% এবং অতিরিক্ত ঋণে ৫% স্বয়ংক্রিয়ভাবে হিসাব হয়।',
+        borrowersTitle: 'ঋণগ্রহীতাদের তালিকা',
+        borrowersSub: 'ঋণের আসল, প্রদেয় সুদ ও মোট পরিমাণ দেখুন',
+        blCountLabel: 'মোট ঋণগ্রহীতা',
+        blPrincipalLabel: 'মোট ঋণ আসল',
+        blInterestLabel: 'মোট প্রদেয় সুদ',
+        blGrandLabel: 'মোট আসল + সুদ',
+        blListHeader: '👥 ব্যক্তিগত ঋণ ও সুদের বিবরণ',
+        blNoData: 'বর্তমানে কোনো ঋণগ্রহীতা নেই',
+        unitPerson: 'জন',
+        shortPrincipal: 'আসল',
+        shortInterest: 'সুদ',
+        shortSavings: 'সঞ্চয়',
+        shortTotal: 'মোট',
+        riSavingsEquityLbl: 'সঞ্চয় + সুদ',
+        riLoanPrincipalLbl: 'ঋণ আসল',
+        thNo: 'ক্রমিক',
+        pdfCreating: 'PDF ফাইল তৈরি হচ্ছে...',
+        pdfSharedOk: 'সফলভাবে পাঠানো হয়েছে',
+        pdfDownloadedOk: 'PDF ডাউনলোড সম্পন্ন হয়েছে',
+        pdfError: 'PDF তৈরিতে সমস্যা হয়েছে',
+        backupExportOk: '✅ ব্যাকআপ ফাইল সফলভাবে সংরক্ষিত হয়েছে',
+        backupInvalid: '❌ ব্যাকআপ ফাইলের ফরম্যাট সঠিক নয়',
+        backupImportOk: (n) => `✅ ব্যাকআপ পুনরুদ্ধার হয়েছে (${n} জন সদস্য)`,
+        backupReadErr: '❌ ব্যাকআপ ফাইল পড়তে সমস্যা হয়েছে',
+        namePlaceholder: 'সদস্যের নাম লিখুন',
+        monthPlaceholder: 'যেমন: অক্টোবর (Oct)',
+        backupSectionTitle: '💾 ডেটা ব্যাকআপ ও পুনরুদ্ধার',
+        backupExportBtn: '📤 ব্যাকআপ সংরক্ষণ করুন',
+        backupRestoreBtn: '📥 ব্যাকআপ রিস্টোর করুন',
+        delConfirmTitle: 'মুছে ফেলার নিশ্চিতকরণ',
+        delConfirmMemberMsg: (name) => `আপনি কি নিশ্চিতভাবে "${name}"-এর তথ্য মুছে ফেলতে চান?`,
+        delConfirmHistoryMsg: (month) => `"${month}"-এর মাসিক রেকর্ড মুছে ব্যালেন্স সমন্বয় করবেন?`,
+        delCancelBtn: 'বাতিল',
+        delProceedBtn: 'মুছে ফেলুন'
+      },
+      th: {
+        currency: 'THB',
+        adminOnlyToast: '🔒 เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่ทำรายการนี้ได้',
+        loginTitle: 'เข้าสู่ระบบ',
+        loginSubtitle: 'กรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าใช้งาน',
+        userLabel: 'ชื่อผู้ใช้ (Username)',
+        passLabel: 'รหัสผ่าน (Password)',
+        loginBtn: 'เข้าสู่ระบบ (Login)',
+        memberViewBtn: 'มุมมองสมาชิก (ดูได้อย่างเดียว)',
+        readOnlyNotice: 'โหมดดูข้อมูลสมาชิก (Read-Only) • ซิงค์คลาวด์อัตโนมัติ',
+        headerSubtitle: 'ระบบเงินออมและสินเชื่อกลุ่ม',
+        bannerTitle: 'กลุ่มออมทรัพย์และสินเชื่อสมาชิก',
+        bannerDesc: 'จัดการยอดเงินออมรายเดือนและดอกเบี้ยเงินกู้ได้อย่างง่ายดาย',
+        viewMembersBtn: '👥 ดูรายชื่อสมาชิกทั้งหมด',
+        addMemberQuick: 'เพิ่มสมาชิกใหม่',
+        dashboardQuick: 'สรุปยอดเงินคงเหลือ',
+        backMenu: '⬅️ กลับหน้าหลัก',
+        addNewBtn: '➕ เพิ่มสมาชิก',
+        memberCount: (n) => `รายชื่อสมาชิก (${n}) คน`,
+        searchPlaceholder: 'ค้นหาชื่อสมาชิก...',
+        editMember: '✍️ แก้ไข',
+        viewSlip: '📄 ใบแจ้งยอด',
+        delete: '🗑️ ลบ',
+        modalTitle: 'แก้ไขข้อมูลสมาชิก',
+        labelName: 'ชื่อสมาชิก',
+        labelSavings: 'เงินออมสะสม (เงินต้น)',
+        labelInterestShare: 'ส่วนแบ่งดอกเบี้ยที่ได้รับ',
+        labelLoan: 'ยอดเงินกู้รวม (เงินต้น)',
+        labelInterest: 'ดอกเบี้ยที่ต้องชำระ (คำนวณอัตโนมัติ)',
+        cancelBtn: 'ยกเลิก',
+        saveBtn: 'บันทึกข้อมูล',
+        dashTitle: '📈 สรุปยอดเงินคงเหลือรวม',
+        dashSec1: '1. ยอดเงินกองทุนและดอกเบี้ยรับรวม',
+        dashSec2: '2. ยอดปล่อยกู้รวม (เงินต้น)',
+        dashSec3: 'ยอดเงินคงเหลือสุทธิ',
+        dashFooter: 'รายงานนี้คำนวณโดยระบบอัตโนมัติ',
+        closeBtn: 'ปิด',
+        sharePdfBtn: '🚀 ส่งไฟล์ PDF',
+        stmtSubTitle: 'ใบแจ้งยอดบัญชีสมาชิกรายเดือน',
+        slipTeamHeader: 'กลุ่มออมทรัพย์และสินเชื่อสมาชิก',
+        slipSec1: '1. เงินออมและส่วนแบ่งดอกเบี้ย',
+        sSavingsLbl: 'เงินออมสะสมทั้งหมด',
+        sIntShareLbl: 'ส่วนแบ่งดอกเบี้ยสะสม',
+        sTotSavLbl: 'ยอดเงินออมรวมทั้งหมด',
+        slipSec2: '2. ยอดสินเชื่อคงค้าง',
+        sLoanLbl: 'เงินต้นที่กู้ยืม',
+        sIntLbl: 'ดอกเบี้ยรายเดือนที่ต้องจ่าย',
+        sTotLoanLbl: 'ยอดหนี้สินเชื่อรวม',
+        tier2Fmt: (amt, curr) => `• ดอกเบี้ย 2% (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• ดอกเบี้ย 5% (${amt} ${curr})`,
+        slipSec3: '3. สรุปยอดสุทธิ (Net Calculation)',
+        calcPlusLbl: '(+) เงินออมรวม + ดอกเบี้ยรับ',
+        calcMinusLbl: '(-) หัก - เงินต้นกู้ยืม + ดอกเบี้ยจ่าย',
+        calcFinalLbl: 'ยอดเงินคงเหลือสุทธิที่จะได้รับ',
+        calcFinalPayableLbl: 'ยอดเงินสุทธิที่ต้องชำระเพิ่ม',
+        settingsTitle: '⚙️ ตั้งค่ากลุ่มและเข้าสู่ระบบ',
+        setTeamName: 'ชื่อกลุ่ม / องค์กร',
+        setUsername: 'ชื่อผู้ใช้ใหม่ (Username)',
+        setPassword: 'รหัสผ่านใหม่ (Password)',
+        toastSaved: '✅ บันทึกและซิงค์ขึ้นคลาวด์เรียบร้อยแล้ว',
+        toastLoginOk: 'เข้าสู่ระบบสำเร็จ',
+        toastLoginErr: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',
+        toastWrongUser: '⚠️ ชื่อผู้ใช้ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง',
+        toastWrongPass: '⚠️ รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง',
+        toastWrongBoth: '⚠️ ชื่อผู้ใช้และรหัสผ่านไม่ถูกต้อง',
+        toastDeleted: '🗑️ ลบข้อมูลสมาชิกเรียบร้อยแล้ว',
+        memberNotFound: 'ไม่พบข้อมูลสมาชิก',
+        monthlyTitle: '💰 บันทึกเงินออมและดอกเบี้ยรายเดือน',
+        monthlySub: 'ระบบจะแบ่งเฉลี่ยให้สมาชิกทุกคนเท่ากันโดยอัตโนมัติ',
+        labelMonth: 'ชื่อเดือน (เช่น เดือน 10 / ต.ค.)',
+        labelAddSavings: 'เงินออมที่ได้รับเดือนนี้',
+        labelAddInterest: 'ดอกเบี้ยที่ได้รับเดือนนี้',
+        mInfo1: '💡 หลักการคำนวณอัตโนมัติ:',
+        mInfo2: '• ยอดรวม (เงินออม + ดอกเบี้ย) จะถูกบวกเพิ่มในหน้าสรุปยอดคงเหลือ',
+        mInfo3: '• แบ่งเงินออมและดอกเบี้ยให้สมาชิกทุกคนเท่าๆ กันโดยอัตโนมัติ',
+        mSubmitBtn: 'บันทึกและแบ่งยอด',
+        historyTitle: '📜 ประวัติการบันทึกรายเดือน',
+        activityLogTitle: '📝 บันทึกประวัติการแก้ไข (Audit Log)',
+        noHistory: 'ยังไม่มีประวัติการบันทึกรายเดือน',
+        noActivityLog: 'ยังไม่มีบันทึกการแก้ไข',
+        noMembersErr: 'ต้องมีสมาชิกอย่างน้อย 1 คน',
+        toastHistoryDeleted: '🗑️ ลบรายการรายเดือนและปรับปรุงยอดเรียบร้อยแล้ว',
+        recInterestTitle: 'รายการดอกเบี้ยที่จะได้รับเดือนนี้',
+        recInterestSub: 'ดูรายละเอียดการคำนวณดอกเบี้ย 2% และ 5%',
+        riTotalLabel: 'รวมดอกเบี้ยที่จะได้รับทั้งหมดเดือนนี้',
+        riRuleNote: 'คิด 2% ไม่เกินยอด (เงินออม + ดอกเบี้ย) และ 5% สำหรับส่วนที่กู้เกิน',
+        riListTitle: '👥 รายละเอียดดอกเบี้ยรายบุคคล',
+        riNoBorrowers: 'ไม่มีสมาชิกที่ต้องชำระดอกเบี้ยในขณะนี้',
+        riRate2Label: 'ดอกเบี้ยปกติ (2%)',
+        riRate5Label: 'ดอกเบี้ยส่วนเกิน (5%)',
+        autoInterestHint: '💡 คำนวณ 2% ไม่เกิน (เงินออม + ดอกเบี้ย) และ 5% ส่วนที่เกินอัตโนมัติ',
+        borrowersTitle: 'รายชื่อผู้กู้ยืมเงิน',
+        borrowersSub: 'ดูเงินต้น ดอกเบี้ยที่ต้องชำระ และยอดรวมทั้งหมด',
+        blCountLabel: 'จำนวนผู้กู้ทั้งหมด',
+        blPrincipalLabel: 'ยอดเงินต้นกู้ยืมรวม',
+        blInterestLabel: 'ยอดดอกเบี้ยที่ต้องชำระรวม',
+        blGrandLabel: 'รวมเงินต้น + ดอกเบี้ยทั้งหมด',
+        blListHeader: '👥 รายละเอียดผู้กู้รายบุคคล',
+        blNoData: 'ไม่มีสมาชิกที่กู้ยืมเงินในขณะนี้',
+        unitPerson: 'คน',
+        shortPrincipal: 'เงินต้น',
+        shortInterest: 'ดอกเบี้ย',
+        shortSavings: 'เงินออม',
+        shortTotal: 'รวม',
+        riSavingsEquityLbl: 'เงินออม+ดอกเบี้ย',
+        riLoanPrincipalLbl: 'เงินต้นกู้ยืม',
+        thNo: 'ลำดับ',
+        pdfCreating: 'กำลังสร้างไฟล์ PDF...',
+        pdfSharedOk: 'ส่งไฟล์เรียบร้อยแล้ว',
+        pdfDownloadedOk: 'ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว',
+        pdfError: 'เกิดข้อผิดพลาดในการสร้างไฟล์ PDF',
+        backupExportOk: '✅ ส่งออกไฟล์สำรองข้อมูล (Backup) เรียบร้อยแล้ว',
+        backupInvalid: '❌ รูปแบบไฟล์สำรองข้อมูลไม่ถูกต้อง',
+        backupImportOk: (n) => `✅ กู้คืนข้อมูลสำเร็จ (สมาชิก ${n} คน)`,
+        backupReadErr: '❌ เกิดข้อผิดพลาดในการอ่านไฟล์สำรองข้อมูล',
+        namePlaceholder: 'กรอกชื่อสมาชิก',
+        monthPlaceholder: 'เช่น เดือน 10 (ต.ค.)',
+        backupSectionTitle: '💾 สำรองข้อมูล / กู้คืนข้อมูล (Backup)',
+        backupExportBtn: '📤 ส่งออกไฟล์สำรองข้อมูล',
+        backupRestoreBtn: '📥 นำเข้าไฟล์สำรองข้อมูล',
+        delConfirmTitle: 'ยืนยันการลบข้อมูล',
+        delConfirmMemberMsg: (name) => `คุณต้องการลบข้อมูลของ "${name}" ใช่หรือไม่?`,
+        delConfirmHistoryMsg: (month) => `ลบรายการเดือน "${month}" และหักยอดที่แบ่งคืนใช่หรือไม่?`,
+        delCancelBtn: 'ยกเลิก',
+        delProceedBtn: 'ยืนยันการลบ'
       }
     };
 
     function translateUI() {
       const t = translations[currentLang] || translations.my;
+      document.documentElement.lang = currentLang;
+
+      const loginLangSel = document.getElementById('loginLangSelector');
+      const mainLangSel = document.getElementById('langSelector');
+      if (loginLangSel) loginLangSel.value = currentLang;
+      if (mainLangSel) mainLangSel.value = currentLang;
+
       document.getElementById('t_loginTitle').innerText = t.loginTitle;
       document.getElementById('t_loginSubtitle').innerText = t.loginSubtitle;
       document.getElementById('t_userLabel').innerText = t.userLabel;
@@ -1560,9 +2116,21 @@
       currentLang = lang;
       localStorage.setItem('app_lang', currentLang);
       translateUI();
-      renderMembersList();
+      renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
       renderMonthlyHistory();
       renderActivityLogs();
+      if (currentShareMember && document.getElementById('statementModal').style.display === 'flex') {
+        openStatementModal(currentShareMember.id);
+      }
+      if (document.getElementById('borrowersListModal').style.display === 'flex') {
+        openBorrowersListModal();
+      }
+      if (document.getElementById('receivableInterestModal').style.display === 'flex') {
+        openReceivableInterestModal();
+      }
+      if (document.getElementById('dashboardModal').style.display === 'flex') {
+        openDashboardModal();
+      }
     }
 
     window.onload = function() {
@@ -1570,6 +2138,8 @@
 
       const langSel = document.getElementById('langSelector');
       if(langSel) langSel.value = currentLang;
+      const loginLangSel = document.getElementById('loginLangSelector');
+      if(loginLangSel) loginLangSel.value = currentLang;
 
       const headerTitle = document.getElementById('appHeaderTitle');
       if(headerTitle) headerTitle.innerText = savedTeamName;
@@ -1632,7 +2202,7 @@
         isAdminAuthenticated = true;
         isReadOnlyMode = false;
         document.getElementById('loginView').style.display = 'none';
-        document.getElementById('mainHeader').style.display = 'flex';
+        document.getElementById('mainHeader').style.display = 'block';
         document.getElementById('menuView').style.display = 'block';
         applyAccessRoleUI();
         syncAfterLocalWrite();
@@ -1807,7 +2377,7 @@
       if(countTitle) countTitle.innerText = t.memberCount(filtered.length);
 
       if(filtered.length === 0) {
-        container.innerHTML = `<div class="bg-cardBg border border-slate-800 p-5 text-center text-xs text-slate-400 rounded-xl">${t.memberNotFound}</div>`;
+        container.innerHTML = `<div class="col-span-full bg-cardBg border border-slate-800 p-6 text-center text-xs sm:text-sm text-slate-400 rounded-2xl">${t.memberNotFound}</div>`;
         return;
       }
 
@@ -1820,31 +2390,33 @@
         const netBalance = totalSavingsPlusInterest - totalLoanPrincipal;
 
         html += `
-          <div class="bg-cardBg border border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-              <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center text-slate-300 text-base">👤</div>
-                <h3 class="font-bold text-sm text-slate-100">${m.name}</h3>
+          <div class="bg-cardBg border border-slate-800 hover:border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm flex flex-col justify-between transition-all">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <div class="flex items-center space-x-3 min-w-0">
+                  <div class="w-10 h-10 shrink-0 bg-slate-800 rounded-xl flex items-center justify-center text-slate-300 text-base">👤</div>
+                  <h3 class="font-bold text-sm sm:text-base text-slate-100 truncate">${m.name}</h3>
+                </div>
+                <span class="text-[11px] text-slate-300 bg-darkBg border border-slate-800 px-3 py-1 rounded-lg font-bold shrink-0">#${idx + 1}</span>
               </div>
-              <span class="text-[11px] text-slate-300 bg-darkBg border border-slate-800 px-3 py-1 rounded-lg font-bold">#${idx + 1}</span>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between items-center gap-2"><span class="text-slate-400">${t.sSavingsLbl}</span> <span class="font-bold text-emerald-400 whitespace-nowrap">${formatNumber(totalSavingsPlusInterest)} ${getCurrency()}</span></div>
+                <div class="flex justify-between items-center gap-2"><span class="text-slate-400">${t.sLoanLbl}</span> <span class="font-bold text-amber-400 whitespace-nowrap">${formatNumber(totalLoanPrincipal)} ${getCurrency()}</span></div>
+                <div class="flex justify-between items-center gap-2 border-t border-slate-800 pt-2"><span class="text-slate-200 font-bold">${t.dashSec3}</span> <span class="font-black whitespace-nowrap ${netBalance >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${netBalance >= 0 ? '+' : ''}${formatNumber(netBalance)} ${getCurrency()}</span></div>
+              </div>
             </div>
-            <div class="space-y-2 text-xs">
-              <div class="flex justify-between items-center"><span class="text-slate-400">${t.sSavingsLbl}</span> <span class="font-bold text-emerald-400">${formatNumber(totalSavingsPlusInterest)} ${getCurrency()}</span></div>
-              <div class="flex justify-between items-center"><span class="text-slate-400">${t.sLoanLbl}</span> <span class="font-bold text-amber-400">${formatNumber(totalLoanPrincipal)} ${getCurrency()}</span></div>
-              <div class="flex justify-between items-center border-t border-slate-800 pt-2"><span class="text-slate-200 font-bold">${t.dashSec3}</span> <span class="font-black ${netBalance >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${netBalance >= 0 ? '+' : ''}${formatNumber(netBalance)} ${getCurrency()}</span></div>
-            </div>
-            <div class="flex space-x-2 pt-1">
+            <div class="flex space-x-2 pt-2">
               ${canEdit ? `
-              <button type="button" onclick="openMemberModal('edit', '${m.id}')" class="w-1/3 py-2 bg-slate-800 border border-slate-700 text-amber-400 text-xs font-bold rounded-xl flex items-center justify-center space-x-1 cursor-pointer shadow-sm">
+              <button type="button" onclick="openMemberModal('edit', '${m.id}')" class="w-1/3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 text-xs font-bold rounded-xl flex items-center justify-center space-x-1 cursor-pointer shadow-sm transition-colors">
                 <span>${t.editMember}</span>
               </button>
-              <button type="button" onclick="openStatementModal('${m.id}')" class="w-1/3 py-2 bg-slate-800 border border-slate-700 text-indigo-300 text-xs font-bold rounded-xl flex items-center justify-center space-x-1 cursor-pointer shadow-sm">
+              <button type="button" onclick="openStatementModal('${m.id}')" class="w-1/3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-300 text-xs font-bold rounded-xl flex items-center justify-center space-x-1 cursor-pointer shadow-sm transition-colors">
                 <span>${t.viewSlip}</span>
               </button>
-              <button type="button" onclick="deleteMember('${m.id}')" class="w-1/3 py-2 bg-rose-950/30 border border-rose-900/40 text-rose-400 text-xs font-bold rounded-xl flex items-center justify-center space-x-1 cursor-pointer shadow-sm">
+              <button type="button" onclick="deleteMember('${m.id}')" class="w-1/3 py-2 bg-rose-950/30 hover:bg-rose-950/60 border border-rose-900/40 text-rose-400 text-xs font-bold rounded-xl flex items-center justify-center space-x-1 cursor-pointer shadow-sm transition-colors">
                 <span>${t.delete}</span>
               </button>` : `
-              <button type="button" onclick="openStatementModal('${m.id}')" class="w-full py-2.5 bg-slate-800 border border-slate-700 text-indigo-300 text-xs font-bold rounded-xl flex items-center justify-center space-x-1 cursor-pointer shadow-sm">
+              <button type="button" onclick="openStatementModal('${m.id}')" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-300 text-xs font-bold rounded-xl flex items-center justify-center space-x-1 cursor-pointer shadow-sm transition-colors">
                 <span>${t.viewSlip}</span>
               </button>`}
             </div>
@@ -2005,7 +2577,7 @@
       });
 
       totalDisplay.innerText = formatNumber(Number(grandTotalInterest.toFixed(2))) + ' ' + getCurrency();
-      container.innerHTML = html || `<p class="text-xs text-slate-500 text-center py-4">${t.riNoBorrowers}</p>`;
+      container.innerHTML = html || `<p class="col-span-full text-xs text-slate-500 text-center py-4">${t.riNoBorrowers}</p>`;
       document.getElementById('receivableInterestModal').style.display = 'flex';
     }
 
@@ -2060,7 +2632,7 @@
       document.getElementById('blTotalInterest').innerText = `${formatNumber(Number(sumInterest.toFixed(2)))} ${getCurrency()}`;
       document.getElementById('blGrandTotal').innerText = `${formatNumber(grandTotal)} ${getCurrency()}`;
 
-      container.innerHTML = html || `<p class="text-xs text-slate-500 text-center py-4">${t.blNoData}</p>`;
+      container.innerHTML = html || `<p class="col-span-full text-xs text-slate-500 text-center py-4">${t.blNoData}</p>`;
       document.getElementById('borrowersListModal').style.display = 'flex';
     }
 
@@ -2120,6 +2692,9 @@
       const element = document.getElementById('pdfBorrowersTemplate');
 
       try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
         const canvas = await html2canvas(element, { scale: 2, useCORS: true });
         const imgData = canvas.toDataURL('image/png');
 
@@ -2401,9 +2976,9 @@
       document.getElementById('stmtTotalSavingsVal').innerText = formatNumber(totalSavings) + ' ' + curr;
 
       document.getElementById('stmtLoan').innerText = formatNumber(m.loan) + ' ' + curr;
-      document.getElementById('stmtTier2Label').innerText = `• ၂% အတိုး (${formatNumber(splitCalc.base2Amount)} ${curr})`;
+      document.getElementById('stmtTier2Label').innerText = t.tier2Fmt(formatNumber(splitCalc.base2Amount), curr);
       document.getElementById('stmtTier2Val').innerText = formatNumber(splitCalc.interest2) + ' ' + curr;
-      document.getElementById('stmtTier5Label').innerText = `• ၅% အတိုး (${formatNumber(splitCalc.excess5Amount)} ${curr})`;
+      document.getElementById('stmtTier5Label').innerText = t.tier5Fmt(formatNumber(splitCalc.excess5Amount), curr);
       document.getElementById('stmtTier5Val').innerText = formatNumber(splitCalc.interest5) + ' ' + curr;
       document.getElementById('stmtMonthlyInterest').innerText = formatNumber(effectiveInterest) + ' ' + curr;
 
@@ -2514,6 +3089,9 @@
       const element = document.getElementById('pdfDashboardTemplate');
 
       try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
         const canvas = await html2canvas(element, { scale: 2, useCORS: true });
         const imgData = canvas.toDataURL('image/png');
 
@@ -2563,9 +3141,9 @@
       document.getElementById('pdfStmtInterestShare').innerText = formatNumber(m.interestShare) + ' ' + curr;
       document.getElementById('pdfStmtTotalSavings').innerText = formatNumber(totalSavings) + ' ' + curr;
       document.getElementById('pdfStmtLoan').innerText = formatNumber(m.loan) + ' ' + curr;
-      document.getElementById('pdfStmtTier2Lbl').innerText = `• ၂% အတိုး (${formatNumber(splitCalc.base2Amount)} ${curr})`;
+      document.getElementById('pdfStmtTier2Lbl').innerText = t.tier2Fmt(formatNumber(splitCalc.base2Amount), curr);
       document.getElementById('pdfStmtTier2Val').innerText = formatNumber(splitCalc.interest2) + ' ' + curr;
-      document.getElementById('pdfStmtTier5Lbl').innerText = `• ၅% အတိုး (${formatNumber(splitCalc.excess5Amount)} ${curr})`;
+      document.getElementById('pdfStmtTier5Lbl').innerText = t.tier5Fmt(formatNumber(splitCalc.excess5Amount), curr);
       document.getElementById('pdfStmtTier5Val').innerText = formatNumber(splitCalc.interest5) + ' ' + curr;
       document.getElementById('pdfStmtInterest').innerText = formatNumber(effectiveInterest) + ' ' + curr;
       document.getElementById('pdfStmtTotalPayable').innerText = formatNumber(totalPayable) + ' ' + curr;
@@ -2601,6 +3179,9 @@
       const element = document.getElementById('pdfStatementTemplate');
 
       try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
         const canvas = await html2canvas(element, { scale: 2, useCORS: true });
         const imgData = canvas.toDataURL('image/png');
 

@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>အဖွဲ့လိုက် စုကြေး & ချေးငွေ စာရင်း</title>
 
-  <!-- Dynamic Home Screen PNG Icon Generator for iOS / Android -->
+  <!-- Dynamic Home Screen PNG Icon & PWA Manifest for iOS / Android -->
   <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="">
   <link id="dynamicFavicon" rel="icon" type="image/png" href="">
+  <link id="dynamicManifest" rel="manifest" href="">
 
   <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#0b0f19">
   <meta name="apple-mobile-web-app-title" content="စုကြေး&ချေးငွေ">
+  <meta name="application-name" content="စုကြေး&ချေးငွေ">
 
   <!-- Universal Multi-Script Web Fonts for Windows 7 / PC / Mobile & PDF Rendering -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -990,107 +993,170 @@
   </script>
 
   <script>
+    function renderIconDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const s = size / 180;
+      ctx.scale(s, s);
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 180, 180);
+      bgGrad.addColorStop(0, '#132038');
+      bgGrad.addColorStop(1, '#080d18');
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(0, 0, 180, 180, 42);
+      } else {
+        ctx.rect(0, 0, 180, 180);
+      }
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.75)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(8, 8, 164, 164, 36);
+      } else {
+        ctx.rect(8, 8, 164, 164);
+      }
+      ctx.stroke();
+
+      const glowGrad = ctx.createRadialGradient(90, 76, 8, 90, 76, 62);
+      glowGrad.addColorStop(0, 'rgba(245, 158, 11, 0.32)');
+      glowGrad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      ctx.fillStyle = glowGrad;
+      ctx.beginPath();
+      ctx.arc(90, 76, 62, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.moveTo(74, 43);
+      ctx.lineTo(106, 43);
+      ctx.lineTo(98, 53);
+      ctx.lineTo(82, 53);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(78, 52);
+      ctx.quadraticCurveTo(90, 56, 102, 52);
+      ctx.stroke();
+
+      const bagGrad = ctx.createLinearGradient(0, 52, 0, 108);
+      bagGrad.addColorStop(0, '#fde68a');
+      bagGrad.addColorStop(0.55, '#f59e0b');
+      bagGrad.addColorStop(1, '#b45309');
+      ctx.fillStyle = bagGrad;
+      ctx.beginPath();
+      ctx.ellipse(90, 81, 30, 27, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(78, 72, 7, 12, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('$', 90, 82);
+
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(24, 118, 132, 32, 16);
+      } else {
+        ctx.rect(24, 118, 132, 32);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('THAN ZAW', 90, 134);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function setupStandalonePWA(png192, png512) {
+      try {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const manifestData = {
+          id: baseUrl,
+          name: savedTeamName || 'အဖွဲ့လိုက် စုကြေး & ချေးငွေ စာရင်း',
+          short_name: 'စုကြေး&ချေးငွေ',
+          description: 'အဖွဲ့လိုက် စုကြေး & ချေးငွေ စာရင်း (Live)',
+          start_url: baseUrl,
+          scope: window.location.origin + '/',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0b0f19',
+          theme_color: '#0b0f19',
+          icons: [
+            {
+              src: png192,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: png512,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('dynamicManifest');
+        if (manifestLink) {
+          manifestLink.href = manifestUrl;
+        }
+
+        if ('serviceWorker' in navigator && window.isSecureContext) {
+          const swCode = `
+            self.addEventListener('install', (e) => { self.skipWaiting(); });
+            self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+            self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request)); });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('PWA setup skipped:', err);
+      }
+    }
+
     function generateAppIcon() {
       try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 180;
-        canvas.height = 180;
-        const ctx = canvas.getContext('2d');
+        const png180 = renderIconDataUrl(180);
+        const png192 = renderIconDataUrl(192);
+        const png512 = renderIconDataUrl(512);
 
-        const bgGrad = ctx.createLinearGradient(0, 0, 180, 180);
-        bgGrad.addColorStop(0, '#132038');
-        bgGrad.addColorStop(1, '#080d18');
-        ctx.fillStyle = bgGrad;
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(0, 0, 180, 180, 42);
-        } else {
-          ctx.rect(0, 0, 180, 180);
-        }
-        ctx.fill();
-
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.75)';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(8, 8, 164, 164, 36);
-        } else {
-          ctx.rect(8, 8, 164, 164);
-        }
-        ctx.stroke();
-
-        const glowGrad = ctx.createRadialGradient(90, 76, 8, 90, 76, 62);
-        glowGrad.addColorStop(0, 'rgba(245, 158, 11, 0.32)');
-        glowGrad.addColorStop(1, 'rgba(16, 185, 129, 0)');
-        ctx.fillStyle = glowGrad;
-        ctx.beginPath();
-        ctx.arc(90, 76, 62, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#f59e0b';
-        ctx.beginPath();
-        ctx.moveTo(74, 43);
-        ctx.lineTo(106, 43);
-        ctx.lineTo(98, 53);
-        ctx.lineTo(82, 53);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = '#fef08a';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(78, 52);
-        ctx.quadraticCurveTo(90, 56, 102, 52);
-        ctx.stroke();
-
-        const bagGrad = ctx.createLinearGradient(0, 52, 0, 108);
-        bagGrad.addColorStop(0, '#fde68a');
-        bagGrad.addColorStop(0.55, '#f59e0b');
-        bagGrad.addColorStop(1, '#b45309');
-        ctx.fillStyle = bagGrad;
-        ctx.beginPath();
-        ctx.ellipse(90, 81, 30, 27, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-        ctx.beginPath();
-        ctx.ellipse(78, 72, 7, 12, -0.35, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '900 22px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('$', 90, 82);
-
-        ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(24, 118, 132, 32, 16);
-        } else {
-          ctx.rect(24, 118, 132, 32);
-        }
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = 'bold 14px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('THAN ZAW', 90, 134);
-
-        const pngUrl = canvas.toDataURL('image/png');
         const appleIcon = document.getElementById('dynamicAppleIcon');
         const favicon = document.getElementById('dynamicFavicon');
-        if (appleIcon) appleIcon.href = pngUrl;
-        if (favicon) favicon.href = pngUrl;
+        if (appleIcon) appleIcon.href = png180;
+        if (favicon) favicon.href = png192;
 
         const loginIconImg = document.getElementById('loginAppIconImg');
-        if (loginIconImg) loginIconImg.src = pngUrl;
+        if (loginIconImg) loginIconImg.src = png180;
         const headerIconImg = document.getElementById('headerAppIconImg');
-        if (headerIconImg) headerIconImg.src = pngUrl;
+        if (headerIconImg) headerIconImg.src = png180;
+
+        setupStandalonePWA(png192, png512);
       } catch (e) {
         console.error('Icon generation failed', e);
       }

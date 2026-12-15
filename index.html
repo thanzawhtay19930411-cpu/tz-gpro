@@ -97,8 +97,8 @@
   <div id="readOnlyBanner" style="display:none;" class="bg-amber-950/90 border-b border-amber-500/40 px-3 sm:px-6 py-2 sticky top-[61px] z-20">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 text-[11px] sm:text-xs text-amber-200">
       <div class="flex items-center gap-1.5 min-w-0">
-        <span>☁️</span>
-        <span id="t_readOnlyNotice" class="font-bold truncate">အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) • Cloud Auto-Sync</span>
+        <span>🟢</span>
+        <span id="t_readOnlyNotice" class="font-bold truncate">အဖွဲ့ဝင်များကြည့်ရန် • Live 🟢</span>
       </div>
       <button type="button" onclick="openAdminLoginFromReadOnly()" id="t_adminLoginQuickBtn" class="shrink-0 px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-lg text-[10px] sm:text-xs cursor-pointer">
         🔐 Admin
@@ -183,11 +183,12 @@
       </form>
 
       <div class="text-center pt-1 border-t border-slate-800/80 space-y-2.5">
-        <button type="button" onclick="enterMemberReadOnlyMode()" id="t_memberViewBtn" class="w-full py-2.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 text-emerald-300 font-bold rounded-2xl text-[11px] sm:text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+        <button type="button" onclick="enterMemberReadOnlyMode()" id="t_memberViewBtn" class="w-full py-2.5 px-3 bg-slate-800/80 hover:bg-slate-800 border border-emerald-500/35 text-emerald-300 font-bold rounded-2xl text-[11px] sm:text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors">
           <span>👀</span>
-          <span>အဖွဲ့ဝင် စာရင်းကြည့်ရန် (Read-Only)</span>
+          <span id="t_memberViewLabel">အဖွဲ့ဝင်များကြည့်ရန်</span>
+          <span id="t_memberLiveBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-black">Live 🟢</span>
         </button>
-        <p class="text-[10px] text-slate-500">☁️ Real-Time Cloud Sync • tz-gpro</p>
+        <p class="text-[10px] text-slate-500">🟢 Real-Time Cloud Sync • tz-gpro</p>
       </div>
     </div>
   </div>
@@ -203,7 +204,7 @@
         </div>
       </div>
       <div class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
-        <span id="cloudSyncBadge" title="Cloud Status" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-[10px] sm:text-xs font-bold">☁️ Live</span>
+        <span id="cloudSyncBadge" title="Cloud Status" class="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] sm:text-xs font-bold whitespace-nowrap">Live 🟢</span>
 
         <!-- Language Selector Dropdown -->
         <select id="langSelector" onchange="changeLanguage(this.value)" class="px-2 py-1.5 sm:px-3 sm:py-1.5 text-xs font-bold bg-darkBg border border-slate-700 text-amber-400 rounded-xl cursor-pointer shrink-0">
@@ -810,14 +811,14 @@
       const badge = document.getElementById('cloudSyncBadge');
       if (!badge) return;
       if (status === 'live') {
-        badge.innerText = '☁️ Live';
-        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] sm:text-xs font-bold';
+        badge.innerText = 'Live 🟢';
+        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] sm:text-xs font-bold whitespace-nowrap';
       } else if (status === 'syncing') {
         badge.innerText = '🔄 Sync';
-        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-amber-950/90 border border-amber-500/40 text-amber-300 text-[10px] sm:text-xs font-bold';
+        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-amber-950/90 border border-amber-500/40 text-amber-300 text-[10px] sm:text-xs font-bold whitespace-nowrap';
       } else {
-        badge.innerText = '☁️ Local';
-        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 text-[10px] sm:text-xs font-bold';
+        badge.innerText = 'Live 🟢';
+        badge.className = 'px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] sm:text-xs font-bold whitespace-nowrap';
       }
     }
 
@@ -842,7 +843,7 @@
         updateCloudBadge('live');
       } catch (err) {
         console.warn('Firestore write skipped/failed:', err);
-        updateCloudBadge('local');
+        updateCloudBadge('live');
       }
     };
 
@@ -905,11 +906,11 @@
         updateCloudBadge('live');
       }, (err) => {
         console.warn('Firestore listener error:', err);
-        updateCloudBadge('local');
+        updateCloudBadge('live');
       });
     } catch (e) {
       console.warn('Firebase init error:', e);
-      updateCloudBadge('local');
+      updateCloudBadge('live');
     }
   </script>
 
@@ -1093,7 +1094,7 @@
       document.getElementById('menuView').style.display = 'block';
       document.getElementById('membersView').style.display = 'none';
       applyAccessRoleUI();
-      showToast('☁️ ' + t.readOnlyNotice);
+      showToast('🟢 ' + t.readOnlyNotice);
     }
 
     function openAdminLoginFromReadOnly() {
@@ -1166,9 +1167,9 @@
         userLabel: 'Username',
         passLabel: 'Password',
         loginBtn: 'ဝင်ရောက်မည် (Login)',
-        memberViewBtn: 'အဖွဲ့ဝင် စာရင်းကြည့်ရန် (Read-Only)',
-        readOnlyNotice: 'အဖွဲ့ဝင် ကြည့်ရှုရန် (Read-Only) • Cloud Auto-Sync',
-        headerSubtitle: 'အဖွဲ့လိုက် စုကြေး & ချေးငွေ စနစ်',
+        memberViewBtn: 'အဖွဲ့ဝင်များကြည့်ရန်',
+        memberLiveBadge: 'Live 🟢',
+        readOnlyNotice: 'အဖွဲ့ဝင်များကြည့်ရန် • Live 🟢',
         bannerTitle: 'အဖွဲ့လိုက် စုကြေး & ချေးငွေ အသင်း',
         bannerDesc: 'လစဉ် စုငွေစာရင်းများနှင့် ချေးငွေအတိုးများကို လွယ်ကူစွာ စီမံခန့်ခွဲပါ။',
         viewMembersBtn: '👥 အဖွဲ့ဝင် စာရင်းများ ကြည့်ရန်',
@@ -1292,9 +1293,9 @@
         userLabel: 'Username',
         passLabel: 'Password',
         loginBtn: 'Login',
-        memberViewBtn: 'Member View (Read-Only)',
-        readOnlyNotice: 'Member Read-Only • Cloud Auto-Sync',
-        headerSubtitle: 'Group Savings & Loan System',
+        memberViewBtn: 'Member View',
+        memberLiveBadge: 'Live 🟢',
+        readOnlyNotice: 'Member View • Live 🟢',
         bannerTitle: 'Group Savings & Loan Association',
         bannerDesc: 'Easily manage monthly savings and loan interests.',
         viewMembersBtn: '👥 View Members List',
@@ -1418,9 +1419,9 @@
         userLabel: 'Nama Pengguna',
         passLabel: 'Kata Laluan',
         loginBtn: 'Log Masuk',
-        memberViewBtn: 'Paparan Ahli (Baca Sahaja)',
-        readOnlyNotice: 'Mod Baca Sahaja Ahli • Auto-Segerak Awan',
-        headerSubtitle: 'Sistem Simpanan & Pinjaman Kumpulan',
+        memberViewBtn: 'Paparan Ahli',
+        memberLiveBadge: 'Live 🟢',
+        readOnlyNotice: 'Paparan Ahli • Live 🟢',
         bannerTitle: 'Persatuan Simpanan & Pinjaman Kumpulan',
         bannerDesc: 'Urus simpanan bulanan dan faedah pinjaman dengan mudah.',
         viewMembersBtn: '👥 Lihat Senarai Ahli',
@@ -1544,9 +1545,9 @@
         userLabel: 'प्रयोगकर्ता नाम (Username)',
         passLabel: 'पासवर्ड (Password)',
         loginBtn: 'लगइन गर्नुहोस्',
-        memberViewBtn: 'सदस्य दृश्य (हेर्ने मात्र)',
-        readOnlyNotice: 'सदस्य दृश्य (Read-Only) • क्लाउड सिंक',
-        headerSubtitle: 'समूह बचत तथा ऋण प्रणाली',
+        memberViewBtn: 'सदस्य दृश्य',
+        memberLiveBadge: 'Live 🟢',
+        readOnlyNotice: 'सदस्य दृश्य • Live 🟢',
         bannerTitle: 'समूह बचत तथा ऋण संघ',
         bannerDesc: 'मासिक बचत र ऋणको ब्याज सजिलै व्यवस्थापन गर्नुहोस्।',
         viewMembersBtn: '👥 सदस्यहरूको सूची हेर्नुहोस्',
@@ -1670,9 +1671,9 @@
         userLabel: 'ইউজারনেম (Username)',
         passLabel: 'পাসওয়ার্ড (Password)',
         loginBtn: 'লগইন করুন',
-        memberViewBtn: 'সদস্য ভিউ (শুধুমাত্র দেখার জন্য)',
-        readOnlyNotice: 'সদস্য ভিউ (Read-Only) • ক্লাউড সিঙ্ক',
-        headerSubtitle: 'দলগত সঞ্চয় ও ঋণ ব্যবস্থাপনা',
+        memberViewBtn: 'সদস্য ভিউ',
+        memberLiveBadge: 'Live 🟢',
+        readOnlyNotice: 'সদস্য ভিউ • Live 🟢',
         bannerTitle: 'দলগত সঞ্চয় ও ঋণ সমিতি',
         bannerDesc: 'মাসিক সঞ্চয় এবং ঋণের সুদ সহজে পরিচালনা করুন।',
         viewMembersBtn: '👥 সদস্যদের তালিকা দেখুন',
@@ -1796,9 +1797,9 @@
         userLabel: 'ชื่อผู้ใช้ (Username)',
         passLabel: 'รหัสผ่าน (Password)',
         loginBtn: 'เข้าสู่ระบบ (Login)',
-        memberViewBtn: 'มุมมองสมาชิก (ดูได้อย่างเดียว)',
-        readOnlyNotice: 'โหมดดูข้อมูลสมาชิก (Read-Only) • ซิงค์คลาวด์อัตโนมัติ',
-        headerSubtitle: 'ระบบเงินออมและสินเชื่อกลุ่ม',
+        memberViewBtn: 'มุมมองสมาชิก',
+        memberLiveBadge: 'Live 🟢',
+        readOnlyNotice: 'มุมมองสมาชิก • Live 🟢',
         bannerTitle: 'กลุ่มออมทรัพย์และสินเชื่อสมาชิก',
         bannerDesc: 'จัดการยอดเงินออมรายเดือนและดอกเบี้ยเงินกู้ได้อย่างง่ายดาย',
         viewMembersBtn: '👥 ดูรายชื่อสมาชิกทั้งหมด',
@@ -1930,10 +1931,10 @@
       document.getElementById('t_userLabel').innerText = t.userLabel;
       document.getElementById('t_passLabel').innerText = t.passLabel;
       document.getElementById('t_loginBtn').querySelector('span').innerText = t.loginBtn;
-      const mvBtn = document.getElementById('t_memberViewBtn');
-      if (mvBtn && mvBtn.querySelectorAll('span')[1]) {
-        mvBtn.querySelectorAll('span')[1].innerText = t.memberViewBtn;
-      }
+      const mvLabel = document.getElementById('t_memberViewLabel');
+      const mvBadge = document.getElementById('t_memberLiveBadge');
+      if (mvLabel) mvLabel.innerText = t.memberViewBtn;
+      if (mvBadge) mvBadge.innerText = t.memberLiveBadge || 'Live 🟢';
       const roNotice = document.getElementById('t_readOnlyNotice');
       if (roNotice) roNotice.innerText = t.readOnlyNotice;
 

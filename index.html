@@ -841,8 +841,8 @@
           <select id="mvMemberSelect" onchange="clearMemberPinError()" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold bg-[#090d16] border border-slate-700 rounded-xl"></select>
         </div>
         <div>
-          <label id="t_mvPinInputLbl" class="block text-xs font-bold text-slate-300 mb-1.5">ကိုယ်ပိုင် PIN Number (ဂဏန်းသက်သက်)</label>
-          <input type="password" id="mvPinInput" inputmode="numeric" pattern="[0-9]*" required autocomplete="off" oninput="sanitizeNumericPinInput(this); clearMemberPinError();" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold tracking-widest text-amber-400 bg-[#090d16] border border-slate-700 rounded-xl" placeholder="••••">
+          <label id="t_mvPinInputLbl" class="block text-xs font-bold text-slate-300 mb-1.5">ကိုယ်ပိုင် PIN Number</label>
+          <input type="password" id="mvPinInput" name="member_pin_code" inputmode="numeric" pattern="[0-9]*" required autocomplete="one-time-code" data-lpignore="true" data-1p-ignore="true" oninput="sanitizeNumericPinInput(this); clearMemberPinError();" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold tracking-widest text-amber-400 bg-[#090d16] border border-slate-700 rounded-xl" placeholder="••••">
         </div>
         <div class="flex gap-2 pt-2 border-t border-slate-800">
           <button type="button" onclick="closeMemberPinModal()" id="t_mvPinCancelBtn" class="w-1/2 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer">မလုပ်တော့ပါ</button>
@@ -1726,7 +1726,7 @@
         memberPinSettingsHint: 'ဂဏန်းသက်သက် (Number Only) သာ ထည့်ပါ။ အဖွဲ့ဝင် မေ့သွားပါက ဤနေရာမှ ပြန်ကြည့်ပေးနိုင်ပါသည်။',
         mvPinModalTitle: '🔐 အဖွဲ့ဝင် PIN ဖြင့် ဝင်ရောက်ရန်',
         mvSelectMemberLbl: 'အဖွဲ့ဝင် အမည်ရွေးပါ',
-        mvPinInputLbl: 'ကိုယ်ပိုင် PIN Number (ဂဏန်းသက်သက်)',
+        mvPinInputLbl: 'ကိုယ်ပိုင် PIN Number',
         mvPinSubmitBtn: 'ဝင်ကြည့်မည်',
         voteApproveBtn: '👍 သဘောတူသည်',
         voteRejectBtn: '👎 သဘောမတူပါ',
@@ -3286,7 +3286,7 @@
               </select>
               <div class="space-y-1">
                 <label for="voterPin_${prop.id}" class="block text-[10px] font-bold text-amber-300 pl-1">${t.votePinLabel || 'မဲပေးသူ ကိုယ်ပိုင် PIN Number (ဂဏန်းသက်သက်)'}</label>
-                <input type="password" id="voterPin_${prop.id}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" oninput="sanitizeNumericPinInput(this)" placeholder="${t.votePinPlaceholder || 'PIN ဂဏန်း ရိုက်ထည့်ပါ'}" class="w-full px-3 py-2 text-xs font-bold text-amber-400 bg-[#090d16] border border-slate-700 rounded-xl">
+                <input type="password" id="voterPin_${prop.id}" name="voter_pin_${prop.id}" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" data-lpignore="true" data-1p-ignore="true" oninput="sanitizeNumericPinInput(this)" placeholder="${t.votePinPlaceholder || 'PIN ဂဏန်း ရိုက်ထည့်ပါ'}" class="w-full px-3 py-2 text-xs font-bold text-amber-400 bg-[#090d16] border border-slate-700 rounded-xl">
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button type="button" onclick="castMemberVote('${prop.id}', 'yes')" class="w-full py-2.5 px-3 bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-500/50 text-emerald-300 font-bold rounded-xl text-xs cursor-pointer transition-colors">

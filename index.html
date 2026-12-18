@@ -424,6 +424,110 @@
       border: 1px solid transparent;
       color: inherit;
     }
+
+    /* Tactile Lift & Press Effect (Desktop hover + Mobile touch active) */
+    .lift-card,
+    button,
+    #quickOptionsGrid > div,
+    #summaryCardsGrid > div,
+    #membersContainer > div {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .lift-card:hover,
+      button:not(:disabled):hover,
+      #quickOptionsGrid > div:hover,
+      #summaryCardsGrid > div:hover,
+      #membersContainer > div:hover {
+        transform: translateY(-3px) scale(1.01);
+        box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(251, 191, 36, 0.25);
+        border-color: rgba(251, 191, 36, 0.45);
+      }
+    }
+    .lift-card:active,
+    button:not(:disabled):active,
+    #quickOptionsGrid > div:active,
+    #summaryCardsGrid > div:active,
+    #membersContainer > div:active {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(251, 191, 36, 0.5);
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    /* Custom Styled Dropdown for Member PIN Login */
+    .custom-select-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .custom-select-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.625rem 0.75rem;
+      background-color: #0b0f19;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .custom-select-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 0.375rem);
+      z-index: 80;
+      max-height: 14rem;
+      overflow-y: auto;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 0.875rem;
+      padding: 0.35rem;
+      box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.85);
+    }
+    .custom-select-menu.open {
+      display: block;
+    }
+    .custom-select-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.2rem;
+      border-radius: 0.65rem;
+      background-color: #131b2e;
+      color: #f1f5f9;
+      font-size: 0.875rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .custom-select-option:last-child {
+      margin-bottom: 0;
+    }
+    .custom-select-option:hover,
+    .custom-select-option:active {
+      transform: translateY(-2px) scale(1.015);
+      background-color: #1e293b;
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.7);
+      color: #6ee7b7;
+    }
+    .custom-select-option.selected {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #6ee7b7;
+    }
     .pdf-bold-frame {
       border: 3.5px solid #1e293b;
       border-radius: 1.25rem;
@@ -1241,7 +1345,14 @@
         </div>
         <div>
           <label id="t_mvSelectMemberLbl" for="mvMemberSelect" class="block text-xs font-bold text-slate-300 mb-1.5">အဖွဲ့ဝင် အမည်ရွေးပါ</label>
-          <select id="mvMemberSelect" onchange="clearMemberPinError()" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold bg-darkBg border border-slate-700 rounded-xl"></select>
+          <select id="mvMemberSelect" onchange="clearMemberPinError()" class="hidden"></select>
+          <div id="mvCustomSelectWrapper" class="custom-select-wrapper">
+            <button type="button" id="mvCustomSelectTrigger" onclick="toggleMvCustomDropdown()" class="custom-select-trigger">
+              <span id="mvCustomSelectLabel" class="truncate">---</span>
+              <span id="mvCustomSelectArrow" class="text-xs text-amber-400 shrink-0">▼</span>
+            </button>
+            <div id="mvCustomSelectMenu" class="custom-select-menu"></div>
+          </div>
         </div>
         <div>
           <label id="t_mvPinInputLbl" for="mvPinInput" class="block text-xs font-bold text-slate-300 mb-1.5">ကိုယ်ပိုင် PIN Number</label>
@@ -1824,20 +1935,69 @@
       if (box) box.style.display = 'none';
     }
 
+    function toggleMvCustomDropdown() {
+      const menu = document.getElementById('mvCustomSelectMenu');
+      const arrow = document.getElementById('mvCustomSelectArrow');
+      if (!menu) return;
+      const isOpen = menu.classList.toggle('open');
+      if (arrow) arrow.innerText = isOpen ? '▲' : '▼';
+    }
+
+    function closeMvCustomDropdown() {
+      const menu = document.getElementById('mvCustomSelectMenu');
+      const arrow = document.getElementById('mvCustomSelectArrow');
+      if (menu) menu.classList.remove('open');
+      if (arrow) arrow.innerText = '▼';
+    }
+
+    function selectMvCustomOption(memberId, memberName) {
+      const sel = document.getElementById('mvMemberSelect');
+      const lbl = document.getElementById('mvCustomSelectLabel');
+      if (sel) sel.value = memberId;
+      if (lbl) lbl.innerText = memberName;
+      document.querySelectorAll('#mvCustomSelectMenu .custom-select-option').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-member-id') === memberId);
+      });
+      clearMemberPinError();
+      closeMvCustomDropdown();
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('mvCustomSelectWrapper');
+      if (wrap && !wrap.contains(e.target)) {
+        closeMvCustomDropdown();
+      }
+    });
+
     function openMemberPinModal() {
       const t = translations[currentLang] || translations.my;
       const sel = document.getElementById('mvMemberSelect');
+      const menu = document.getElementById('mvCustomSelectMenu');
+      const lbl = document.getElementById('mvCustomSelectLabel');
       const pinIn = document.getElementById('mvPinInput');
       clearMemberPinError();
+      closeMvCustomDropdown();
       if (!sel || !pinIn) return;
       if (!Array.isArray(members) || members.length === 0) {
         sel.innerHTML = `<option value="">${t.memberNotFound || 'အဖွဲ့ဝင် စာရင်း မရှိသေးပါ'}</option>`;
+        if (menu) menu.innerHTML = '';
+        if (lbl) lbl.innerText = t.memberNotFound || 'အဖွဲ့ဝင် စာရင်း မရှိသေးပါ';
         pinIn.value = '';
         showMemberPinError('❌ ' + (t.memberNotFound || 'အဖွဲ့ဝင် အမည်/စာရင်း မှားယွင်းနေပါသည်'));
         document.getElementById('memberPinModal').style.display = 'flex';
         return;
       }
       sel.innerHTML = members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+      const firstMember = members[0];
+      sel.value = firstMember.id;
+      if (lbl) lbl.innerText = firstMember.name;
+      if (menu) {
+        menu.innerHTML = members.map((m, idx) => `
+          <button type="button" data-member-id="${m.id}" onclick="selectMvCustomOption('${m.id}', '${String(m.name).replace(/'/g, "\\'")}')" class="custom-select-option ${idx === 0 ? 'selected' : ''}">
+            <span class="truncate">👤 ${m.name}</span>
+          </button>
+        `).join('');
+      }
       pinIn.value = '';
       document.getElementById('memberPinModal').style.display = 'flex';
       pinIn.focus();
@@ -1845,6 +2005,7 @@
 
     function closeMemberPinModal() {
       clearMemberPinError();
+      closeMvCustomDropdown();
       const modal = document.getElementById('memberPinModal');
       if (modal) modal.style.display = 'none';
     }

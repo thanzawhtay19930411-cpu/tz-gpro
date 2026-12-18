@@ -69,7 +69,6 @@
       padding-bottom: 3rem;
     }
 
-    /* Self-contained layout & surface helpers so UI renders crisply even without CDN CSS */
     .bg-darkBg { background-color: #0b0f19; }
     .bg-cardBg { background-color: #131b2e; }
     .text-slate-100 { color: #f1f5f9; }
@@ -553,7 +552,7 @@
         </div>
 
         <div class="relative w-20 h-20 mx-auto">
-          <img id="loginAppIconImg" src="./logo.png" alt="TZ App Icon" class="relative w-20 h-20 rounded-2xl border border-amber-500/50 shadow-lg object-cover bg-darkBg" />
+          <img id="loginAppIconImg" src="./logo.png" alt="TZ App Icon" onerror="this.removeAttribute('src'); this.style.display='none';" class="relative w-20 h-20 rounded-2xl border border-amber-500/50 shadow-lg object-cover bg-darkBg" />
         </div>
 
         <div class="space-y-1">
@@ -616,7 +615,7 @@
   <header id="mainHeader" style="display:none;" class="bg-cardBg border-b border-slate-800 sticky top-0 z-30 px-3 sm:px-6 py-3 shadow-md w-full">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-4 w-full">
       <div class="flex items-center space-x-3 min-w-0 flex-1">
-        <img id="headerAppIconImg" src="./logo.png" alt="TZ Icon" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl border border-amber-500/40 object-cover bg-darkBg" />
+        <img id="headerAppIconImg" src="./logo.png" alt="TZ Icon" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl border border-amber-500/40 object-cover bg-darkBg" />
         <div class="min-w-0 flex-1">
           <h1 id="appHeaderTitle" class="text-sm sm:text-base lg:text-lg font-bold text-slate-100 truncate">မိသားစု စီးပွားရေး စာရင်း</h1>
           <p id="t_headerSubtitle" class="text-[10px] sm:text-xs text-slate-400 truncate">အဖွဲ့လိုက် စုကြေး &amp; ချေးငွေ စနစ်</p>
@@ -1113,13 +1112,12 @@
         </div>
 
         <div class="flex items-center gap-3 bg-darkBg border border-slate-800 rounded-2xl p-2.5">
-          <img id="settingsLogoPreviewImg" src="./logo.png" alt="Logo Preview" class="w-12 h-12 rounded-xl border border-amber-500/40 object-cover bg-slate-900 shrink-0" />
+          <img id="settingsLogoPreviewImg" src="./logo.png" alt="Logo Preview" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-12 h-12 rounded-xl border border-amber-500/40 object-cover bg-slate-900 shrink-0" />
           <div class="min-w-0 flex-1 space-y-1.5">
             <select id="logoModeSelect" onchange="onLogoModeChange(this.value)" class="w-full px-2.5 py-2 text-xs font-bold bg-slate-900 border border-slate-700 text-amber-300 rounded-xl cursor-pointer">
-              <option value="preset_png">TZ Root PNG (./logo.png)</option>
-              <option value="url">Custom Image URL</option>
-              <option value="upload">Upload Image File</option>
-              <option value="canvas">Auto Canvas Icon (Fallback)</option>
+              <option id="t_logoOptPreset" value="preset_png">TZ Root PNG (./logo.png)</option>
+              <option id="t_logoOptUrl" value="url">Custom Image URL</option>
+              <option id="t_logoOptUpload" value="upload">Upload Image File</option>
             </select>
             <p id="logoActiveStatusText" class="text-[10px] text-slate-400 truncate">./logo.png</p>
           </div>
@@ -1128,18 +1126,13 @@
         <div id="logoUrlInputRow" style="display:none;" class="space-y-1">
           <input type="text" id="customLogoUrlInput" oninput="onCustomLogoUrlInput(this.value)" placeholder="https://example.com/logo.png or ./logo.png" class="w-full px-3 py-2 text-xs font-bold text-amber-300" />
         </div>
-        </div>
-
-        <div id="logoUrlInputRow" style="display:none;" class="space-y-1">
-          <input type="text" id="customLogoUrlInput" oninput="onCustomLogoUrlInput(this.value)" placeholder="https://example.com/log.png or ./log.png" class="w-full px-3 py-2 text-xs font-bold text-amber-300" />
-        </div>
 
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="document.getElementById('logoFileInput').click()" class="py-2 px-2.5 bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 text-[11px] font-bold rounded-xl cursor-pointer">
-            <span>📁 ပုံဖိုင် ရွေးတင်ရန်</span>
+            <span id="t_logoUploadBtn">📁 ပုံဖိုင် ရွေးတင်ရန်</span>
           </button>
           <button type="button" onclick="resetDefaultLogo()" class="py-2 px-2.5 bg-slate-800 border border-slate-700 text-slate-200 text-[11px] font-bold rounded-xl cursor-pointer">
-            <span>↺ မူလ TZ PNG ပြန်ထားမည်</span>
+            <span id="t_logoResetBtn">↺ မူလ TZ PNG ပြန်ထားမည်</span>
           </button>
         </div>
         <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoFileUpload(event)" style="display:none;" />
@@ -1221,7 +1214,7 @@
   <div style="position: fixed; left: -9999px; top: 0; width: 650px; pointer-events: none;">
     <div id="pdfBorrowersTemplate" class="bg-white text-slate-900 p-7 pdf-bold-frame space-y-4" style="width: 650px;">
       <div class="text-center border-b-2 border-slate-700 pb-3 space-y-1">
-        <img id="pdfBlLogoImg" src="./logo.png" alt="Receipt Logo" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
+        <img id="pdfBlLogoImg" src="./logo.png" alt="Receipt Logo" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
         <h2 id="pdfBlTeamName" class="text-2xl font-bold text-indigo-950">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfBlSubtitle" class="text-base font-bold text-rose-700">💳 ချေးငွေရယူထားသူများ စာရင်းချုပ်</p>
         <p id="pdfBlDate" class="text-xs font-bold text-slate-500">Date: 01/12/2026</p>
@@ -1270,7 +1263,7 @@
 
     <div id="pdfDashboardTemplate" class="bg-white text-slate-900 p-8 pdf-bold-frame space-y-6" style="width: 600px;">
       <div class="text-center border-b-2 border-slate-700 pb-4 space-y-1">
-        <img id="pdfDashLogoImg" src="./logo.png" alt="Receipt Logo" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
+        <img id="pdfDashLogoImg" src="./logo.png" alt="Receipt Logo" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
         <h2 id="pdfDashTeamName" class="text-2xl font-bold text-indigo-950">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfDashSubtitle" class="text-sm font-bold text-slate-500">အဖွဲ့လိုက် စုကြေး &amp; ချေးငွေ အကျဉ်းချုပ်</p>
         <p id="pdfDashDate" class="text-xs font-bold text-slate-500 pt-1">Date: 26/11/2026</p>
@@ -1294,7 +1287,7 @@
 
     <div id="pdfStatementTemplate" class="bg-white text-slate-900 p-7 pdf-bold-frame space-y-4" style="width: 600px;">
       <div class="text-center border-b-2 border-slate-700 pb-3.5">
-        <img id="pdfStmtLogoImg" src="./logo.png" alt="Receipt Logo" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
+        <img id="pdfStmtLogoImg" src="./logo.png" alt="Receipt Logo" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
         <h2 id="pdfStmtTeamName" class="text-2xl font-bold text-indigo-950">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfStmtSubTitle" class="text-sm text-slate-500">အဖွဲ့ဝင် လစဉ် ငွေစာရင်း အခိုင်အမာ (Monthly Statement)</p>
         <p id="pdfStmtDate" class="text-xs text-slate-500 mt-1">Date: 27-10-2026</p>
@@ -1311,7 +1304,7 @@
         <div id="pdfStmtSec1" class="font-bold text-emerald-300 text-sm border-b border-emerald-500/30 pb-1.5">၁။ စုကြေးငွေနှင့် ရရှိထားသော အတိုးဝေစု</div>
         <div class="flex justify-between text-sm text-emerald-200"><span id="pdfStmtSavingsLbl">စုစုပေါင်း စုဆောင်းပြီး အရင်း</span> <span id="pdfStmtSavings" class="font-bold text-emerald-300">0 ကျပ်</span></div>
         <div class="flex justify-between text-sm text-emerald-200"><span id="pdfStmtIntShareLbl">စုစုပေါင်း ရရှိထားသော အတိုးဝေစု</span> <span id="pdfStmtInterestShare" class="font-bold text-emerald-300">0 ကျပ်</span></div>
-        <div class="flex justify-between border-t border-emerald-500/30 pt-1.5 font-bold text-emerald-300 text-sm"><span id="pdfStmtTotSavLbl">စုစုပေါင်း ရရန် ငွေစုစုပေါင်း</span> <span id="pdfStmtTotalSavings">0 ကျပ်</span></div>
+        <div class="flex justify-between border-t border-emerald-500/30 pt-1.5 font-bold text-emerald-300 text-sm"><span id="pdfStmtTotSavLbl">စုစုပေါင်း ရရန် ငွေစုစုပေါင်း</span> <span id="pdfStmtTotalSavings" class="font-bold text-emerald-300">0 ကျပ်</span></div>
       </div>
 
       <div class="bg-amber-950/90 border border-amber-500/40 rounded-xl p-4 space-y-2 text-xs">
@@ -1328,7 +1321,7 @@
           </div>
         </div>
         <div class="flex justify-between text-sm text-amber-200"><span id="pdfStmtIntLbl">လစဉ် ပေးရန် အတိုး</span> <span id="pdfStmtInterest" class="font-bold text-amber-300">0 ကျပ်</span></div>
-        <div class="flex justify-between border-t border-amber-500/30 pt-1.5 font-bold text-amber-300 text-sm"><span id="pdfStmtTotLoanLbl">ချေးငွေ စုစုပေါင်း</span> <span id="pdfStmtTotalPayable">0 ကျပ်</span></div>
+        <div class="flex justify-between border-t border-amber-500/30 pt-1.5 font-bold text-amber-300 text-sm"><span id="pdfStmtTotLoanLbl">ချေးငွေ စုစုပေါင်း</span> <span id="pdfStmtTotalPayable" class="font-bold text-amber-300">0 ကျပ်</span></div>
       </div>
 
       <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2 text-xs">
@@ -1505,44 +1498,6 @@
       uploadDataUrl: ''
     }));
 
-    function renderIconDataUrl(size) {
-      const s = size || 180;
-      const canvas = document.createElement('canvas');
-      canvas.width = s;
-      canvas.height = s;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return '';
-
-      const bgGrad = ctx.createLinearGradient(0, 0, s, s);
-      bgGrad.addColorStop(0, '#132038');
-      bgGrad.addColorStop(1, '#080d18');
-      ctx.fillStyle = bgGrad;
-      ctx.beginPath();
-      if (ctx.roundRect) {
-        ctx.roundRect(0, 0, s, s, Math.round(s * 0.22));
-      } else {
-        ctx.rect(0, 0, s, s);
-      }
-      ctx.fill();
-
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.75)';
-      ctx.lineWidth = Math.max(2, Math.round(s * 0.03));
-      ctx.beginPath();
-      if (ctx.roundRect) {
-        ctx.roundRect(Math.round(s * 0.05), Math.round(s * 0.05), Math.round(s * 0.9), Math.round(s * 0.9), Math.round(s * 0.18));
-      } else {
-        ctx.rect(Math.round(s * 0.05), Math.round(s * 0.05), Math.round(s * 0.9), Math.round(s * 0.9));
-      }
-      ctx.stroke();
-
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = `bold ${Math.round(s * 0.34)}px sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('TZ', s / 2, s / 2 + Math.round(s * 0.02));
-      return canvas.toDataURL('image/png');
-    }
-
     function getActiveLogoSrc() {
       const mode = (logoConfig && logoConfig.mode) || 'preset_png';
       if (mode === 'url' && logoConfig.url && logoConfig.url.trim()) {
@@ -1551,43 +1506,31 @@
       if (mode === 'upload' && logoConfig.uploadDataUrl && logoConfig.uploadDataUrl.trim()) {
         return logoConfig.uploadDataUrl.trim();
       }
-      if (mode === 'canvas') {
-        return renderIconDataUrl(180);
-      }
       return ROOT_LOGO_PNG;
     }
 
-    function applyDirectPngWithFallback(imgEl, size) {
+    function applyDirectPng(imgEl) {
       if (!imgEl) return;
-      const targetSrc = getActiveLogoSrc();
-      const fallbackUrl = renderIconDataUrl(size || 180);
+      const targetSrc = getActiveLogoSrc() || ROOT_LOGO_PNG;
       imgEl.onerror = function() {
-        imgEl.onerror = null;
-        if (fallbackUrl) imgEl.src = fallbackUrl;
+        imgEl.removeAttribute('src');
+        imgEl.style.display = 'none';
       };
-      imgEl.src = targetSrc || fallbackUrl;
-      if (imgEl.complete && imgEl.naturalWidth === 0 && fallbackUrl) {
-        imgEl.src = fallbackUrl;
-      }
+      imgEl.style.display = '';
+      imgEl.src = targetSrc;
     }
 
-    function prepareReceiptLogoForRender(imgEl, size) {
+    function prepareReceiptLogoForRender(imgEl) {
       return new Promise((resolve) => {
         if (!imgEl) return resolve();
-        const fallbackUrl = renderIconDataUrl(size || 128);
-        const targetSrc = getActiveLogoSrc() || fallbackUrl;
+        const targetSrc = getActiveLogoSrc() || ROOT_LOGO_PNG;
         let settled = false;
         const finish = () => {
           if (settled) return;
           settled = true;
           resolve();
         };
-        const timer = setTimeout(() => {
-          if ((!imgEl.complete || imgEl.naturalWidth === 0) && fallbackUrl) {
-            imgEl.src = fallbackUrl;
-          }
-          finish();
-        }, 1200);
+        const timer = setTimeout(finish, 1200);
 
         imgEl.onload = () => {
           clearTimeout(timer);
@@ -1595,20 +1538,13 @@
         };
         imgEl.onerror = () => {
           clearTimeout(timer);
-          imgEl.onerror = null;
-          if (fallbackUrl) {
-            imgEl.src = fallbackUrl;
-            if (imgEl.complete) {
-              finish();
-            } else {
-              imgEl.onload = finish;
-            }
-          } else {
-            finish();
-          }
+          imgEl.removeAttribute('src');
+          imgEl.style.display = 'none';
+          finish();
         };
+        imgEl.style.display = '';
         imgEl.src = targetSrc;
-        if (imgEl.complete && imgEl.naturalWidth > 0) {
+        if (imgEl.complete) {
           clearTimeout(timer);
           finish();
         }
@@ -1617,9 +1553,7 @@
 
     function setupStandalonePWA(activeSrc) {
       try {
-        const iconHref = (activeSrc && activeSrc.startsWith('data:'))
-          ? renderIconDataUrl(192)
-          : (activeSrc || renderIconDataUrl(192));
+        const iconHref = (activeSrc && !activeSrc.startsWith('data:')) ? activeSrc : ROOT_LOGO_PNG;
         const baseUrl = window.location.origin + window.location.pathname;
         const manifestData = {
           id: baseUrl,
@@ -1662,18 +1596,18 @@
       const urlRow = document.getElementById('logoUrlInputRow');
       const urlInp = document.getElementById('customLogoUrlInput');
       const statusEl = document.getElementById('logoActiveStatusText');
-      if (modeSel) modeSel.value = logoConfig.mode || 'preset_png';
-      if (urlRow) urlRow.style.display = logoConfig.mode === 'url' ? 'block' : 'none';
+      const activeMode = (logoConfig && logoConfig.mode === 'canvas') ? 'preset_png' : (logoConfig.mode || 'preset_png');
+      if (modeSel) modeSel.value = activeMode;
+      if (urlRow) urlRow.style.display = activeMode === 'url' ? 'block' : 'none';
       if (urlInp && document.activeElement !== urlInp) {
         urlInp.value = logoConfig.url || '';
       }
       if (statusEl) {
-        if (logoConfig.mode === 'url') {
-          statusEl.innerText = logoConfig.url || 'Custom Image URL';
-        } else if (logoConfig.mode === 'upload') {
-          statusEl.innerText = logoConfig.uploadDataUrl ? 'Uploaded Image File' : 'Upload Image File';
-        } else if (logoConfig.mode === 'canvas') {
-          statusEl.innerText = 'Auto Canvas Icon (TZ Fallback)';
+        const t = (typeof translations !== 'undefined' && (translations[currentLang] || translations.my)) || null;
+        if (activeMode === 'url') {
+          statusEl.innerText = logoConfig.url || (t ? t.logoOptUrl : 'Custom Image URL');
+        } else if (activeMode === 'upload') {
+          statusEl.innerText = logoConfig.uploadDataUrl ? (t ? t.logoUploadStatus : 'Uploaded Image File') : (t ? t.logoOptUpload : 'Upload Image File');
         } else {
           statusEl.innerText = ROOT_LOGO_PNG;
         }
@@ -1682,26 +1616,18 @@
 
     function generateAppIcon() {
       try {
-        const activeSrc = getActiveLogoSrc();
-        const fb180 = renderIconDataUrl(180);
-        const fb192 = renderIconDataUrl(192);
+        const activeSrc = getActiveLogoSrc() || ROOT_LOGO_PNG;
         const appleIcon = document.getElementById('dynamicAppleIcon');
         const favicon = document.getElementById('dynamicFavicon');
-        if (appleIcon) {
-          appleIcon.href = activeSrc || fb180;
-          appleIcon.onerror = () => { appleIcon.href = fb180; };
-        }
-        if (favicon) {
-          favicon.href = activeSrc || fb192;
-          favicon.onerror = () => { favicon.href = fb192; };
-        }
+        if (appleIcon) appleIcon.href = activeSrc;
+        if (favicon) favicon.href = activeSrc;
 
-        applyDirectPngWithFallback(document.getElementById('loginAppIconImg'), 180);
-        applyDirectPngWithFallback(document.getElementById('headerAppIconImg'), 180);
-        applyDirectPngWithFallback(document.getElementById('settingsLogoPreviewImg'), 180);
-        applyDirectPngWithFallback(document.getElementById('pdfBlLogoImg'), 128);
-        applyDirectPngWithFallback(document.getElementById('pdfDashLogoImg'), 128);
-        applyDirectPngWithFallback(document.getElementById('pdfStmtLogoImg'), 128);
+        applyDirectPng(document.getElementById('loginAppIconImg'));
+        applyDirectPng(document.getElementById('headerAppIconImg'));
+        applyDirectPng(document.getElementById('settingsLogoPreviewImg'));
+        applyDirectPng(document.getElementById('pdfBlLogoImg'));
+        applyDirectPng(document.getElementById('pdfDashLogoImg'));
+        applyDirectPng(document.getElementById('pdfStmtLogoImg'));
 
         setupStandalonePWA(activeSrc);
         syncLogoSwitcherUI();
@@ -1732,10 +1658,23 @@
         logoConfig.uploadDataUrl = e.target.result || '';
         localStorage.setItem('app_logo_config', JSON.stringify(logoConfig));
         generateAppIcon();
-        showToast('✅ Logo ပုံဖိုင် ပြောင်းလဲပြီးပါပြီ');
+        const t = translations[currentLang] || translations.my;
+        showToast(t.logoUploadToast || '✅ Logo ပုံဖိုင် ပြောင်းလဲပြီးပါပြီ');
       };
       reader.readAsDataURL(file);
       event.target.value = '';
+    }
+
+    function resetDefaultLogo() {
+      logoConfig = {
+        mode: 'preset_png',
+        url: '',
+        uploadDataUrl: ''
+      };
+      localStorage.setItem('app_logo_config', JSON.stringify(logoConfig));
+      generateAppIcon();
+      const t = translations[currentLang] || translations.my;
+      showToast(t.logoResetToast || '✅ မူလ TZ PNG Logo ပြန်ထားပြီးပါပြီ');
     }
 
     function resetDefaultLogo() {
@@ -2088,6 +2027,17 @@
         setTeamName: 'အဖွဲ့/အစည်း အမည်',
         setUsername: 'Username အသစ်',
         setPassword: 'Password အသစ်',
+        logoSettingsTitle: '🖼️ Logo & App Icon ပြောင်းရန်',
+        logoOptPreset: 'TZ Root PNG (./logo.png)',
+        logoOptUrl: 'Custom Image URL',
+        logoOptUpload: 'Upload Image File',
+        logoUploadStatus: 'တင်ထားသော Logo ပုံဖိုင်',
+        logoUploadBtn: '📁 ပုံဖိုင် ရွေးတင်ရန်',
+        logoResetBtn: '↺ မူလ TZ PNG ပြန်ထားမည်',
+        logoUploadToast: '✅ Logo ပုံဖိုင် ပြောင်းလဲပြီးပါပြီ',
+        logoResetToast: '✅ မူလ TZ PNG Logo ပြန်ထားပြီးပါပြီ',
+        voteExtraAmountToast: '⚠️ ထပ်တိုးချေးယူမည့် ပမာဏ ထည့်သွင်းပါ',
+        voteCastToast: (name, label) => `✅ ${name} — ${label}`,
         toastSaved: '✅ သိမ်းဆည်းပြီး Cloud သို့ တိုက်ရိုက်ပို့ပြီးပါပြီ',
         toastLoginOk: 'အောင်မြင်စွာ ဝင်ရောက်ပြီးပါပြီ',
         toastLoginErr: 'Username သို့မဟုတ် Password မှားယွင်းနေပါသည်။',
@@ -2111,16 +2061,14 @@
         noActivityLog: 'ပြောင်းလဲမှု Log မှတ်တမ်း မရှိသေးပါ',
         noMembersErr: 'အဖွဲ့ဝင် အနည်းဆုံး ၁ ဦး ရှိရန် လိုအပ်ပါသည်။',
         toastHistoryDeleted: '🗑️ လစဉ်မှတ်တမ်းကို ဖျက်ပြီး စာရင်းများ ပြန်လည်ညှိပေးပြီးပါပြီ',
-        recInterestTitle: 'ဒီလ ရမည့် အတိုးစာရင်း',
+        recInterestTitle: '📊 ဒီလ ရမည့် အတိုးစာရင်း',
         recInterestSub: '၂% နှင့် ၅% အတိုးနှုန်း ခွဲခြမ်းစိတ်ဖြာ ကြည့်ရှုရန်',
         riTotalLabel: 'ဒီလ ရရှိမည့် စုစုပေါင်း အတိုးငွေ',
         riRuleNote: '(စုကြေးအရင်း + ရရှိအတိုး) ပမာဏအထိ ၂% ၊ ကျော်လွန်ချေးငွေအတွက် ၅%',
         riListTitle: '👥 အဖွဲ့ဝင် တစ်ဦးချင်း ပေးရန် အတိုးစာရင်း',
         riNoBorrowers: 'လက်ရှိတွင် အတိုးပေးရန် ရှိသူ မရှိသေးပါ',
-        riRate2Label: 'ပုံမှန်အတိုး',
-        riRate5Label: 'ကျော်လွန်ချေးငွေ',
         autoInterestHint: '💡 (စုကြေးအရင်း + ရရှိအတိုး) အထိ ၂% နှင့် ပိုချေးငွေအပေါ် ၅% ဖြင့် အလိုအလျောက် တွက်ချက်ပေးပါသည်။ ပေးရန် အတိုးကို ကိုယ်တိုင်ပြင်ဆင်မရအောင် ထိန်းချုပ်ထားပါသည်။',
-        borrowersTitle: 'ချေးငွေရယူထားသူများ စာရင်း',
+        borrowersTitle: '💳 ချေးငွေရယူထားသူများ စာရင်း',
         borrowersSub: 'ချေးငွေအရင်း၊ ပေးရန်အတိုး နှင့် စုစုပေါင်း ကြည့်ရှုရန်',
         blCountLabel: 'ချေးယူထားသူ စုစုပေါင်း',
         blPrincipalLabel: 'ချေးငွေအရင်း စုစုပေါင်း',
@@ -2132,12 +2080,11 @@
         shortPrincipal: 'အရင်း',
         shortInterest: 'အတိုး',
         shortSavings: 'စုငွေ',
-        shortTotal: 'ပေါင်း',
         riSavingsEquityLbl: 'စုကြေး+အတိုးပေါင်း',
         riLoanPrincipalLbl: 'ချေးငွေအရင်း',
         thNo: 'စဉ်',
-        pdfCreating: 'PDF ဖိုင် ဖန်တီးနေပါသည်...',
-        pdfSharedOk: 'အောင်မြင်စွာ ပို့ပြီးပါပြီ',
+        thName: 'အဖွဲ့ဝင် အမည်',
+        totalSummaryRow: 'စုစုပေါင်းချုပ်',
         pdfDownloadedOk: 'PDF ဖိုင် ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ',
         pdfError: 'PDF ထုတ်ယူရာတွင် အမှားအယွင်းရှိပါသည်',
         backupExportOk: '✅ Backup ဖိုင်ကို အောင်မြင်စွာ ထုတ်သိမ်းပြီးပါပြီ',
@@ -2151,7 +2098,7 @@
         backupRestoreBtn: '📥 Backup စာရင်း ပြန်ထည့်ရန်',
         delConfirmTitle: 'ဖျက်သိမ်းရန် အတည်ပြုပါ',
         delConfirmMemberMsg: (name) => `"${name}" ၏ စာရင်းကို အမှန်တကယ် ဖျက်သိမ်းလိုပါသလား?`,
-        delConfirmHistoryMsg: (month) => `"${month}" လစဉ်ခွဲဝေမှု မှတ်တမ်းကို ဖျက်ပြီး ငွေစာရင်းများ ပြန်လည်နှုတ်ယူလိုပါသလား?`,
+        delConfirmHistoryMsg: (month) => `"${month}" လစဉ်ခွဲဝေမှု မှတ်တမ်းကို ဖျက်လိုပါသလား?`,
         delCancelBtn: 'မဖျက်တော့ပါ',
         delProceedBtn: 'ဖျက်မည်',
         votingSectionTitle: 'ကျော်လွန်ချေးငွေအတွက်မဲပေးရန်',
@@ -2188,7 +2135,6 @@
         noLoanProposals: 'လက်ရှိတွင် မဲပေးရန် ချေးငွေတောင်းခံလွှာ မရှိသေးပါ',
         voteYesLabel: 'သဘောတူသည်',
         voteNoLabel: 'သဘောမတူပါ',
-        selectCandidatePrompt: 'မဲပေးလိုသော အဖွဲ့ဝင်နာမည်ကို ရွေးချယ်ပါ',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
@@ -2198,834 +2144,874 @@
       en: {
         currency: 'MMK',
         adminOnlyToast: '🔒 Only Admin can perform this action',
-        loginTitle: 'System Login',
-        loginSubtitle: 'Enter with Username and Password',
+        loginTitle: 'Sign In',
+        loginSubtitle: 'Enter your Username and Password',
         userLabel: 'Username',
         passLabel: 'Password',
         loginBtn: 'Login',
         memberViewBtn: 'Member View',
-        readOnlyNotice: 'Member View',
-        headerSubtitle: 'Group Savings & Loan System',
-        bannerTitle: 'Group Savings & Loan Association',
-        bannerDesc: 'Easily manage monthly savings and loan interests.',
-        viewMembersBtn: '👥 View Members List',
+        readOnlyNotice: 'Member Read-Only View',
+        headerSubtitle: 'Group Savings & Loan Ledger',
+        bannerTitle: 'Group Savings & Loan Club',
+        bannerDesc: 'Manage monthly savings shares and loan interest easily.',
+        viewMembersBtn: '👥 View Members Ledger',
         addMemberQuick: 'Add New Member',
-        dashboardQuick: 'Balance Summary',
-        backMenu: '⬅️ Back to Home',
-        addNewBtn: '➕ Add New',
+        dashboardQuick: 'Net Balance Summary',
+        backMenu: '⬅️ Back to Menu',
+        addNewBtn: '➕ Add Member',
         memberCount: (n) => `Members (${n}) List`,
         searchPlaceholder: 'Search member name...',
         editMember: '✍️ Edit',
         viewSlip: '📄 Slip',
         delete: '🗑️ Delete',
-        modalTitle: 'Member Information Details',
+        modalTitle: 'Edit Member Details',
         labelName: 'Member Name',
-        labelSavings: 'Monthly Savings Principal',
-        labelInterestShare: 'Accrued Interest Share',
-        labelLoan: 'Principal Loan',
-        labelInterest: 'Monthly Interest Payable (Auto)',
+        labelSavings: 'Savings Principal',
+        labelInterestShare: 'Interest Share Earned',
+        labelLoan: 'Loan Principal',
+        labelInterest: 'Payable Interest (Auto)',
         cancelBtn: 'Cancel',
         saveBtn: 'Save',
-        dashTitle: '📈 Balance Summary',
-        dashSec1: '1. Total Funds & Interest Earned',
-        dashSec2: '2. Total Loans (Principal)',
-        dashSec3: 'Total Net Balance',
-        dashFooter: 'This report is automatically calculated by the system.',
+        dashTitle: '📈 Net Balance Summary',
+        dashSec1: '1. Total Funds & Earned Interest',
+        dashSec2: '2. Total Loan Principal',
+        dashSec3: 'Net Balance',
+        dashFooter: 'Auto-generated from live ledger records.',
         closeBtn: 'Close',
-        sharePdfBtn: '🚀 Share PDF',
-        stmtSubTitle: 'Monthly Statement of Account',
-        slipTeamHeader: 'Group Savings & Loan Association',
+        sharePdfBtn: '🚀 Export PDF',
+        stmtSubTitle: 'Member Monthly Statement',
+        slipTeamHeader: 'Group Savings & Loan Club',
         slipSec1: '1. Savings & Interest Share',
         sSavingsLbl: 'Total Savings Principal',
         sIntShareLbl: 'Total Interest Share',
-        sTotSavLbl: 'Total Receivable Funds',
-        slipSec2: '2. Loan Balances',
-        sLoanLbl: 'Principal Loan',
-        sIntLbl: 'Monthly Interest',
-        sTotLoanLbl: 'Total Loan',
-        tier2Fmt: (amt, curr) => `• 2% Interest (${amt} ${curr})`,
-        tier5Fmt: (amt, curr) => `• 5% Interest (${amt} ${curr})`,
+        sTotSavLbl: 'Total Savings Equity',
+        slipSec2: '2. Loan Balance & Interest',
+        sLoanLbl: 'Loan Principal',
+        sIntLbl: 'Monthly Payable Interest',
+        sTotLoanLbl: 'Total Loan Payable',
+        tier2Fmt: (amt, curr) => `• 2% Tier (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• 5% Tier (${amt} ${curr})`,
         slipSec3: '3. Net Calculation',
-        calcPlusLbl: '(+) Total Savings + Interest',
-        calcMinusLbl: '(-) Less - Principal Loan + Interest',
-        calcFinalLbl: 'Final Net Balance Receivable',
-        calcFinalPayableLbl: 'Final Net Balance Payable',
+        calcPlusLbl: '(+) Savings + Interest Share',
+        calcMinusLbl: '(-) Loan Principal + Interest',
+        calcFinalLbl: 'Net Receivable Balance',
+        calcFinalPayableLbl: 'Net Payable Balance',
         settingsTitle: '⚙️ Team & Login Settings',
         setTeamName: 'Team / Organization Name',
         setUsername: 'New Username',
         setPassword: 'New Password',
-        toastSaved: '✅ Saved & synced to Cloud',
-        toastLoginOk: 'Successfully logged in',
-        toastLoginErr: 'Incorrect Username or Password.',
-        toastWrongUser: '⚠️ Incorrect Username. Please check and try again.',
-        toastWrongPass: '⚠️ Incorrect Password. Please check and try again.',
+        logoSettingsTitle: '🖼️ Logo & App Icon',
+        logoOptPreset: 'TZ Root PNG (./logo.png)',
+        logoOptUrl: 'Custom Image URL',
+        logoOptUpload: 'Upload Image File',
+        logoUploadStatus: 'Uploaded Image File',
+        logoUploadBtn: '📁 Upload Image',
+        logoResetBtn: '↺ Reset TZ PNG',
+        logoUploadToast: '✅ Logo image updated',
+        logoResetToast: '✅ Reset to default TZ PNG logo',
+        voteExtraAmountToast: '⚠️ Enter additional loan amount',
+        voteCastToast: (name, label) => `✅ ${name} — ${label}`,
+        toastSaved: '✅ Saved and synced to Cloud',
+        toastLoginOk: 'Logged in successfully',
+        toastLoginErr: 'Invalid Username or Password.',
+        toastWrongUser: '⚠️ Incorrect Username.',
+        toastWrongPass: '⚠️ Incorrect Password.',
         toastWrongBoth: '⚠️ Both Username and Password are incorrect.',
-        toastDeleted: '🗑️ Member successfully deleted',
-        memberNotFound: 'No member records found',
-        monthlyTitle: '💰 Add Monthly Savings & Interest',
-        monthlySub: 'Will automatically distribute equally to members',
-        labelMonth: 'Month (e.g. Month 10 / Oct)',
-        labelAddSavings: 'Monthly Savings Received',
-        labelAddInterest: 'Monthly Interest Earned',
-        mInfo1: '💡 Auto-calculation Guide',
-        mInfo2: '• (Savings + Interest) will be added to Total Funds in Dashboard.',
-        mInfo3: '• Distributes Savings & Interest equally across all members.',
-        mSubmitBtn: 'Add & Distribute',
-        historyTitle: '📜 Monthly Entry History',
-        activityLogTitle: '📝 Activity & Audit Log',
-        noHistory: 'No monthly entries added yet',
-        noActivityLog: 'No activity logs recorded yet',
+        toastDeleted: '🗑️ Member deleted',
+        memberNotFound: 'No members found',
+        monthlyTitle: '💰 Monthly Savings & Interest Entry',
+        monthlySub: 'Distribute savings and interest equally to members',
+        labelMonth: 'Month Label (e.g. Oct)',
+        labelAddSavings: 'Monthly Savings Pool',
+        labelAddInterest: 'Monthly Interest Pool',
+        mInfo1: '💡 Auto Distribution',
+        mInfo2: '• Adds savings + interest to the Net Balance pool.',
+        mInfo3: '• Distributes savings principal and interest shares equally.',
+        mSubmitBtn: 'Distribute & Save',
+        historyTitle: '📜 Monthly History',
+        activityLogTitle: '📝 Activity Log',
+        noHistory: 'No monthly history yet',
+        noActivityLog: 'No activity logs yet',
         noMembersErr: 'At least 1 member is required.',
-        toastHistoryDeleted: '🗑️ Monthly entry deleted and balances adjusted',
-        recInterestTitle: 'Monthly Receivable Interest',
-        recInterestSub: 'View 2% & 5% split-rate interest breakdown',
-        riTotalLabel: 'Total Receivable Interest This Month',
-        riRuleNote: '2% up to (Savings + Interest Share), 5% on excess loan amount',
-        riListTitle: '👥 Individual Member Interest Payable',
-        riNoBorrowers: 'No members with interest payable currently',
-        riRate2Label: 'Savings-backed interest',
-        riRate5Label: 'Excess loan',
-        autoInterestHint: '💡 Auto-calculates 2% up to (Savings + Interest Share) & 5% on excess loan. Locked against manual edits.',
-        borrowersTitle: 'Active Borrowers List',
-        borrowersSub: 'View loan principal, payable interest & combined total',
-        blCountLabel: 'Total Borrowers',
-        blPrincipalLabel: 'Total Principal Loan',
-        blInterestLabel: 'Total Interest Payable',
-        blGrandLabel: 'Total Principal + Interest',
-        blListHeader: '👥 Individual Borrower Breakdown',
-        blNoData: 'No active borrowers found currently',
-        unitPerson: 'Members',
+        toastHistoryDeleted: '🗑️ Monthly record reverted',
+        recInterestTitle: '📊 Receivable Interest',
+        recInterestSub: '2% normal & 5% excess breakdown',
+        riTotalLabel: 'Total Receivable Interest',
+        riRuleNote: '2% up to (Savings + Interest Share), 5% on excess loan',
+        riListTitle: '👥 Per-Member Payable Interest',
+        riNoBorrowers: 'No active borrowers with interest',
+        autoInterestHint: '💡 Auto-calculated: 2% up to (Savings + Interest Share), 5% on excess.',
+        borrowersTitle: '💳 Active Borrowers',
+        borrowersSub: 'Principal, interest, and total payable',
+        blCountLabel: 'Borrowers Count',
+        blPrincipalLabel: 'Total Principal',
+        blInterestLabel: 'Total Interest',
+        blGrandLabel: 'Principal + Interest',
+        blListHeader: '👥 Borrower Breakdown',
+        blNoData: 'No active borrowers',
+        unitPerson: 'ppl',
         shortPrincipal: 'Principal',
         shortInterest: 'Interest',
         shortSavings: 'Savings',
-        shortTotal: 'Total',
-        riSavingsEquityLbl: 'Savings + Interest',
-        riLoanPrincipalLbl: 'Principal Loan',
-        thNo: 'No.',
-        pdfCreating: 'Generating PDF file...',
-        pdfSharedOk: 'Shared successfully',
-        pdfDownloadedOk: 'PDF downloaded successfully',
-        pdfError: 'Error generating PDF file',
-        backupExportOk: '✅ Backup file exported successfully',
-        backupInvalid: '❌ Invalid backup file format',
-        backupImportOk: (n) => `✅ Restored backup (${n} members)`,
-        backupReadErr: '❌ Error reading backup file',
-        namePlaceholder: 'Enter member name',
-        monthPlaceholder: 'e.g. Month 10 (Oct)',
-        backupSectionTitle: '💾 Backup & Restore Data',
-        backupExportBtn: '📤 Export Backup File',
-        backupRestoreBtn: '📥 Restore Backup File',
-        delConfirmTitle: 'Confirm Deletion',
-        delConfirmMemberMsg: (name) => `Are you sure you want to delete "${name}"?`,
-        delConfirmHistoryMsg: (month) => `Delete "${month}" monthly entry and reverse distributed balances?`,
+        riSavingsEquityLbl: 'Savings+Share',
+        riLoanPrincipalLbl: 'Loan Principal',
+        thNo: '#',
+        thName: 'Member Name',
+        totalSummaryRow: 'TOTAL',
+        pdfDownloadedOk: 'PDF downloaded',
+        pdfError: 'Failed to export PDF',
+        backupExportOk: '✅ Backup exported',
+        backupInvalid: '❌ Invalid backup file',
+        backupImportOk: (n) => `✅ Restored ${n} members`,
+        backupReadErr: '❌ Failed to read backup file',
+        namePlaceholder: 'Enter name',
+        monthPlaceholder: 'e.g. October',
+        backupSectionTitle: '💾 Backup & Restore',
+        backupExportBtn: '📤 Export JSON',
+        backupRestoreBtn: '📥 Restore JSON',
+        delConfirmTitle: 'Confirm Delete',
+        delConfirmMemberMsg: (name) => `Delete "${name}"?`,
+        delConfirmHistoryMsg: (month) => `Delete "${month}" history record?`,
         delCancelBtn: 'Cancel',
         delProceedBtn: 'Delete',
         votingSectionTitle: 'Excess Loan Voting',
-        votingSectionSub: 'Live member voting for loans exceeding savings + interest share (5% tier)',
-        newLoanRequestBtn: '➕ New Loan Vote',
-        lrModalTitle: '🗳️ Excess Loan Voting',
-        lrMemberLabel: 'Borrowing Member',
+        votingSectionSub: 'Live member vote for excess loans (5% interest)',
+        newLoanRequestBtn: '➕ Request Loan Vote',
+        lrModalTitle: '🗳️ Excess Loan Proposal',
+        lrMemberLabel: 'Borrower',
         lrAmountLabel: 'Additional Loan Amount',
         lrPrevSavingsLbl: 'Savings + Interest Share',
         lrPrevNewLoanLbl: 'New Total Loan',
-        lrPrevTier2Lbl: '• 2% Interest Tier',
-        lrPrevTier5Lbl: '• 5% Interest Tier',
+        lrPrevTier2Lbl: '• 2% Tier',
+        lrPrevTier5Lbl: '• 5% Tier',
         lrPrevTotalIntLbl: 'Calculated Interest',
-        lrSubmitBtn: 'Submit for Voting',
-        excessLoanCardLbl: 'Excess Loan Above (Savings + Interest Share)',
-        extraReqInlineLbl: 'Additional Request',
-        voteSelectVoter: 'Select voter name',
-        votePinLabel: 'Voter Personal PIN Number (Numbers only)',
-        votePinPlaceholder: 'Enter numeric PIN',
-        pinRequiredToast: '⚠️ Please enter personal numeric PIN',
-        pinNotSetToast: '⚠️ No numeric PIN set for this member yet (Contact Admin)',
-        pinWrongToast: '❌ Incorrect PIN Number',
+        lrSubmitBtn: 'Submit Proposal',
+        excessLoanCardLbl: 'Excess over savings & share',
+        extraReqInlineLbl: 'Extra requested',
+        voteSelectVoter: 'Select voter',
+        votePinLabel: 'Voter PIN (digits)',
+        votePinPlaceholder: 'Enter PIN',
+        pinRequiredToast: '⚠️ Enter numeric PIN',
+        pinNotSetToast: '⚠️ PIN not set for this member',
+        pinWrongToast: '❌ Incorrect PIN',
         pinPlaceholder: 'PIN digits',
-        memberPinSettingsTitle: '🔐 Manage Member Numeric PINs',
-        memberPinSettingsHint: 'Numbers only. Admin can view and reset forgotten PINs here.',
-        mvPinModalTitle: '🔐 Member PIN Sign-In',
-        mvSelectMemberLbl: 'Select Member Name',
-        mvPinInputLbl: 'Personal PIN Number (Numbers only)',
-        mvPinSubmitBtn: 'Enter Member View',
+        memberPinSettingsTitle: '🔐 Member PIN Management',
+        memberPinSettingsHint: 'Numeric PIN only. Admin can view or reset forgotten PINs.',
+        mvPinModalTitle: '🔐 Member PIN Login',
+        mvSelectMemberLbl: 'Select Member',
+        mvPinInputLbl: 'Personal PIN',
+        mvPinSubmitBtn: 'View Ledger',
         voteApproveBtn: '👍 Approve',
-        voteRejectBtn: '👎 Disagree',
-        approveLoanBtn: '✅ Add to Loan Ledger',
-        rejectProposalBtn: '❌ Reject',
-        noLoanProposals: 'No active excess loan proposals currently',
-        voteYesLabel: 'Approve',
-        voteNoLabel: 'Disagree',
-        selectCandidatePrompt: 'Select a member name to cast your vote',
+        voteRejectBtn: '👎 Reject',
+        approveLoanBtn: '✅ Apply to Loan',
+        rejectProposalBtn: '❌ Reject Proposal',
+        noLoanProposals: 'No pending loan proposals',
+        voteYesLabel: 'Approved',
+        voteNoLabel: 'Rejected',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
-          return `<span class="text-emerald-400">Approve ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">Disagree ${noPct}% (${no})</span> <span class="text-slate-300">${totalCast}/${totalMembers} voted</span>`;
+          return `<span class="text-emerald-400">Yes ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">No ${noPct}% (${no})</span> <span class="text-slate-300">Total ${totalCast}/${totalMembers}</span>`;
         }
       },
       ms: {
-        currency: 'RM',
+        currency: 'MMK',
         adminOnlyToast: '🔒 Hanya Admin boleh melakukan tindakan ini',
-        loginTitle: 'Log Masuk Sistem',
+        loginTitle: 'Log Masuk',
         loginSubtitle: 'Masukkan Nama Pengguna dan Kata Laluan',
         userLabel: 'Nama Pengguna',
         passLabel: 'Kata Laluan',
         loginBtn: 'Log Masuk',
         memberViewBtn: 'Paparan Ahli',
-        readOnlyNotice: 'Paparan Ahli',
-        headerSubtitle: 'Sistem Simpanan & Pinjaman Kumpulan',
-        bannerTitle: 'Persatuan Simpanan & Pinjaman Kumpulan',
+        readOnlyNotice: 'Paparan Baca Sahaja Ahli',
+        headerSubtitle: 'Lejar Simpanan & Pinjaman Kumpulan',
+        bannerTitle: 'Kelab Simpanan & Pinjaman',
         bannerDesc: 'Urus simpanan bulanan dan faedah pinjaman dengan mudah.',
         viewMembersBtn: '👥 Lihat Senarai Ahli',
         addMemberQuick: 'Tambah Ahli Baru',
-        dashboardQuick: 'Ringkasan Baki',
-        backMenu: '⬅️ Kembali ke Utama',
-        addNewBtn: '➕ Tambah Baru',
+        dashboardQuick: 'Ringkasan Baki Bersih',
+        backMenu: '⬅️ Kembali ke Menu',
+        addNewBtn: '➕ Tambah Ahli',
         memberCount: (n) => `Senarai Ahli (${n})`,
         searchPlaceholder: 'Cari nama ahli...',
         editMember: '✍️ Edit',
         viewSlip: '📄 Penyata',
         delete: '🗑️ Padam',
-        modalTitle: 'Butiran Maklumat Ahli',
+        modalTitle: 'Edit Maklumat Ahli',
         labelName: 'Nama Ahli',
-        labelSavings: 'Pokok Simpanan Bulanan',
-        labelInterestShare: 'Bahagian Faedah Terkumpul',
+        labelSavings: 'Simpanan Pokok',
+        labelInterestShare: 'Bahagian Faedah',
         labelLoan: 'Pinjaman Pokok',
-        labelInterest: 'Faedah Bulanan (Auto)',
+        labelInterest: 'Faedah Perlu Bayar (Auto)',
         cancelBtn: 'Batal',
         saveBtn: 'Simpan',
-        dashTitle: '📈 Ringkasan Baki Keseluruhan',
-        dashSec1: '1. Jumlah Dana & Faedah Diperoleh',
-        dashSec2: '2. Jumlah Pinjaman (Pokok)',
-        dashSec3: 'Jumlah Baki Bersih',
-        dashFooter: 'Laporan ini dijana secara automatik oleh sistem.',
+        dashTitle: '📈 Ringkasan Baki Bersih',
+        dashSec1: '1. Jumlah Dana & Faedah',
+        dashSec2: '2. Jumlah Pinjaman Pokok',
+        dashSec3: 'Baki Bersih',
+        dashFooter: 'Dijana automatik daripada rekod lejar.',
         closeBtn: 'Tutup',
-        sharePdfBtn: '🚀 Kongsi PDF',
-        stmtSubTitle: 'Penyata Akaun Bulanan Ahli',
-        slipTeamHeader: 'Persatuan Simpanan & Pinjaman Kumpulan',
+        sharePdfBtn: '🚀 Eksport PDF',
+        stmtSubTitle: 'Penyata Bulanan Ahli',
+        slipTeamHeader: 'Kelab Simpanan & Pinjaman',
         slipSec1: '1. Simpanan & Bahagian Faedah',
-        sSavingsLbl: 'Jumlah Pokok Simpanan',
+        sSavingsLbl: 'Jumlah Simpanan Pokok',
         sIntShareLbl: 'Jumlah Bahagian Faedah',
-        sTotSavLbl: 'Jumlah Dana Boleh Terima',
-        slipSec2: '2. Baki Pinjaman',
+        sTotSavLbl: 'Jumlah Ekuiti Simpanan',
+        slipSec2: '2. Baki & Faedah Pinjaman',
         sLoanLbl: 'Pinjaman Pokok',
         sIntLbl: 'Faedah Bulanan',
-        sTotLoanLbl: 'Jumlah Pinjaman',
-        tier2Fmt: (amt, curr) => `• Faedah 2% (${amt} ${curr})`,
-        tier5Fmt: (amt, curr) => `• Faedah 5% (${amt} ${curr})`,
-        slipSec3: '3. Pengiraan Bersih (Net)',
-        calcPlusLbl: '(+) Jumlah Simpanan + Faedah',
-        calcMinusLbl: '(-) Tolak - Pinjaman Pokok + Faedah',
-        calcFinalLbl: 'Baki Bersih Akhir Boleh Terima',
-        calcFinalPayableLbl: 'Baki Bersih Akhir Perlu Dibayar',
+        sTotLoanLbl: 'Jumlah Perlu Bayar',
+        tier2Fmt: (amt, curr) => `• Kadar 2% (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• Kadar 5% (${amt} ${curr})`,
+        slipSec3: '3. Pengiraan Bersih',
+        calcPlusLbl: '(+) Simpanan + Faedah',
+        calcMinusLbl: '(-) Pinjaman + Faedah',
+        calcFinalLbl: 'Baki Diterima Bersih',
+        calcFinalPayableLbl: 'Baki Perlu Bayar',
         settingsTitle: '⚙️ Tetapan Kumpulan & Log Masuk',
-        setTeamName: 'Nama Kumpulan / Organisasi',
+        setTeamName: 'Nama Kumpulan',
         setUsername: 'Nama Pengguna Baru',
         setPassword: 'Kata Laluan Baru',
-        toastSaved: '✅ Disimpan & disegerakkan ke Awan',
+        logoSettingsTitle: '🖼️ Logo & Ikon Aplikasi',
+        logoOptPreset: 'TZ Root PNG (./logo.png)',
+        logoOptUrl: 'URL Imej Tersuai',
+        logoOptUpload: 'Muat Naik Fail Imej',
+        logoUploadStatus: 'Fail Logo Dimuat Naik',
+        logoUploadBtn: '📁 Muat Naik Imej',
+        logoResetBtn: '↺ Tetap Semula TZ PNG',
+        logoUploadToast: '✅ Imej logo dikemas kini',
+        logoResetToast: '✅ Ditetapkan semula ke logo TZ PNG',
+        voteExtraAmountToast: '⚠️ Masukkan jumlah pinjaman tambahan',
+        voteCastToast: (name, label) => `✅ ${name} — ${label}`,
+        toastSaved: '✅ Disimpan & disegerakkan ke Cloud',
         toastLoginOk: 'Berjaya log masuk',
-        toastLoginErr: 'Nama Pengguna atau Kata Laluan salah.',
-        toastWrongUser: '⚠️ Nama Pengguna salah. Sila semak semula.',
-        toastWrongPass: '⚠️ Kata Laluan salah. Sila semak semula.',
-        toastWrongBoth: '⚠️ Nama Pengguna dan Kata Laluan kedua-duanya salah.',
-        toastDeleted: '🗑️ Ahli berjaya dipadamkan',
-        memberNotFound: 'Tiada rekod ahli ditemui',
-        monthlyTitle: '💰 Tambah Simpanan & Faedah Bulanan',
-        monthlySub: 'Diagihkan secara sama rata kepada ahli secara automatik',
-        labelMonth: 'Bulan (cth: Bulan 10 / Okt)',
-        labelAddSavings: 'Simpanan Bulanan Diterima',
-        labelAddInterest: 'Faedah Bulanan Diperoleh',
-        mInfo1: '💡 Panduan Pengiraan Auto',
-        mInfo2: '• (Simpanan + Faedah) akan ditambah ke Jumlah Dana dalam Ringkasan.',
-        mInfo3: '• Mengagihkan Simpanan & Faedah sama rata kepada semua ahli.',
-        mSubmitBtn: 'Tambah & Agihkan',
-        historyTitle: '📜 Sejarah Kemasukan Bulanan',
-        activityLogTitle: '📝 Log Aktiviti & Perubahan',
-        noHistory: 'Tiada rekod bulanan ditambah lagi',
-        noActivityLog: 'Tiada log aktiviti direkodkan lagi',
+        toastLoginErr: 'Nama pengguna atau kata laluan salah.',
+        toastWrongUser: '⚠️ Nama pengguna salah.',
+        toastWrongPass: '⚠️ Kata laluan salah.',
+        toastWrongBoth: '⚠️ Nama pengguna dan kata laluan salah.',
+        toastDeleted: '🗑️ Ahli dipadamkan',
+        memberNotFound: 'Tiada ahli ditemui',
+        monthlyTitle: '💰 Kemasukan Simpanan & Faedah Bulanan',
+        monthlySub: 'Agihkan sama rata kepada ahli',
+        labelMonth: 'Bulan (cth. Okt)',
+        labelAddSavings: 'Simpanan Bulanan',
+        labelAddInterest: 'Faedah Bulanan',
+        mInfo1: '💡 Agihan Automatik',
+        mInfo2: '• Menambah simpanan + faedah ke dana bersih.',
+        mInfo3: '• Mengagihkan pokok dan faedah sama rata.',
+        mSubmitBtn: 'Agih & Simpan',
+        historyTitle: '📜 Sejarah Bulanan',
+        activityLogTitle: '📝 Log Aktiviti',
+        noHistory: 'Tiada sejarah bulanan',
+        noActivityLog: 'Tiada log aktiviti',
         noMembersErr: 'Sekurang-kurangnya 1 ahli diperlukan.',
-        toastHistoryDeleted: '🗑️ Rekod bulanan dipadam dan baki diselaraskan',
-        recInterestTitle: 'Faedah Boleh Terima Bulan Ini',
-        recInterestSub: 'Lihat pecahan faedah kadar 2% & 5%',
-        riTotalLabel: 'Jumlah Faedah Boleh Terima Bulan Ini',
-        riRuleNote: '2% sehingga (Simpanan + Faedah), 5% atas pinjaman berlebihan',
-        riListTitle: '👥 Faedah Perlu Dibayar Setiap Ahli',
-        riNoBorrowers: 'Tiada ahli perlu membayar faedah buat masa ini',
-        riRate2Label: 'Faedah berjamin simpanan',
-        riRate5Label: 'Pinjaman berlebihan',
-        autoInterestHint: '💡 Mengira 2% sehingga (Simpanan + Faedah) & 5% atas pinjaman lebihan secara auto.',
-        borrowersTitle: 'Senarai Peminjam Aktif',
-        borrowersSub: 'Lihat pinjaman pokok, faedah & jumlah keseluruhan',
+        toastHistoryDeleted: '🗑️ Rekod bulanan dikembalikan',
+        recInterestTitle: '📊 Faedah Diterima',
+        recInterestSub: 'Pecahan 2% dan 5%',
+        riTotalLabel: 'Jumlah Faedah Diterima',
+        riRuleNote: '2% hingga (Simpanan + Faedah), 5% lebihan',
+        riListTitle: '👥 Faedah Mengikut Ahli',
+        riNoBorrowers: 'Tiada peminjam aktif',
+        autoInterestHint: '💡 Auto: 2% hingga (Simpanan + Faedah), 5% lebihan.',
+        borrowersTitle: '💳 Peminjam Aktif',
+        borrowersSub: 'Pokok, faedah & jumlah',
         blCountLabel: 'Jumlah Peminjam',
-        blPrincipalLabel: 'Jumlah Pinjaman Pokok',
-        blInterestLabel: 'Jumlah Faedah Perlu Dibayar',
-        blGrandLabel: 'Jumlah Pokok + Faedah',
-        blListHeader: '👥 Pecahan Setiap Peminjam',
-        blNoData: 'Tiada peminjam aktif ditemui buat masa ini',
-        unitPerson: 'Orang',
+        blPrincipalLabel: 'Jumlah Pokok',
+        blInterestLabel: 'Jumlah Faedah',
+        blGrandLabel: 'Pokok + Faedah',
+        blListHeader: '👥 Pecahan Peminjam',
+        blNoData: 'Tiada peminjam aktif',
+        unitPerson: 'org',
         shortPrincipal: 'Pokok',
         shortInterest: 'Faedah',
         shortSavings: 'Simpanan',
-        shortTotal: 'Jumlah',
-        riSavingsEquityLbl: 'Simpanan + Faedah',
-        riLoanPrincipalLbl: 'Pinjaman Pokok',
-        thNo: 'Bil.',
-        pdfCreating: 'Menjana fail PDF...',
-        pdfSharedOk: 'Berjaya dikongsi',
-        pdfDownloadedOk: 'PDF berjaya dimuat turun',
-        pdfError: 'Ralat menjana fail PDF',
-        backupExportOk: '✅ Fail sandaran (Backup) berjaya dieksport',
-        backupInvalid: '❌ Format fail sandaran tidak sah',
-        backupImportOk: (n) => `✅ Sandaran dipulihkan (${n} ahli)`,
-        backupReadErr: '❌ Ralat membaca fail sandaran',
-        namePlaceholder: 'Masukkan nama ahli',
-        monthPlaceholder: 'cth: Bulan 10 (Okt)',
-        backupSectionTitle: '💾 Sandaran & Pulihkan Data (Backup)',
-        backupExportBtn: '📤 Eksport Fail Backup',
-        backupRestoreBtn: '📥 Pulihkan Fail Backup',
-        delConfirmTitle: 'Sahkan Pemadaman',
-        delConfirmMemberMsg: (name) => `Adakah anda pasti mahu memadam "${name}"?`,
-        delConfirmHistoryMsg: (month) => `Padam rekod "${month}" dan tolak semula baki agihan?`,
+        riSavingsEquityLbl: 'Simpanan+Faedah',
+        riLoanPrincipalLbl: 'Pokok Pinjaman',
+        thNo: 'No',
+        thName: 'Nama Ahli',
+        totalSummaryRow: 'JUMLAH',
+        pdfDownloadedOk: 'PDF dimuat turun',
+        pdfError: 'Gagal mengeksport PDF',
+        backupExportOk: '✅ Sandaran dieksport',
+        backupInvalid: '❌ Fail sandaran tidak sah',
+        backupImportOk: (n) => `✅ ${n} ahli dipulihkan`,
+        backupReadErr: '❌ Gagal membaca fail sandaran',
+        namePlaceholder: 'Masukkan nama',
+        monthPlaceholder: 'cth. Oktober',
+        backupSectionTitle: '💾 Sandaran & Pulihkan',
+        backupExportBtn: '📤 Eksport JSON',
+        backupRestoreBtn: '📥 Pulihkan JSON',
+        delConfirmTitle: 'Sahkan Padam',
+        delConfirmMemberMsg: (name) => `Padam "${name}"?`,
+        delConfirmHistoryMsg: (month) => `Padam rekod sejarah "${month}"?`,
         delCancelBtn: 'Batal',
         delProceedBtn: 'Padam',
         votingSectionTitle: 'Undian Pinjaman Lebihan',
-        votingSectionSub: 'Undian langsung ahli untuk pinjaman melebihi simpanan + faedah (5%)',
+        votingSectionSub: 'Undian langsung ahli untuk pinjaman lebihan (5%)',
         newLoanRequestBtn: '➕ Mohon Undian',
-        lrModalTitle: '🗳️ Undian Pinjaman Lebihan',
-        lrMemberLabel: 'Ahli Peminjam',
-        lrAmountLabel: 'Jumlah Pinjaman Tambahan',
+        lrModalTitle: '🗳️ Cadangan Pinjaman Lebihan',
+        lrMemberLabel: 'Peminjam',
+        lrAmountLabel: 'Jumlah Tambahan',
         lrPrevSavingsLbl: 'Simpanan + Faedah',
         lrPrevNewLoanLbl: 'Jumlah Pinjaman Baru',
-        lrPrevTier2Lbl: '• Faedah 2%',
-        lrPrevTier5Lbl: '• Faedah 5%',
-        lrPrevTotalIntLbl: 'Anggaran Faedah',
-        lrSubmitBtn: 'Hantar Undian',
-        excessLoanCardLbl: 'Pinjaman Lebihan Melebihi (Simpanan + Faedah)',
-        extraReqInlineLbl: 'Permohonan Tambahan',
-        voteSelectVoter: 'Pilih nama pengundi',
-        votePinLabel: 'PIN Peribadi Pengundi (Nombor sahaja)',
-        votePinPlaceholder: 'Masukkan nombor PIN',
-        pinRequiredToast: '⚠️ Sila masukkan nombor PIN peribadi',
-        pinNotSetToast: '⚠️ PIN ahli ini belum ditetapkan (Hubungi Admin)',
-        pinWrongToast: '❌ Nombor PIN tidak sah',
-        pinPlaceholder: 'Digit PIN',
-        memberPinSettingsTitle: '🔐 Urus PIN Nombor Ahli',
-        memberPinSettingsHint: 'Nombor sahaja. Admin boleh melihat dan menetapkan semula PIN terlupa di sini.',
+        lrPrevTier2Lbl: '• Kadar 2%',
+        lrPrevTier5Lbl: '• Kadar 5%',
+        lrPrevTotalIntLbl: 'Faedah Dikira',
+        lrSubmitBtn: 'Hantar Cadangan',
+        excessLoanCardLbl: 'Lebihan melebihi simpanan',
+        extraReqInlineLbl: 'Tambahan diminta',
+        voteSelectVoter: 'Pilih pengundi',
+        votePinLabel: 'PIN Pengundi',
+        votePinPlaceholder: 'Masukkan PIN',
+        pinRequiredToast: '⚠️ Masukkan PIN nombor',
+        pinNotSetToast: '⚠️ PIN belum ditetapkan',
+        pinWrongToast: '❌ PIN salah',
+        pinPlaceholder: 'Nombor PIN',
+        memberPinSettingsTitle: '🔐 Pengurusan PIN Ahli',
+        memberPinSettingsHint: 'Nombor sahaja. Admin boleh lihat/tetap semula.',
         mvPinModalTitle: '🔐 Log Masuk PIN Ahli',
-        mvSelectMemberLbl: 'Pilih Nama Ahli',
-        mvPinInputLbl: 'Nombor PIN Peribadi (Nombor sahaja)',
-        mvPinSubmitBtn: 'Lihat Paparan Ahli',
+        mvSelectMemberLbl: 'Pilih Ahli',
+        mvPinInputLbl: 'PIN Peribadi',
+        mvPinSubmitBtn: 'Lihat Lejar',
         voteApproveBtn: '👍 Setuju',
-        voteRejectBtn: '👎 Tidak Setuju',
-        approveLoanBtn: '✅ Masukkan ke Pinjaman',
-        rejectProposalBtn: '❌ Tolak',
-        noLoanProposals: 'Tiada permohonan undian pinjaman buat masa ini',
+        voteRejectBtn: '👎 Tolak',
+        approveLoanBtn: '✅ Masukkan Pinjaman',
+        rejectProposalBtn: '❌ Tolak Cadangan',
+        noLoanProposals: 'Tiada cadangan menunggu',
         voteYesLabel: 'Setuju',
-        voteNoLabel: 'Bantah',
-        selectCandidatePrompt: 'Pilih nama ahli untuk mengundi',
+        voteNoLabel: 'Tolak',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
-          return `<span class="text-emerald-400">Setuju ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">Bantah ${noPct}% (${no})</span> <span class="text-slate-300">${totalCast}/${totalMembers} ahli</span>`;
+          return `<span class="text-emerald-400">Ya ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">Tidak ${noPct}% (${no})</span> <span class="text-slate-300">Jumlah ${totalCast}/${totalMembers}</span>`;
         }
       },
       ne: {
-        currency: 'NPR',
-        adminOnlyToast: '🔒 यो कार्य केवल एडमिनले मात्र गर्न सक्नुहुन्छ',
-        loginTitle: 'प्रणाली लगइन',
+        currency: 'MMK',
+        adminOnlyToast: '🔒 यो कार्य एडमिनले मात्र गर्न सक्नुहुन्छ',
+        loginTitle: 'लगइन गर्नुहोस्',
         loginSubtitle: 'प्रयोगकर्ता नाम र पासवर्ड प्रविष्ट गर्नुहोस्',
-        userLabel: 'प्रयोगकर्ता नाम (Username)',
-        passLabel: 'पासवर्ड (Password)',
-        loginBtn: 'लगइन गर्नुहोस्',
+        userLabel: 'प्रयोगकर्ता नाम',
+        passLabel: 'पासवर्ड',
+        loginBtn: 'लगइन',
         memberViewBtn: 'सदस्य दृश्य',
-        readOnlyNotice: 'सदस्य दृश्य',
-        headerSubtitle: 'समूह बचत तथा ऋण प्रणाली',
-        bannerTitle: 'समूह बचत तथा ऋण संघ',
+        readOnlyNotice: 'सदस्य पढ्न मिल्ने दृश्य',
+        headerSubtitle: 'समूह बचत र ऋण खाता',
+        bannerTitle: 'समूह बचत र ऋण क्लब',
         bannerDesc: 'मासिक बचत र ऋणको ब्याज सजिलै व्यवस्थापन गर्नुहोस्।',
-        viewMembersBtn: '👥 सदस्यहरूको सूची हेर्नुहोस्',
+        viewMembersBtn: '👥 सदस्य सूची हेर्नुहोस्',
         addMemberQuick: 'नयाँ सदस्य थप्नुहोस्',
-        dashboardQuick: 'बाँकी रकम सारांश',
-        backMenu: '⬅️ मुख्य पृष्ठमा फर्कनुहोस्',
+        dashboardQuick: 'खुद मौज्दात सारांश',
+        backMenu: '⬅️ मेनुमा फर्कनुहोस्',
         addNewBtn: '➕ नयाँ थप्नुहोस्',
-        memberCount: (n) => `सदस्यहरू (${n}) को सूची`,
-        searchPlaceholder: 'सदस्यको नाम खोज्नुहोस्...',
+        memberCount: (n) => `सदस्य सूची (${n})`,
+        searchPlaceholder: 'सदस्य खोज्नुहोस्...',
         editMember: '✍️ सम्पादन',
         viewSlip: '📄 विवरण',
-        delete: '🗑️ हटाउनुहोस्',
+        delete: '🗑️ मेटाउनुहोस्',
         modalTitle: 'सदस्य विवरण सम्पादन',
         labelName: 'सदस्यको नाम',
-        labelSavings: 'मासिक बचत साँवा',
-        labelInterestShare: 'प्राप्त ब्याज हिस्सा',
-        labelLoan: 'कुल ऋण (साँवा)',
-        labelInterest: 'तिर्नुपर्ने मासिक ब्याज (स्वचालित)',
+        labelSavings: 'बचत साँवा',
+        labelInterestShare: 'ब्याज हिस्सा',
+        labelLoan: 'ऋण साँवा',
+        labelInterest: 'तिर्नुपर्ने ब्याज (स्वतः)',
         cancelBtn: 'रद्द गर्नुहोस्',
         saveBtn: 'सुरक्षित गर्नुहोस्',
-        dashTitle: '📈 बाँकी रकम सारांश',
-        dashSec1: '१. कुल बचत तथा प्राप्त ब्याज',
-        dashSec2: '२. कुल ऋण (साँवा)',
-        dashSec3: 'कुल खुद बाँकी रकम',
-        dashFooter: 'यो विवरण प्रणालीद्वारा स्वचालित रूपमा तयार गरिएको हो।',
+        dashTitle: '📈 खुद मौज्दात सारांश',
+        dashSec1: '१. कुल कोष र ब्याज',
+        dashSec2: '२. कुल ऋण साँवा',
+        dashSec3: 'खुद मौज्दात',
+        dashFooter: 'अभिलेख अनुसार स्वतः तयार गरिएको।',
         closeBtn: 'बन्द गर्नुहोस्',
         sharePdfBtn: '🚀 PDF पठाउनुहोस्',
-        stmtSubTitle: 'सदस्य मासिक खाता विवरण',
-        slipTeamHeader: 'समूह बचत तथा ऋण संघ',
-        slipSec1: '१. बचत तथा ब्याज हिस्सा',
-        sSavingsLbl: 'कुल जम्मा बचत साँवा',
-        sIntShareLbl: 'कुल प्राप्त ब्याज हिस्सा',
-        sTotSavLbl: 'कुल प्राप्त हुने रकम',
-        slipSec2: '२. ऋण विवरण बाँकी',
-        sLoanLbl: 'लिएको ऋण साँवा',
-        sIntLbl: 'मासिक तिर्नुपर्ने ब्याज',
-        sTotLoanLbl: 'कुल ऋण रकम',
-        tier2Fmt: (amt, curr) => `• २% ब्याज (${amt} ${curr})`,
-        tier5Fmt: (amt, curr) => `• ५% ब्याज (${amt} ${curr})`,
-        slipSec3: '३. अन्तिम हिसाब (Net Calculation)',
-        calcPlusLbl: '(+) कुल बचत + प्राप्त ब्याज',
-        calcMinusLbl: '(-) घटाउ - ऋण साँवा + ब्याज',
-        calcFinalLbl: 'अन्तिम प्राप्त हुने खुद बाँकी रकम',
-        calcFinalPayableLbl: 'अन्तिम तिर्नुपर्ने खुद बाँकी रकम',
+        stmtSubTitle: 'सदस्य मासिक विवरण',
+        slipTeamHeader: 'समूह बचत र ऋण क्लब',
+        slipSec1: '१. बचत र ब्याज हिस्सा',
+        sSavingsLbl: 'कुल बचत साँवा',
+        sIntShareLbl: 'कुल ब्याज हिस्सा',
+        sTotSavLbl: 'कुल बचत',
+        slipSec2: '२. ऋण बाँकी र ब्याज',
+        sLoanLbl: 'ऋण साँवा',
+        sIntLbl: 'मासिक ब्याज',
+        sTotLoanLbl: 'कुल तिर्नुपर्ने',
+        tier2Fmt: (amt, curr) => `• २% दर (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• ५% दर (${amt} ${curr})`,
+        slipSec3: '३. खुद हिसाब',
+        calcPlusLbl: '(+) बचत + ब्याज',
+        calcMinusLbl: '(-) ऋण + ब्याज',
+        calcFinalLbl: 'खुद पाउनुपर्ने मौज्दात',
+        calcFinalPayableLbl: 'खुद तिर्नुपर्ने मौज्दात',
         settingsTitle: '⚙️ समूह र लगइन सेटिङ',
-        setTeamName: 'समूह / संस्थाको नाम',
+        setTeamName: 'समूहको नाम',
         setUsername: 'नयाँ प्रयोगकर्ता नाम',
         setPassword: 'नयाँ पासवर्ड',
-        toastSaved: '✅ सुरक्षित गरी क्लाउडमा पठाइयो',
+        logoSettingsTitle: '🖼️ लोगो र एप आइकन',
+        logoOptPreset: 'TZ Root PNG (./logo.png)',
+        logoOptUrl: 'कस्टम छवि URL',
+        logoOptUpload: 'छवि फाइल अपलोड गर्नुहोस्',
+        logoUploadStatus: 'अपलोड गरिएको लोगो फाइल',
+        logoUploadBtn: '📁 छवि अपलोड',
+        logoResetBtn: '↺ पूर्वनिर्धारित TZ PNG',
+        logoUploadToast: '✅ लोगो छवि अद्यावधिक भयो',
+        logoResetToast: '✅ TZ PNG लोगोमा रिसेट गरियो',
+        voteExtraAmountToast: '⚠️ अतिरिक्त ऋण रकम राख्नुहोस्',
+        voteCastToast: (name, label) => `✅ ${name} — ${label}`,
+        toastSaved: '✅ सुरक्षित गरियो',
         toastLoginOk: 'सफलतापूर्वक लगइन भयो',
-        toastLoginErr: 'प्रयोगकर्ता नाम वा पासवर्ड गलत छ।',
-        toastWrongUser: '⚠️ प्रयोगकर्ता नाम गलत छ। कृपया जाँच गर्नुहोस्।',
-        toastWrongPass: '⚠️ पासवर्ड गलत छ। कृपया जाँच गर्नुहोस्।',
-        toastWrongBoth: '⚠️ प्रयोगकर्ता नाम र पासवर्ड दुवै गलत छन्।',
-        toastDeleted: '🗑️ सदस्य सफलतापूर्वक हटाइयो',
-        memberNotFound: 'कुनै सदस्य फेला परेन',
+        toastLoginErr: 'गलत प्रयोगकर्ता नाम वा पासवर्ड।',
+        toastWrongUser: '⚠️ गलत प्रयोगकर्ता नाम।',
+        toastWrongPass: '⚠️ गलत पासवर्ड।',
+        toastWrongBoth: '⚠️ दुवै गलत छन्।',
+        toastDeleted: '🗑️ सदस्य मेटाइयो',
+        memberNotFound: 'सदस्य फेला परेन',
         monthlyTitle: '💰 मासिक बचत र ब्याज प्रविष्टि',
-        monthlySub: 'सदस्यहरूलाई स्वचालित रूपमा बराबर बाँडिनेछ',
-        labelMonth: 'महिनाको नाम (जस्तै: असोज / Oct)',
-        labelAddSavings: 'यस महिना प्राप्त बचत',
-        labelAddInterest: 'यस महिना प्राप्त ब्याज',
-        mInfo1: '💡 स्वचालित गणना नियम',
-        mInfo2: '• (बचत + ब्याज) कुल कोष सारांशमा जोडिनेछ।',
-        mInfo3: '• सबै सदस्यहरूलाई बचत र ब्याज बराबर बाँडिनेछ।',
-        mSubmitBtn: 'थप्नुहोस् र बाँड्नुहोस्',
-        historyTitle: '📜 मासिक प्रविष्टि इतिहास',
-        activityLogTitle: '📝 गतिविधि लग अभिलेख',
-        noHistory: 'अहिलेसम्म मासिक विवरण थपिएको छैन',
-        noActivityLog: 'कुनै गतिविधि अभिलेख छैन',
-        noMembersErr: 'कम्तिमा १ सदस्य आवश्यक छ।',
-        toastHistoryDeleted: '🗑️ मासिक विवरण हटाइयो र हिसाब समायोजन गरियो',
-        recInterestTitle: 'यस महिना प्राप्त हुने ब्याज',
-        recInterestSub: '२% र ५% ब्याजदरको विवरण हेर्नुहोस्',
-        riTotalLabel: 'यस महिना प्राप्त हुने कुल ब्याज',
-        riRuleNote: '(बचत + ब्याज) सम्म २%, बढी ऋणमा ५% ब्याज लाग्नेछ',
-        riListTitle: '👥 प्रत्येक सदस्यले तिर्नुपर्ने ब्याज',
-        riNoBorrowers: 'हाल ब्याज तिर्नुपर्ने सदस्य कोही छैनन्',
-        riRate2Label: 'नियमित ब्याज',
-        riRate5Label: 'अतिरिक्त ऋण ब्याज',
-        autoInterestHint: '💡 (बचत + ब्याज) सम्म २% र बढी ऋणमा ५% स्वचालित गणना हुन्छ।',
-        borrowersTitle: 'ऋण लिने सदस्यहरूको सूची',
-        borrowersSub: 'ऋण साँवा, तिर्नुपर्ने ब्याज र कुल रकम हेर्नुहोस्',
-        blCountLabel: 'कुल ऋणी सदस्य',
-        blPrincipalLabel: 'कुल ऋण साँवा',
-        blInterestLabel: 'कुल तिर्नुपर्ने ब्याज',
-        blGrandLabel: 'कुल साँवा + ब्याज',
-        blListHeader: '👥 व्यक्तिगत ऋण र ब्याज विवरण',
-        blNoData: 'हाल ऋण लिने सदस्य कोही छैनन्',
+        monthlySub: 'सदस्यहरूलाई बराबर बाँडफाँड गर्नुहोस्',
+        labelMonth: 'महिना (जस्तै कार्तिक)',
+        labelAddSavings: 'मासिक बचत',
+        labelAddInterest: 'मासिक ब्याज',
+        mInfo1: '💡 स्वतः हिसाब',
+        mInfo2: '• बचत + ब्याज कोषमा थपिन्छ।',
+        mInfo3: '• साँवा र ब्याज बराबर बाँडिन्छ।',
+        mSubmitBtn: 'बाँड्नुहोस् र सुरक्षित गर्नुहोस्',
+        historyTitle: '📜 मासिक इतिहास',
+        activityLogTitle: '📝 गतिविधि लग',
+        noHistory: 'कुनै इतिहास छैन',
+        noActivityLog: 'कुनै लग छैन',
+        noMembersErr: 'कम्तीमा १ सदस्य चाहिन्छ।',
+        toastHistoryDeleted: '🗑️ मासिक अभिलेख फिर्ता गरियो',
+        recInterestTitle: '📊 प्राप्त हुने ब्याज',
+        recInterestSub: '२% र ५% विवरण',
+        riTotalLabel: 'कुल प्राप्त हुने ब्याज',
+        riRuleNote: '२% बचत+ब्याज सम्म, ५% अतिरिक्त ऋणमा',
+        riListTitle: '👥 सदस्य अनुसार ब्याज',
+        riNoBorrowers: 'ऋणीहरू छैनन्',
+        autoInterestHint: '💡 स्वतः: २% बचत+ब्याज सम्म, ५% अतिरिक्त।',
+        borrowersTitle: '💳 ऋणी सूची',
+        borrowersSub: 'साँवा, ब्याज र कुल',
+        blCountLabel: 'कुल ऋणी',
+        blPrincipalLabel: 'कुल साँवा',
+        blInterestLabel: 'कुल ब्याज',
+        blGrandLabel: 'साँवा + ब्याज',
+        blListHeader: '👥 ऋणी विवरण',
+        blNoData: 'ऋणीहरू छैनन्',
         unitPerson: 'जना',
         shortPrincipal: 'साँवा',
         shortInterest: 'ब्याज',
         shortSavings: 'बचत',
-        shortTotal: 'जम्मा',
-        riSavingsEquityLbl: 'बचत + ब्याज',
+        riSavingsEquityLbl: 'बचत+ब्याज',
         riLoanPrincipalLbl: 'ऋण साँवा',
         thNo: 'क्र.सं.',
-        pdfCreating: 'PDF फाइल बन्दैछ...',
-        pdfSharedOk: 'सफलतापूर्वक पठाइयो',
+        thName: 'सदस्यको नाम',
+        totalSummaryRow: 'जम्मा',
         pdfDownloadedOk: 'PDF डाउनलोड भयो',
-        pdfError: 'PDF बनाउँदा त्रुटि भयो',
-        backupExportOk: '✅ ब्याकअप फाइल सुरक्षित गरियो',
-        backupInvalid: '❌ ब्याकअप फाइल ढाँचा गलत छ',
-        backupImportOk: (n) => `✅ ब्याकअप पुनर्स्थापित भयो (${n} सदस्य)`,
-        backupReadErr: '❌ ब्याकअप फाइल पढ्न समस्या भयो',
-        namePlaceholder: 'सदस्यको नाम लेख्नुहोस्',
-        monthPlaceholder: 'जस्तै: असोज (Oct)',
-        backupSectionTitle: '💾 डाटा ब्याकअप र पुनर्स्थापना',
-        backupExportBtn: '📤 ब्याकअप सुरक्षित गर्नुहोस्',
-        backupRestoreBtn: '📥 ब्याकअप पुनः राख्नुहोस्',
-        delConfirmTitle: 'हटाउने पुष्टि गर्नुहोस्',
-        delConfirmMemberMsg: (name) => `के तपाईं "${name}" को विवरण हटाउन निश्चित हुनुहुन्छ?`,
-        delConfirmHistoryMsg: (month) => `"${month}" को विवरण हटाएर हिसाब घटाउने हो?`,
+        pdfError: 'PDF निर्यात असफल',
+        backupExportOk: '✅ ब्याकअप तयार भयो',
+        backupInvalid: '❌ अमान्य ब्याकअप फाइल',
+        backupImportOk: (n) => `✅ ${n} सदस्य पुनर्स्थापित`,
+        backupReadErr: '❌ फाइल पढ्न सकिएन',
+        namePlaceholder: 'नाम लेख्नुहोस्',
+        monthPlaceholder: 'जस्तै अक्टोबर',
+        backupSectionTitle: '💾 ब्याकअप र पुनर्स्थापना',
+        backupExportBtn: '📤 JSON निर्यात',
+        backupRestoreBtn: '📥 JSON पुनर्स्थापना',
+        delConfirmTitle: 'मेटाउने पुष्टि गर्नुहोस्',
+        delConfirmMemberMsg: (name) => `"${name}" मेटाउने?`,
+        delConfirmHistoryMsg: (month) => `"${month}" को इतिहास मेटाउने?`,
         delCancelBtn: 'रद्द गर्नुहोस्',
-        delProceedBtn: 'हटाउनुहोस्',
+        delProceedBtn: 'मेटाउनुहोस्',
         votingSectionTitle: 'अतिरिक्त ऋण मतदान',
-        votingSectionSub: 'बचत + ब्याजभन्दा बढी ऋण (५%) का लागि सदस्यहरूको प्रत्यक्ष मतदान',
-        newLoanRequestBtn: '➕ मतदान प्रस्ताव थप्नुहोस्',
-        lrModalTitle: '🗳️ अतिरिक्त ऋण मतदान',
-        lrMemberLabel: 'ऋण लिने सदस्य',
-        lrAmountLabel: 'थप ऋण रकम',
+        votingSectionSub: '५% ब्याजको अतिरिक्त ऋणका लागि मतदान',
+        newLoanRequestBtn: '➕ मतदान अनुरोध',
+        lrModalTitle: '🗳️ अतिरिक्त ऋण प्रस्ताव',
+        lrMemberLabel: 'ऋणी',
+        lrAmountLabel: 'थप रकम',
         lrPrevSavingsLbl: 'बचत + ब्याज',
         lrPrevNewLoanLbl: 'नयाँ कुल ऋण',
-        lrPrevTier2Lbl: '• २% ब्याज भाग',
-        lrPrevTier5Lbl: '• ५% ब्याज भाग',
-        lrPrevTotalIntLbl: 'अनुमानित ब्याज',
-        lrSubmitBtn: 'मतदानका लागि पठाउनुहोस्',
-        excessLoanCardLbl: '(बचत + ब्याज) भन्दा बढी अतिरिक्त ऋण रकम',
-        extraReqInlineLbl: 'थप अनुरोध रकम',
-        voteSelectVoter: 'मतदाताको नाम छान्नुहोस्',
-        votePinLabel: 'मतदाताको व्यक्तिगत PIN नम्बर (अङ्क मात्र)',
-        votePinPlaceholder: 'PIN अङ्क लेख्नुहोस्',
-        pinRequiredToast: '⚠️ कृपया व्यक्तिगत PIN नम्बर लेख्नुहोस्',
-        pinNotSetToast: '⚠️ यो सदस्यको PIN सेट गरिएको छैन (एडमिनलाई सम्पर्क गर्नुहोस्)',
-        pinWrongToast: '❌ PIN नम्बर गलत छ',
-        pinPlaceholder: 'PIN अङ्क',
-        memberPinSettingsTitle: '🔐 सदस्य PIN नम्बर व्यवस्थापन',
-        memberPinSettingsHint: 'अङ्क मात्र। बिर्सिएको PIN यहाँबाट हेर्न र मिलाउन सकिन्छ।',
+        lrPrevTier2Lbl: '• २% तह',
+        lrPrevTier5Lbl: '• ५% तह',
+        lrPrevTotalIntLbl: 'गणना गरिएको ब्याज',
+        lrSubmitBtn: 'प्रस्ताव पठाउनुहोस्',
+        excessLoanCardLbl: 'बचत भन्दा बढी ऋण',
+        extraReqInlineLbl: 'थप माग',
+        voteSelectVoter: 'मतदाता छान्नुहोस्',
+        votePinLabel: 'मतदाता PIN',
+        votePinPlaceholder: 'PIN राख्नुहोस्',
+        pinRequiredToast: '⚠️ PIN अंक राख्नुहोस्',
+        pinNotSetToast: '⚠️ PIN सेट गरिएको छैन',
+        pinWrongToast: '❌ गलत PIN',
+        pinPlaceholder: 'PIN अंक',
+        memberPinSettingsTitle: '🔐 सदस्य PIN व्यवस्थापन',
+        memberPinSettingsHint: 'अंक मात्र। एडमिनले हेर्न/रिसेट गर्न सक्छन्।',
         mvPinModalTitle: '🔐 सदस्य PIN लगइन',
-        mvSelectMemberLbl: 'सदस्यको नाम छान्नुहोस्',
-        mvPinInputLbl: 'व्यक्तिगत PIN नम्बर (अङ्क मात्र)',
-        mvPinSubmitBtn: 'सदस्य दृश्य हेर्नुहोस्',
-        voteApproveBtn: '👍 सहमत छु',
-        voteRejectBtn: '👎 सहमत छैन',
-        approveLoanBtn: '✅ ऋण खातामा राख्नुहोस्',
+        mvSelectMemberLbl: 'सदस्य छान्नुहोस्',
+        mvPinInputLbl: 'व्यक्तिगत PIN',
+        mvPinSubmitBtn: 'खाता हेर्नुहोस्',
+        voteApproveBtn: '👍 स्वीकृत',
+        voteRejectBtn: '👎 अस्वीकृत',
+        approveLoanBtn: '✅ ऋणमा थप्नुहोस्',
         rejectProposalBtn: '❌ अस्वीकार गर्नुहोस्',
-        noLoanProposals: 'हाल कुनै ऋण मतदान प्रस्ताव छैन',
-        voteYesLabel: 'सहमत',
-        voteNoLabel: 'असहमत',
-        selectCandidatePrompt: 'मत दिन सदस्यको नाम छान्नुहोस्',
+        noLoanProposals: 'कुनै प्रस्ताव बाँकी छैन',
+        voteYesLabel: 'स्वीकृत',
+        voteNoLabel: 'अस्वीकृत',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
-          return `<span class="text-emerald-400">सहमत ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">असहमत ${noPct}% (${no})</span> <span class="text-slate-300">${totalCast}/${totalMembers} सदस्य</span>`;
+          return `<span class="text-emerald-400">हो ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">होइन ${noPct}% (${no})</span> <span class="text-slate-300">जम्मा ${totalCast}/${totalMembers}</span>`;
         }
       },
       bn: {
-        currency: 'BDT',
+        currency: 'MMK',
         adminOnlyToast: '🔒 শুধুমাত্র অ্যাডমিন এই কাজটি করতে পারবেন',
-        loginTitle: 'সিস্টেম লগইন',
-        loginSubtitle: 'ইউজারনেম এবং পাসওয়ার্ড দিয়ে প্রবেশ করুন',
-        userLabel: 'ইউজারনেম (Username)',
-        passLabel: 'পাসওয়ার্ড (Password)',
-        loginBtn: 'লগইন করুন',
+        loginTitle: 'লগইন করুন',
+        loginSubtitle: 'ইউজারনেম এবং পাসওয়ার্ড দিন',
+        userLabel: 'ইউজারনেম',
+        passLabel: 'পাসওয়ার্ড',
+        loginBtn: 'লগইন',
         memberViewBtn: 'সদস্য ভিউ',
-        readOnlyNotice: 'সদস্য ভিউ',
-        headerSubtitle: 'দলগত সঞ্চয় ও ঋণ ব্যবস্থা',
-        bannerTitle: 'দলগত সঞ্চয় ও ঋণ সমিতি',
+        readOnlyNotice: 'সদস্য রিড-অনলি ভিউ',
+        headerSubtitle: 'গ্রুপ সঞ্চয় ও ঋণ খাতা',
+        bannerTitle: 'গ্রুপ সঞ্চয় ও ঋণ ক্লাব',
         bannerDesc: 'মাসিক সঞ্চয় এবং ঋণের সুদ সহজে পরিচালনা করুন।',
-        viewMembersBtn: '👥 সদস্যদের তালিকা দেখুন',
+        viewMembersBtn: '👥 সদস্য তালিকা দেখুন',
         addMemberQuick: 'নতুন সদস্য যোগ করুন',
-        dashboardQuick: 'অবশিষ্ট টাকার সারসংক্ষেপ',
-        backMenu: '⬅️ মূল পাতায় ফিরে যান',
-        addNewBtn: '➕ নতুন যোগ করুন',
-        memberCount: (n) => `সদস্যদের (${n}) তালিকা`,
-        searchPlaceholder: 'সদস্যের নাম খুঁজুন...',
+        dashboardQuick: 'নেট ব্যালেন্স সারসংক্ষেপ',
+        backMenu: '⬅️ মেনুতে ফিরুন',
+        addNewBtn: '➕ নতুন যোগ',
+        memberCount: (n) => `সদস্য তালিকা (${n})`,
+        searchPlaceholder: 'সদস্য খুঁজুন...',
         editMember: '✍️ সম্পাদনা',
-        viewSlip: '📄 বিবরণী',
+        viewSlip: '📄 স্লিপ',
         delete: '🗑️ মুছুন',
         modalTitle: 'সদস্যের তথ্য সম্পাদনা',
         labelName: 'সদস্যের নাম',
-        labelSavings: 'মাসিক সঞ্চয় আসল',
-        labelInterestShare: 'প্রাপ্ত সুদের অংশ',
-        labelLoan: 'মোট ঋণ (আসল)',
-        labelInterest: 'প্রদেয় মাসিক সুদ (স্বয়ংক্রিয়)',
+        labelSavings: 'সঞ্চয় মূলধন',
+        labelInterestShare: 'সুদের অংশ',
+        labelLoan: 'ঋণ মূলধন',
+        labelInterest: 'দেয় সুদ (স্বয়ংক্রিয়)',
         cancelBtn: 'বাতিল',
-        saveBtn: 'সংরক্ষণ করুন',
-        dashTitle: '📈 অবশিষ্ট টাকার সারসংক্ষেপ',
-        dashSec1: '১. মোট তহবিল ও প্রাপ্ত সুদ',
-        dashSec2: '২. মোট ঋণ (আসল)',
-        dashSec3: 'মোট নিট ব্যালেন্স',
-        dashFooter: 'এই প্রতিবেদনটি সিস্টেম দ্বারা স্বয়ংক্রিয়ভাবে তৈরি করা হয়েছে।',
+        saveBtn: 'সংরক্ষণ',
+        dashTitle: '📈 নেট ব্যালেন্স সারসংক্ষেপ',
+        dashSec1: '১. মোট তহবিল ও সুদ',
+        dashSec2: '২. মোট ঋণ মূলধন',
+        dashSec3: 'নেট ব্যালেন্স',
+        dashFooter: 'খাতার তথ্য অনুযায়ী স্বয়ংক্রিয়ভাবে তৈরি।',
         closeBtn: 'বন্ধ করুন',
         sharePdfBtn: '🚀 PDF পাঠান',
-        stmtSubTitle: 'সদস্যের মাসিক হিসাব বিবরণী',
-        slipTeamHeader: 'দলগত সঞ্চয় ও ঋণ সমিতি',
+        stmtSubTitle: 'সদস্যের মাসিক বিবরণী',
+        slipTeamHeader: 'গ্রুপ সঞ্চয় ও ঋণ ক্লাব',
         slipSec1: '১. সঞ্চয় ও সুদের অংশ',
-        sSavingsLbl: 'মোট জমাকৃত সঞ্চয় আসল',
-        sIntShareLbl: 'মোট প্রাপ্ত সুদের অংশ',
-        sTotSavLbl: 'মোট প্রাপ্য টাকা',
-        slipSec2: '২. ঋণের হিসাব',
-        sLoanLbl: 'গৃহীত ঋণ আসল',
-        sIntLbl: 'মাসিক প্রদেয় সুদ',
-        sTotLoanLbl: 'মোট ঋণ',
-        tier2Fmt: (amt, curr) => `• ২% সুদ (${amt} ${curr})`,
-        tier5Fmt: (amt, curr) => `• ৫% সুদ (${amt} ${curr})`,
-        slipSec3: '৩. চূড়ান্ত হিসাব (Net Calculation)',
-        calcPlusLbl: '(+) মোট সঞ্চয় + প্রাপ্ত সুদ',
-        calcMinusLbl: '(-) বিয়োগ - ঋণ আসল + সুদ',
-        calcFinalLbl: 'চূড়ান্ত প্রাপ্য নিট ব্যালেন্স',
-        calcFinalPayableLbl: 'চূড়ান্ত প্রদেয় নিট ব্যালেন্স',
-        settingsTitle: '⚙️ দল ও লগইন সেটিংস',
-        setTeamName: 'দল / প্রতিষ্ঠানের নাম',
+        sSavingsLbl: 'মোট সঞ্চয় মূলধন',
+        sIntShareLbl: 'মোট সুদের অংশ',
+        sTotSavLbl: 'মোট সঞ্চয়',
+        slipSec2: '২. ঋণ ও সুদের হিসাব',
+        sLoanLbl: 'ঋণ মূলধন',
+        sIntLbl: 'মাসিক সুদ',
+        sTotLoanLbl: 'মোট পরিশোধযোগ্য',
+        tier2Fmt: (amt, curr) => `• ২% হার (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• ৫% হার (${amt} ${curr})`,
+        slipSec3: '৩. চূড়ান্ত হিসাব',
+        calcPlusLbl: '(+) সঞ্চয় + সুদ',
+        calcMinusLbl: '(-) ঋণ + সুদ',
+        calcFinalLbl: 'চূড়ান্ত প্রাপ্য ব্যালেন্স',
+        calcFinalPayableLbl: 'চূড়ান্ত বকেয়া ব্যালেন্স',
+        settingsTitle: '⚙️ গ্রুপ ও লগইন সেটিংস',
+        setTeamName: 'গ্রুপের নাম',
         setUsername: 'নতুন ইউজারনেম',
         setPassword: 'নতুন পাসওয়ার্ড',
-        toastSaved: '✅ সংরক্ষিত এবং ক্লাউডে সিঙ্ক হয়েছে',
+        logoSettingsTitle: '🖼️ লোগো ও অ্যাপ আইকন',
+        logoOptPreset: 'TZ Root PNG (./logo.png)',
+        logoOptUrl: 'কাস্টম ছবির URL',
+        logoOptUpload: 'ছবির ফাইল আপলোড করুন',
+        logoUploadStatus: 'আপলোড করা লোগো ফাইল',
+        logoUploadBtn: '📁 ছবি আপলোড',
+        logoResetBtn: '↺ ডিফল্ট TZ PNG',
+        logoUploadToast: '✅ লোগো ছবি আপডেট হয়েছে',
+        logoResetToast: '✅ ডিফল্ট TZ PNG লোগোতে রিসেট হয়েছে',
+        voteExtraAmountToast: '⚠️ অতিরিক্ত ঋণের পরিমাণ লিখুন',
+        voteCastToast: (name, label) => `✅ ${name} — ${label}`,
+        toastSaved: '✅ সংরক্ষিত হয়েছে',
         toastLoginOk: 'সফলভাবে লগইন হয়েছে',
-        toastLoginErr: 'ইউজারনেম বা পাসওয়ার্ড ভুল হয়েছে।',
-        toastWrongUser: '⚠️ ইউজারনেম ভুল হয়েছে। অনুগ্রহ করে যাচাই করুন।',
-        toastWrongPass: '⚠️ পাসওয়ার্ড ভুল হয়েছে। অনুগ্রহ করে যাচাই করুন।',
-        toastWrongBoth: '⚠️ ইউজারনেম এবং পাসওয়ার্ড উভয়ই ভুল।',
-        toastDeleted: '🗑️ সদস্য সফলভাবে মুছে ফেলা হয়েছে',
-        memberNotFound: 'কোনো সদস্যের তথ্য পাওয়া যায়নি',
+        toastLoginErr: 'ভুল ইউজারনেম বা পাসওয়ার্ড।',
+        toastWrongUser: '⚠️ ভুল ইউজারনেম।',
+        toastWrongPass: '⚠️ ভুল পাসওয়ার্ড।',
+        toastWrongBoth: '⚠️ উভয়ই ভুল।',
+        toastDeleted: '🗑️ সদস্য মোছা হয়েছে',
+        memberNotFound: 'কোনো সদস্য পাওয়া যায়নি',
         monthlyTitle: '💰 মাসিক সঞ্চয় ও সুদ এন্ট্রি',
-        monthlySub: 'সদস্যদের মধ্যে স্বয়ংক্রিয়ভাবে সমানভাবে বণ্টন হবে',
-        labelMonth: 'মাসের নাম (যেমন: অক্টোবর / Oct)',
-        labelAddSavings: 'এই মাসে প্রাপ্ত সঞ্চয়',
-        labelAddInterest: 'এই মাসে প্রাপ্ত সুদ',
-        mInfo1: '💡 স্বয়ংক্রিয় গণনার নিয়ম',
-        mInfo2: '• (সঞ্চয় + সুদ) ড্যাশবোর্ডের মোট তহবিলে যোগ হবে।',
-        mInfo3: '• সকল সদস্যের মধ্যে সঞ্চয় ও সুদ সমানভাবে ভাগ হবে।',
-        mSubmitBtn: 'যোগ ও বণ্টন করুন',
-        historyTitle: '📜 মাসিক এন্ট্রির ইতিহাস',
-        activityLogTitle: '📝 পরিবর্তন ও অডিট লগ',
-        noHistory: 'এখনো কোনো মাসিক তথ্য যোগ করা হয়নি',
-        noActivityLog: 'কোনো অডিট লগ রেকর্ড নেই',
-        noMembersErr: 'কমপক্ষে ১ জন সদস্য থাকা প্রয়োজন।',
-        toastHistoryDeleted: '🗑️ মাসিক রেকর্ড মুছে ফেলা হয়েছে এবং ব্যালেন্স সমন্বয় করা হয়েছে',
-        recInterestTitle: 'এই মাসে প্রাপ্য সুদের তালিকা',
-        recInterestSub: '২% এবং ৫% সুদের হারের বিশ্লেষণ দেখুন',
-        riTotalLabel: 'এই মাসে প্রাপ্ত মোট সুদ',
-        riRuleNote: '(সঞ্চয় + সুদ) পর্যন্ত ২% এবং অতিরিক্ত ঋণের উপর ৫% সুদ',
-        riListTitle: '👥 প্রত্যেক সদস্যের প্রদেয় সুদ',
-        riNoBorrowers: 'বর্তমানে সুদ প্রদেয় কোনো সদস্য নেই',
-        riRate2Label: 'নিয়মিত সুদ',
-        riRate5Label: 'অতিরিক্ত ঋণ সুদ',
-        autoInterestHint: '💡 (সঞ্চয় + সুদ) পর্যন্ত ২% এবং অতিরিক্ত ঋণে ৫% স্বয়ংক্রিয়ভাবে হিসাব হয়।',
-        borrowersTitle: 'ঋণগ্রহীতাদের তালিকা',
-        borrowersSub: 'ঋণের আসল, প্রদেয় সুদ ও মোট পরিমাণ দেখুন',
-        blCountLabel: 'মোট ঋণগ্রহীতা',
-        blPrincipalLabel: 'মোট ঋণ আসল',
-        blInterestLabel: 'মোট প্রদেয় সুদ',
-        blGrandLabel: 'মোট আসল + সুদ',
-        blListHeader: '👥 ব্যক্তিগত ঋণ ও সুদের বিবরণ',
-        blNoData: 'বর্তমানে কোনো ঋণগ্রহীতা নেই',
+        monthlySub: 'সদস্যদের মাঝে সমানভাবে বণ্টন করুন',
+        labelMonth: 'মাস (যেমন অক্টোবর)',
+        labelAddSavings: 'মাসিক সঞ্চয়',
+        labelAddInterest: 'মাসিক সুদ',
+        mInfo1: '💡 স্বয়ংক্রিয় হিসাব',
+        mInfo2: '• সঞ্চয় + সুদ মূল তহবিলে যোগ হয়।',
+        mInfo3: '• মূলধন ও সুদ সমানভাবে ভাগ হয়।',
+        mSubmitBtn: 'বণ্টন ও সংরক্ষণ',
+        historyTitle: '📜 মাসিক ইতিহাস',
+        activityLogTitle: '📝 কার্যকলাপ লগ',
+        noHistory: 'কোনো ইতিহাস নেই',
+        noActivityLog: 'কোনো লগ নেই',
+        noMembersErr: 'অন্তত ১ জন সদস্য প্রয়োজন।',
+        toastHistoryDeleted: '🗑️ মাসিক রেকর্ড ফেরত নেওয়া হয়েছে',
+        recInterestTitle: '📊 প্রাপ্য সুদ',
+        recInterestSub: '২% ও ৫% বিশ্লেষণ',
+        riTotalLabel: 'মোট প্রাপ্য সুদ',
+        riRuleNote: '২% সঞ্চয়+সুদ পর্যন্ত, ৫% অতিরিক্ত ঋণে',
+        riListTitle: '👥 সদস্যভিত্তিক সুদ',
+        riNoBorrowers: 'কোনো ঋণী নেই',
+        autoInterestHint: '💡 স্বয়ংক্রিয়: ২% সঞ্চয়+সুদ পর্যন্ত, ৫% অতিরিক্ত।',
+        borrowersTitle: '💳 ঋণী তালিকা',
+        borrowersSub: 'মূলধন, সুদ ও মোট',
+        blCountLabel: 'মোট ঋণী',
+        blPrincipalLabel: 'মোট মূলধন',
+        blInterestLabel: 'মোট সুদ',
+        blGrandLabel: 'মূলধন + সুদ',
+        blListHeader: '👥 ঋণীর বিবরণ',
+        blNoData: 'কোনো ঋণী নেই',
         unitPerson: 'জন',
-        shortPrincipal: 'আসল',
+        shortPrincipal: 'মূলধন',
         shortInterest: 'সুদ',
         shortSavings: 'সঞ্চয়',
-        shortTotal: 'মোট',
-        riSavingsEquityLbl: 'সঞ্চয় + সুদ',
-        riLoanPrincipalLbl: 'ঋণ আসল',
+        riSavingsEquityLbl: 'সঞ্চয়+সুদ',
+        riLoanPrincipalLbl: 'ঋণ মূলধন',
         thNo: 'ক্রমিক',
-        pdfCreating: 'PDF ফাইল তৈরি হচ্ছে...',
-        pdfSharedOk: 'সফলভাবে পাঠানো হয়েছে',
-        pdfDownloadedOk: 'PDF ডাউনলোড সম্পন্ন হয়েছে',
-        pdfError: 'PDF তৈরিতে সমস্যা হয়েছে',
-        backupExportOk: '✅ ব্যাকআপ ফাইল সফলভাবে সংরক্ষিত হয়েছে',
-        backupInvalid: '❌ ব্যাকআপ ফাইলের ফরম্যাট সঠিক নয়',
-        backupImportOk: (n) => `✅ ব্যাকআপ পুনরুদ্ধার হয়েছে (${n} জন সদস্য)`,
-        backupReadErr: '❌ ব্যাকআপ ফাইল পড়তে সমস্যা হয়েছে',
-        namePlaceholder: 'সদস্যের নাম লিখুন',
-        monthPlaceholder: 'যেমন: অক্টোবর (Oct)',
-        backupSectionTitle: '💾 ডেটা ব্যাকআপ ও পুনরুদ্ধার',
-        backupExportBtn: '📤 ব্যাকআপ সংরক্ষণ করুন',
-        backupRestoreBtn: '📥 ব্যাকআপ রিস্টোর করুন',
-        delConfirmTitle: 'মুছে ফেলার নিশ্চিতকরণ',
-        delConfirmMemberMsg: (name) => `আপনি কি নিশ্চিতভাবে "${name}"-এর তথ্য মুছে ফেলতে চান?`,
-        delConfirmHistoryMsg: (month) => `"${month}"-এর মাসিক রেকর্ড মুছে ব্যালেন্স সমন্বয় করবেন?`,
+        thName: 'সদস্যের নাম',
+        totalSummaryRow: 'মোট',
+        pdfDownloadedOk: 'PDF ডাউনলোড হয়েছে',
+        pdfError: 'PDF রপ্তানি ব্যর্থ',
+        backupExportOk: '✅ ব্যাকআপ তৈরি হয়েছে',
+        backupInvalid: '❌ অবৈধ ব্যাকআপ ফাইল',
+        backupImportOk: (n) => `✅ ${n} সদস্য পুনরুদ্ধার করা হয়েছে`,
+        backupReadErr: '❌ ফাইল পড়া যায়নি',
+        namePlaceholder: 'নাম লিখুন',
+        monthPlaceholder: 'যেমন অক্টোবর',
+        backupSectionTitle: '💾 ব্যাকআপ ও পুনরুদ্ধার',
+        backupExportBtn: '📤 JSON রপ্তানি',
+        backupRestoreBtn: '📥 JSON পুনরুদ্ধার',
+        delConfirmTitle: 'মোছা নিশ্চিত করুন',
+        delConfirmMemberMsg: (name) => `"${name}" মুছবেন?`,
+        delConfirmHistoryMsg: (month) => `"${month}" ইতিহাস মুছবেন?`,
         delCancelBtn: 'বাতিল',
-        delProceedBtn: 'মুছে ফেলুন',
-        votingSectionTitle: 'অতিরিক্ত ঋণ ভোটিং',
-        votingSectionSub: 'সঞ্চয় + সুদের বেশি ঋণের (৫%) জন্য সদস্যদের লাইভ ভোট',
-        newLoanRequestBtn: '➕ ভোটের অনুরোধ করুন',
-        lrModalTitle: '🗳️ অতিরিক্ত ঋণ ভোটিং',
-        lrMemberLabel: 'ঋণগ্রহীতা সদস্য',
-        lrAmountLabel: 'অতিরিক্ত ঋণের পরিমাণ',
+        delProceedBtn: 'মুছুন',
+        votingSectionTitle: 'অতিরিক্ত ঋণ ভোট',
+        votingSectionSub: '৫% সুদের অতিরিক্ত ঋণে লাইভ ভোট',
+        newLoanRequestBtn: '➕ ভোটের অনুরোধ',
+        lrModalTitle: '🗳️ অতিরিক্ত ঋণ প্রস্তাব',
+        lrMemberLabel: 'গ্রহীতা',
+        lrAmountLabel: 'অতিরিক্ত পরিমাণ',
         lrPrevSavingsLbl: 'সঞ্চয় + সুদ',
         lrPrevNewLoanLbl: 'নতুন মোট ঋণ',
-        lrPrevTier2Lbl: '• ২% সুদের অংশ',
-        lrPrevTier5Lbl: '• ৫% সুদের অংশ',
-        lrPrevTotalIntLbl: 'আনুমানিক সুদ',
-        lrSubmitBtn: 'ভোটের জন্য জমা দিন',
-        excessLoanCardLbl: '(সঞ্চয় + সুদ)-এর বেশি অতিরিক্ত ঋণের পরিমাণ',
+        lrPrevTier2Lbl: '• ২% স্তর',
+        lrPrevTier5Lbl: '• ৫% স্তর',
+        lrPrevTotalIntLbl: 'হিসাবকৃত সুদ',
+        lrSubmitBtn: 'প্রস্তাব জমা দিন',
+        excessLoanCardLbl: 'সঞ্চয়ের অতিরিক্ত ঋণ',
         extraReqInlineLbl: 'অতিরিক্ত অনুরোধ',
-        voteSelectVoter: 'ভোটারের নাম নির্বাচন করুন',
-        votePinLabel: 'ভোটারের ব্যক্তিগত PIN নম্বর (শুধুমাত্র সংখ্যা)',
-        votePinPlaceholder: 'PIN সংখ্যা লিখুন',
-        pinRequiredToast: '⚠️ অনুগ্রহ করে ব্যক্তিগত PIN নম্বর লিখুন',
-        pinNotSetToast: '⚠️ এই সদস্যের PIN সেট করা নেই (অ্যাডমিনের সাথে যোগাযোগ করুন)',
-        pinWrongToast: '❌ PIN নম্বর ভুল হয়েছে',
+        voteSelectVoter: 'ভোটার নির্বাচন করুন',
+        votePinLabel: 'ভোটার PIN',
+        votePinPlaceholder: 'PIN লিখুন',
+        pinRequiredToast: '⚠️ সংখ্যার PIN লিখুন',
+        pinNotSetToast: '⚠️ PIN সেট করা নেই',
+        pinWrongToast: '❌ ভুল PIN',
         pinPlaceholder: 'PIN সংখ্যা',
-        memberPinSettingsTitle: '🔐 সদস্য PIN নম্বর ব্যবস্থাপনা',
-        memberPinSettingsHint: 'শুধুমাত্র সংখ্যা। ভুলে যাওয়া PIN এখান থেকে দেখা ও ঠিক করা যাবে।',
+        memberPinSettingsTitle: '🔐 সদস্য PIN ব্যবস্থাপনা',
+        memberPinSettingsHint: 'শুধুমাত্র সংখ্যা। অ্যাডমিন দেখতে/রিসেট করতে পারেন।',
         mvPinModalTitle: '🔐 সদস্য PIN লগইন',
-        mvSelectMemberLbl: 'সদস্যের নাম নির্বাচন করুন',
-        mvPinInputLbl: 'ব্যক্তিগত PIN নম্বর (শুধুমাত্র সংখ্যা)',
-        mvPinSubmitBtn: 'সদস্য ভিউ দেখুন',
-        voteApproveBtn: '👍 সম্মত আছি',
-        voteRejectBtn: '👎 অসম্মত আছি',
-        approveLoanBtn: '✅ ঋণ খাতায় যুক্ত করুন',
+        mvSelectMemberLbl: 'সদস্য নির্বাচন করুন',
+        mvPinInputLbl: 'ব্যক্তিগত PIN',
+        mvPinSubmitBtn: 'খাতা দেখুন',
+        voteApproveBtn: '👍 সম্মত',
+        voteRejectBtn: '👎 অসম্মত',
+        approveLoanBtn: '✅ ঋণে যোগ করুন',
         rejectProposalBtn: '❌ বাতিল করুন',
-        noLoanProposals: 'বর্তমানে কোনো ঋণ ভোটিং প্রস্তাব নেই',
+        noLoanProposals: 'কোনো প্রস্তাব নেই',
         voteYesLabel: 'সম্মত',
         voteNoLabel: 'অসম্মত',
-        selectCandidatePrompt: 'ভোট দিতে সদস্যের নাম নির্বাচন করুন',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
-          return `<span class="text-emerald-400">সম্মত ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">অসম্মত ${noPct}% (${no})</span> <span class="text-slate-300">${totalCast}/${totalMembers} জন</span>`;
+          return `<span class="text-emerald-400">হ্যাঁ ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">না ${noPct}% (${no})</span> <span class="text-slate-300">মোট ${totalCast}/${totalMembers}</span>`;
         }
       },
       th: {
-        currency: 'THB',
-        adminOnlyToast: '🔒 เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่ทำรายการนี้ได้',
+        currency: 'MMK',
+        adminOnlyToast: '🔒 เฉพาะแอดมินเท่านั้นที่ทำรายการนี้ได้',
         loginTitle: 'เข้าสู่ระบบ',
-        loginSubtitle: 'กรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าใช้งาน',
-        userLabel: 'ชื่อผู้ใช้ (Username)',
-        passLabel: 'รหัสผ่าน (Password)',
-        loginBtn: 'เข้าสู่ระบบ (Login)',
+        loginSubtitle: 'กรอกชื่อผู้ใช้และรหัสผ่าน',
+        userLabel: 'ชื่อผู้ใช้',
+        passLabel: 'รหัสผ่าน',
+        loginBtn: 'เข้าสู่ระบบ',
         memberViewBtn: 'มุมมองสมาชิก',
-        readOnlyNotice: 'มุมมองสมาชิก',
-        headerSubtitle: 'ระบบออมทรัพย์และสินเชื่อกลุ่ม',
-        bannerTitle: 'กลุ่มออมทรัพย์และสินเชื่อสมาชิก',
-        bannerDesc: 'จัดการยอดเงินออมรายเดือนและดอกเบี้ยเงินกู้ได้อย่างง่ายดาย',
-        viewMembersBtn: '👥 ดูรายชื่อสมาชิกทั้งหมด',
+        readOnlyNotice: 'มุมมองอ่านอย่างเดียวสำหรับสมาชิก',
+        headerSubtitle: 'บัญชีเงินออมและเงินกู้กลุ่ม',
+        bannerTitle: 'ชมรมเงินออมและเงินกู้',
+        bannerDesc: 'จัดการเงินออมรายเดือนและดอกเบี้ยเงินกู้ได้ง่าย',
+        viewMembersBtn: '👥 ดูรายชื่อสมาชิก',
         addMemberQuick: 'เพิ่มสมาชิกใหม่',
-        dashboardQuick: 'สรุปยอดเงินคงเหลือ',
+        dashboardQuick: 'สรุปยอดคงเหลือ',
         backMenu: '⬅️ กลับหน้าหลัก',
-        addNewBtn: '➕ เพิ่มสมาชิก',
-        memberCount: (n) => `รายชื่อสมาชิก (${n}) คน`,
+        addNewBtn: '➕ เพิ่มใหม่',
+        memberCount: (n) => `รายชื่อสมาชิก (${n})`,
         searchPlaceholder: 'ค้นหาชื่อสมาชิก...',
         editMember: '✍️ แก้ไข',
         viewSlip: '📄 ใบแจ้งยอด',
         delete: '🗑️ ลบ',
         modalTitle: 'แก้ไขข้อมูลสมาชิก',
         labelName: 'ชื่อสมาชิก',
-        labelSavings: 'เงินออมสะสม (เงินต้น)',
-        labelInterestShare: 'ส่วนแบ่งดอกเบี้ยที่ได้รับ',
-        labelLoan: 'ยอดเงินกู้รวม (เงินต้น)',
-        labelInterest: 'ดอกเบี้ยที่ต้องชำระ (คำนวณอัตโนมัติ)',
+        labelSavings: 'เงินต้นออม',
+        labelInterestShare: 'ส่วนแบ่งดอกเบี้ย',
+        labelLoan: 'เงินต้นกู้',
+        labelInterest: 'ดอกเบี้ยที่ต้องจ่าย (อัตโนมัติ)',
         cancelBtn: 'ยกเลิก',
-        saveBtn: 'บันทึกข้อมูล',
-        dashTitle: '📈 สรุปยอดเงินคงเหลือรวม',
-        dashSec1: '1. ยอดเงินกองทุนและดอกเบี้ยรับรวม',
-        dashSec2: '2. ยอดปล่อยกู้รวม (เงินต้น)',
-        dashSec3: 'ยอดเงินคงเหลือสุทธิ',
-        dashFooter: 'รายงานนี้คำนวณโดยระบบอัตโนมัติ',
+        saveBtn: 'บันทึก',
+        dashTitle: '📈 สรุปยอดคงเหลือ',
+        dashSec1: '1. เงินทุนและดอกเบี้ยรวม',
+        dashSec2: '2. เงินต้นกู้รวม',
+        dashSec3: 'ยอดคงเหลือสุทธิ',
+        dashFooter: 'สร้างอัตโนมัติจากข้อมูลในระบบ',
         closeBtn: 'ปิด',
-        sharePdfBtn: '🚀 ส่งไฟล์ PDF',
-        stmtSubTitle: 'ใบแจ้งยอดบัญชีสมาชิกรายเดือน',
-        slipTeamHeader: 'กลุ่มออมทรัพย์และสินเชื่อสมาชิก',
+        sharePdfBtn: '🚀 ส่ง PDF',
+        stmtSubTitle: 'ใบแจ้งยอดรายเดือนสมาชิก',
+        slipTeamHeader: 'ชมรมเงินออมและเงินกู้',
         slipSec1: '1. เงินออมและส่วนแบ่งดอกเบี้ย',
-        sSavingsLbl: 'เงินออมสะสมทั้งหมด',
-        sIntShareLbl: 'ส่วนแบ่งดอกเบี้ยสะสม',
-        sTotSavLbl: 'ยอดเงินออมรวมทั้งหมด',
-        slipSec2: '2. ยอดสินเชื่อคงค้าง',
-        sLoanLbl: 'เงินต้นที่กู้ยืม',
-        sIntLbl: 'ดอกเบี้ยรายเดือนที่ต้องจ่าย',
-        sTotLoanLbl: 'ยอดหนี้สินเชื่อรวม',
-        tier2Fmt: (amt, curr) => `• ดอกเบี้ย 2% (${amt} ${curr})`,
-        tier5Fmt: (amt, curr) => `• ดอกเบี้ย 5% (${amt} ${curr})`,
-        slipSec3: '3. สรุปยอดสุทธิ (Net Calculation)',
-        calcPlusLbl: '(+) เงินออมรวม + ดอกเบี้ยรับ',
-        calcMinusLbl: '(-) หัก - เงินต้นกู้ยืม + ดอกเบี้ยจ่าย',
-        calcFinalLbl: 'ยอดเงินคงเหลือสุทธิที่จะได้รับ',
-        calcFinalPayableLbl: 'ยอดเงินสุทธิที่ต้องชำระเพิ่ม',
+        sSavingsLbl: 'เงินต้นออมรวม',
+        sIntShareLbl: 'ส่วนแบ่งดอกเบี้ยรวม',
+        sTotSavLbl: 'ยอดเงินออมรวม',
+        slipSec2: '2. ยอดกู้และดอกเบี้ย',
+        sLoanLbl: 'เงินต้นกู้',
+        sIntLbl: 'ดอกเบี้ยรายเดือน',
+        sTotLoanLbl: 'ยอดที่ต้องชำระรวม',
+        tier2Fmt: (amt, curr) => `• อัตรา 2% (${amt} ${curr})`,
+        tier5Fmt: (amt, curr) => `• อัตรา 5% (${amt} ${curr})`,
+        slipSec3: '3. สรุปยอดสุทธิ',
+        calcPlusLbl: '(+) เงินออม + ดอกเบี้ย',
+        calcMinusLbl: '(-) เงินกู้ + ดอกเบี้ย',
+        calcFinalLbl: 'ยอดคงเหลือที่ได้รับสุทธิ',
+        calcFinalPayableLbl: 'ยอดที่ต้องชำระสุทธิ',
         settingsTitle: '⚙️ ตั้งค่ากลุ่มและเข้าสู่ระบบ',
-        setTeamName: 'ชื่อกลุ่ม / องค์กร',
-        setUsername: 'ชื่อผู้ใช้ใหม่ (Username)',
-        setPassword: 'รหัสผ่านใหม่ (Password)',
-        toastSaved: '✅ บันทึกและซิงค์ขึ้นคลาวด์เรียบร้อยแล้ว',
+        setTeamName: 'ชื่อกลุ่ม',
+        setUsername: 'ชื่อผู้ใช้ใหม่',
+        setPassword: 'รหัสผ่านใหม่',
+        logoSettingsTitle: '🖼️ โลโก้และไอคอนแอป',
+        logoOptPreset: 'TZ Root PNG (./logo.png)',
+        logoOptUrl: 'URL รูปภาพกำหนดเอง',
+        logoOptUpload: 'อัปโหลดไฟล์รูปภาพ',
+        logoUploadStatus: 'ไฟล์โลโก้ที่อัปโหลดแล้ว',
+        logoUploadBtn: '📁 อัปโหลดรูปภาพ',
+        logoResetBtn: '↺ รีเซ็ตเป็น TZ PNG',
+        logoUploadToast: '✅ อัปเดตโลโก้แล้ว',
+        logoResetToast: '✅ รีเซ็ตเป็นโลโก้ TZ PNG แล้ว',
+        voteExtraAmountToast: '⚠️ กรอกยอดกู้เพิ่มเติม',
+        voteCastToast: (name, label) => `✅ ${name} — ${label}`,
+        toastSaved: '✅ บันทึกและซิงค์แล้ว',
         toastLoginOk: 'เข้าสู่ระบบสำเร็จ',
         toastLoginErr: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',
-        toastWrongUser: '⚠️ ชื่อผู้ใช้ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง',
-        toastWrongPass: '⚠️ รหัสผ่านไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง',
+        toastWrongUser: '⚠️ ชื่อผู้ใช้ไม่ถูกต้อง',
+        toastWrongPass: '⚠️ รหัสผ่านไม่ถูกต้อง',
         toastWrongBoth: '⚠️ ชื่อผู้ใช้และรหัสผ่านไม่ถูกต้อง',
-        toastDeleted: '🗑️ ลบข้อมูลสมาชิกเรียบร้อยแล้ว',
-        memberNotFound: 'ไม่พบข้อมูลสมาชิก',
+        toastDeleted: '🗑️ ลบสมาชิกแล้ว',
+        memberNotFound: 'ไม่พบสมาชิก',
         monthlyTitle: '💰 บันทึกเงินออมและดอกเบี้ยรายเดือน',
-        monthlySub: 'ระบบจะแบ่งเฉลี่ยให้สมาชิกทุกคนเท่ากันโดยอัตโนมัติ',
-        labelMonth: 'ชื่อเดือน (เช่น เดือน 10 / ต.ค.)',
-        labelAddSavings: 'เงินออมที่ได้รับเดือนนี้',
-        labelAddInterest: 'ดอกเบี้ยที่ได้รับเดือนนี้',
-        mInfo1: '💡 หลักการคำนวณอัตโนมัติ',
-        mInfo2: '• ยอดรวม (เงินออม + ดอกเบี้ย) จะถูกบวกเพิ่มในหน้าสรุปยอดคงเหลือ',
-        mInfo3: '• แบ่งเงินออมและดอกเบี้ยให้สมาชิกทุกคนเท่าๆ กันโดยอัตโนมัติ',
-        mSubmitBtn: 'บันทึกและแบ่งยอด',
-        historyTitle: '📜 ประวัติการบันทึกรายเดือน',
-        activityLogTitle: '📝 บันทึกประวัติการแก้ไข (Audit Log)',
-        noHistory: 'ยังไม่มีประวัติการบันทึกรายเดือน',
-        noActivityLog: 'ยังไม่มีบันทึกการแก้ไข',
+        monthlySub: 'แบ่งให้สมาชิกเท่าๆ กันอัตโนมัติ',
+        labelMonth: 'เดือน (เช่น ต.ค.)',
+        labelAddSavings: 'เงินออมเดือนนี้',
+        labelAddInterest: 'ดอกเบี้ยเดือนนี้',
+        mInfo1: '💡 การคำนวณอัตโนมัติ',
+        mInfo2: '• รวมเงินออม + ดอกเบี้ยเข้ากองทุน',
+        mInfo3: '• แบ่งเงินต้นและดอกเบี้ยเท่าๆ กัน',
+        mSubmitBtn: 'แบ่งและบันทึก',
+        historyTitle: '📜 ประวัติรายเดือน',
+        activityLogTitle: '📝 บันทึกการทำงาน',
+        noHistory: 'ยังไม่มีประวัติรายเดือน',
+        noActivityLog: 'ยังไม่มีบันทึก',
         noMembersErr: 'ต้องมีสมาชิกอย่างน้อย 1 คน',
-        toastHistoryDeleted: '🗑️ ลบรายการรายเดือนและปรับปรุงยอดเรียบร้อยแล้ว',
-        recInterestTitle: 'รายการดอกเบี้ยที่จะได้รับเดือนนี้',
-        recInterestSub: 'ดูรายละเอียดการคำนวณดอกเบี้ย 2% และ 5%',
-        riTotalLabel: 'รวมดอกเบี้ยที่จะได้รับทั้งหมดเดือนนี้',
-        riRuleNote: 'คิด 2% ไม่เกินยอด (เงินออม + ดอกเบี้ย) และ 5% สำหรับส่วนที่กู้เกิน',
-        riListTitle: '👥 รายละเอียดดอกเบี้ยรายบุคคล',
-        riNoBorrowers: 'ไม่มีสมาชิกที่ต้องชำระดอกเบี้ยในขณะนี้',
-        riRate2Label: 'ดอกเบี้ยปกติ (2%)',
-        riRate5Label: 'ดอกเบี้ยส่วนเกิน (5%)',
-        autoInterestHint: '💡 คำนวณ 2% ไม่เกิน (เงินออม + ดอกเบี้ย) และ 5% ส่วนที่เกินอัตโนมัติ',
-        borrowersTitle: 'รายชื่อผู้กู้ยืมเงิน',
-        borrowersSub: 'ดูเงินต้น ดอกเบี้ยที่ต้องชำระ และยอดรวมทั้งหมด',
-        blCountLabel: 'จำนวนผู้กู้ทั้งหมด',
-        blPrincipalLabel: 'ยอดเงินต้นกู้ยืมรวม',
-        blInterestLabel: 'ยอดดอกเบี้ยที่ต้องชำระรวม',
-        blGrandLabel: 'รวมเงินต้น + ดอกเบี้ยทั้งหมด',
-        blListHeader: '👥 รายละเอียดผู้กู้รายบุคคล',
-        blNoData: 'ไม่มีสมาชิกที่กู้ยืมเงินในขณะนี้',
+        toastHistoryDeleted: '🗑️ ย้อนกลับรายการรายเดือนแล้ว',
+        recInterestTitle: '📊 ดอกเบี้ยที่ต้องได้รับ',
+        recInterestSub: 'แยก 2% และ 5%',
+        riTotalLabel: 'ดอกเบี้ยรวมที่ต้องได้รับ',
+        riRuleNote: '2% ถึงยอด (ออม+ดอกเบี้ย), 5% ส่วนเกิน',
+        riListTitle: '👥 ดอกเบี้ยรายบุคคล',
+        riNoBorrowers: 'ไม่มีผู้กู้ที่ต้องจ่ายดอกเบี้ย',
+        autoInterestHint: '💡 อัตโนมัติ: 2% ถึงยอด (ออม+ดอกเบี้ย), 5% ส่วนเกิน',
+        borrowersTitle: '💳 รายชื่อผู้กู้',
+        borrowersSub: 'เงินต้น ดอกเบี้ย และยอดรวม',
+        blCountLabel: 'จำนวนผู้กู้',
+        blPrincipalLabel: 'เงินต้นรวม',
+        blInterestLabel: 'ดอกเบี้ยรวม',
+        blGrandLabel: 'เงินต้น + ดอกเบี้ย',
+        blListHeader: '👥 รายละเอียดผู้กู้',
+        blNoData: 'ไม่มีผู้กู้',
         unitPerson: 'คน',
         shortPrincipal: 'เงินต้น',
         shortInterest: 'ดอกเบี้ย',
         shortSavings: 'เงินออม',
-        shortTotal: 'รวม',
-        riSavingsEquityLbl: 'เงินออม+ดอกเบี้ย',
-        riLoanPrincipalLbl: 'เงินต้นกู้ยืม',
+        riSavingsEquityLbl: 'ออม+ดอกเบี้ย',
+        riLoanPrincipalLbl: 'เงินต้นกู้',
         thNo: 'ลำดับ',
-        pdfCreating: 'กำลังสร้างไฟล์ PDF...',
-        pdfSharedOk: 'ส่งไฟล์เรียบร้อยแล้ว',
-        pdfDownloadedOk: 'ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว',
-        pdfError: 'เกิดข้อผิดพลาดในการสร้างไฟล์ PDF',
-        backupExportOk: '✅ ส่งออกไฟล์สำรองข้อมูล (Backup) เรียบร้อยแล้ว',
-        backupInvalid: '❌ รูปแบบไฟล์สำรองข้อมูลไม่ถูกต้อง',
-        backupImportOk: (n) => `✅ กู้คืนข้อมูลสำเร็จ (สมาชิก ${n} คน)`,
-        backupReadErr: '❌ เกิดข้อผิดพลาดในการอ่านไฟล์สำรองข้อมูล',
-        namePlaceholder: 'กรอกชื่อสมาชิก',
-        monthPlaceholder: 'เช่น เดือน 10 (ต.ค.)',
-        backupSectionTitle: '💾 สำรองข้อมูล / กู้คืนข้อมูล (Backup)',
-        backupExportBtn: '📤 ส่งออกไฟล์สำรองข้อมูล',
-        backupRestoreBtn: '📥 นำเข้าไฟล์สำรองข้อมูล',
-        delConfirmTitle: 'ยืนยันการลบข้อมูล',
-        delConfirmMemberMsg: (name) => `คุณต้องการลบข้อมูลของ "${name}" ใช่หรือไม่?`,
-        delConfirmHistoryMsg: (month) => `ลบรายการเดือน "${month}" และหักยอดที่แบ่งคืนใช่หรือไม่?`,
+        thName: 'ชื่อสมาชิก',
+        totalSummaryRow: 'รวมทั้งหมด',
+        pdfDownloadedOk: 'ดาวน์โหลด PDF แล้ว',
+        pdfError: 'ส่งออก PDF ล้มเหลว',
+        backupExportOk: '✅ สำรองข้อมูลแล้ว',
+        backupInvalid: '❌ ไฟล์สำรองไม่ถูกต้อง',
+        backupImportOk: (n) => `✅ กู้คืนสมาชิก ${n} คนแล้ว`,
+        backupReadErr: '❌ อ่านไฟล์สำรองไม่ได้',
+        namePlaceholder: 'กรอกชื่อ',
+        monthPlaceholder: 'เช่น ตุลาคม',
+        backupSectionTitle: '💾 สำรองและกู้คืนข้อมูล',
+        backupExportBtn: '📤 ส่งออก JSON',
+        backupRestoreBtn: '📥 นำเข้า JSON',
+        delConfirmTitle: 'ยืนยันการลบ',
+        delConfirmMemberMsg: (name) => `ลบ "${name}" หรือไม่?`,
+        delConfirmHistoryMsg: (month) => `ลบประวัติ "${month}" หรือไม่?`,
         delCancelBtn: 'ยกเลิก',
-        delProceedBtn: 'ยืนยันการลบ',
+        delProceedBtn: 'ลบ',
         votingSectionTitle: 'โหวตเงินกู้ส่วนเกิน',
-        votingSectionSub: 'โหวตสดสำหรับยอดกู้ที่เกินเงินออม + ดอกเบี้ย (5%)',
-        newLoanRequestBtn: '➕ สร้างคำขอโหวต',
-        lrModalTitle: '🗳️ โหวตเงินกู้ส่วนเกิน',
-        lrMemberLabel: 'สมาชิกผู้กู้',
-        lrAmountLabel: 'ยอดเงินกู้เพิ่มเติม',
+        votingSectionSub: 'โหวตสดสำหรับเงินกู้ส่วนเกิน (5%)',
+        newLoanRequestBtn: '➕ ขอโหวตเงินกู้',
+        lrModalTitle: '🗳️ เสนอเงินกู้ส่วนเกิน',
+        lrMemberLabel: 'ผู้กู้',
+        lrAmountLabel: 'ยอดกู้เพิ่มเติม',
         lrPrevSavingsLbl: 'เงินออม + ดอกเบี้ย',
         lrPrevNewLoanLbl: 'ยอดกู้รวมใหม่',
-        lrPrevTier2Lbl: '• ดอกเบี้ย 2%',
-        lrPrevTier5Lbl: '• ดอกเบี้ย 5%',
+        lrPrevTier2Lbl: '• อัตรา 2%',
+        lrPrevTier5Lbl: '• อัตรา 5%',
         lrPrevTotalIntLbl: 'ดอกเบี้ยที่คำนวณได้',
-        lrSubmitBtn: 'ส่งคำขอลงคะแนน',
-        excessLoanCardLbl: 'ยอดกู้ส่วนเกินที่เกิน (เงินออม + ดอกเบี้ย)',
-        extraReqInlineLbl: 'ยอดขอเพิ่ม',
-        voteSelectVoter: 'เลือกชื่อผู้ลงคะแนน',
-        votePinLabel: 'รหัส PIN ส่วนตัวของผู้ลงคะแนน (ตัวเลขเท่านั้น)',
-        votePinPlaceholder: 'กรอกตัวเลข PIN',
-        pinRequiredToast: '⚠️ กรุณากรอกรหัส PIN ส่วนตัว',
-        pinNotSetToast: '⚠️ ยังไม่ได้ตั้งค่า PIN สำหรับสมาชิกนี้ (ติดต่อ Admin)',
-        pinWrongToast: '❌ รหัส PIN ไม่ถูกต้อง',
-        pinPlaceholder: 'เลข PIN',
-        memberPinSettingsTitle: '🔐 จัดการรหัส PIN สมาชิก',
-        memberPinSettingsHint: 'ตัวเลขเท่านั้น Admin สามารถดูและแจ้งรหัส PIN ที่ลืมได้ที่นี่',
+        lrSubmitBtn: 'ส่งคำขอโหวต',
+        excessLoanCardLbl: 'ส่วนเกินจากเงินออม',
+        extraReqInlineLbl: 'ขอเพิ่ม',
+        voteSelectVoter: 'เลือกผู้โหวต',
+        votePinLabel: 'PIN ผู้โหวต',
+        votePinPlaceholder: 'กรอก PIN',
+        pinRequiredToast: '⚠️ กรอก PIN ตัวเลข',
+        pinNotSetToast: '⚠️ ยังไม่ได้ตั้ง PIN',
+        pinWrongToast: '❌ PIN ไม่ถูกต้อง',
+        pinPlaceholder: 'ตัวเลข PIN',
+        memberPinSettingsTitle: '🔐 จัดการ PIN สมาชิก',
+        memberPinSettingsHint: 'ตัวเลขเท่านั้น แอดมินดู/รีเซ็ตได้',
         mvPinModalTitle: '🔐 เข้าสู่ระบบด้วย PIN สมาชิก',
-        mvSelectMemberLbl: 'เลือกชื่อสมาชิก',
-        mvPinInputLbl: 'รหัส PIN ส่วนตัว (ตัวเลขเท่านั้น)',
-        mvPinSubmitBtn: 'เข้าสู่มุมมองสมาชิก',
+        mvSelectMemberLbl: 'เลือกสมาชิก',
+        mvPinInputLbl: 'PIN ส่วนตัว',
+        mvPinSubmitBtn: 'ดูบัญชี',
         voteApproveBtn: '👍 เห็นด้วย',
         voteRejectBtn: '👎 ไม่เห็นด้วย',
-        approveLoanBtn: '✅ บันทึกลงบัญชีเงินกู้',
+        approveLoanBtn: '✅ เพิ่มเข้าเงินกู้',
         rejectProposalBtn: '❌ ยกเลิกคำขอ',
-        noLoanProposals: 'ไม่มีคำขอลงคะแนนเงินกู้ในขณะนี้',
+        noLoanProposals: 'ไม่มีรายการรอโหวต',
         voteYesLabel: 'เห็นด้วย',
         voteNoLabel: 'ไม่เห็นด้วย',
-        selectCandidatePrompt: 'เลือกชื่อสมาชิกที่ต้องการลงคะแนน',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
-          return `<span class="text-emerald-400">เห็นด้วย ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">ไม่เห็นด้วย ${noPct}% (${no})</span> <span class="text-slate-300">${totalCast}/${totalMembers} คน</span>`;
+          return `<span class="text-emerald-400">เห็นด้วย ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">ไม่เห็นด้วย ${noPct}% (${no})</span> <span class="text-slate-300">รวม ${totalCast}/${totalMembers}</span>`;
         }
       }
     };
+
+    function setTextById(id, value) {
+      const el = document.getElementById(id);
+      if (el && typeof value === 'string') el.innerText = value;
+    }
 
     function translateUI() {
       const t = translations[currentLang] || translations.my;
@@ -3036,187 +3022,197 @@
       if (loginLangSel) loginLangSel.value = currentLang;
       if (mainLangSel) mainLangSel.value = currentLang;
 
-      document.getElementById('t_loginTitle').innerText = t.loginTitle;
-      document.getElementById('t_loginSubtitle').innerText = t.loginSubtitle;
-      document.getElementById('t_userLabel').innerText = t.userLabel;
-      document.getElementById('t_passLabel').innerText = t.passLabel;
-      document.getElementById('t_loginBtn').querySelector('span').innerText = t.loginBtn;
-      const mvLabel = document.getElementById('t_memberViewLabel');
-      if (mvLabel) mvLabel.innerText = t.memberViewBtn;
-      const roNotice = document.getElementById('t_readOnlyNotice');
-      if (roNotice) roNotice.innerText = t.readOnlyNotice;
+      setTextById('t_loginTitle', t.loginTitle);
+      setTextById('t_loginSubtitle', t.loginSubtitle);
+      setTextById('t_userLabel', t.userLabel);
+      setTextById('t_passLabel', t.passLabel);
+      const loginBtnSpan = document.querySelector('#t_loginBtn span');
+      if (loginBtnSpan) loginBtnSpan.innerText = t.loginBtn;
+      setTextById('t_memberViewLabel', t.memberViewBtn);
+      setTextById('t_readOnlyNotice', t.readOnlyNotice);
 
-      document.getElementById('t_headerSubtitle').innerText = t.headerSubtitle;
-      document.getElementById('appHeaderTitle').innerText = savedTeamName;
-      document.getElementById('loginTeamBadge').innerText = savedTeamName;
-      document.getElementById('t_bannerTitle').innerText = savedTeamName;
-      document.getElementById('t_bannerDesc').innerText = t.bannerDesc;
-      document.getElementById('t_viewMembersBtn').innerText = t.viewMembersBtn;
-      document.getElementById('t_addMemberQuick').innerText = t.addMemberQuick;
-      document.getElementById('t_dashboardQuick').innerText = t.dashboardQuick;
-      document.getElementById('t_backMenu').innerText = t.backMenu;
-      document.getElementById('t_addNewBtn').innerText = t.addNewBtn;
-      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-      document.getElementById('t_modalTitle').innerText = t.modalTitle;
-      document.getElementById('t_labelName').innerText = t.labelName;
-      document.getElementById('mName').placeholder = t.namePlaceholder;
-      document.getElementById('t_labelSavings').innerText = t.labelSavings;
-      document.getElementById('t_labelInterestShare').innerText = t.labelInterestShare;
-      document.getElementById('t_labelLoan').innerText = t.labelLoan;
-      document.getElementById('t_labelInterest').innerText = t.labelInterest;
-      document.getElementById('t_cancelBtn').innerText = t.cancelBtn;
-      document.getElementById('t_saveBtn').innerText = t.saveBtn;
-      document.getElementById('t_dashTitle').innerText = t.dashTitle;
-      document.getElementById('t_dashSec1').innerText = t.dashSec1;
-      document.getElementById('t_dashSec2').innerText = t.dashSec2;
-      document.getElementById('t_dashSec3').innerText = t.dashSec3;
-      document.getElementById('t_dashFooter').innerText = t.dashFooter;
-      document.getElementById('t_closeBtn').innerText = t.closeBtn;
-      document.getElementById('t_sharePdfBtn').innerText = t.sharePdfBtn;
-      document.getElementById('t_stmtSubTitle').innerText = t.stmtSubTitle;
-      document.getElementById('t_slipTeamHeader').innerText = savedTeamName;
-      document.getElementById('t_slipSec1').innerText = t.slipSec1;
-      document.getElementById('t_sSavingsLbl').innerText = t.sSavingsLbl;
-      document.getElementById('t_sIntShareLbl').innerText = t.sIntShareLbl;
-      document.getElementById('t_sTotSavLbl').innerText = t.sTotSavLbl;
-      document.getElementById('t_slipSec2').innerText = t.slipSec2;
-      document.getElementById('t_sLoanLbl').innerText = t.sLoanLbl;
-      document.getElementById('t_sIntLbl').innerText = t.sIntLbl;
-      document.getElementById('t_sTotLoanLbl').innerText = t.sTotLoanLbl;
-      document.getElementById('t_slipSec3').innerText = t.slipSec3;
-      document.getElementById('t_calcPlusLbl').innerText = t.calcPlusLbl;
-      document.getElementById('t_calcMinusLbl').innerText = t.calcMinusLbl;
-      document.getElementById('t_calcFinalLbl').innerText = t.calcFinalLbl;
+      setTextById('t_headerSubtitle', t.headerSubtitle);
+      setTextById('appHeaderTitle', savedTeamName);
+      setTextById('loginTeamBadge', savedTeamName);
+      setTextById('t_bannerTitle', savedTeamName);
+      setTextById('t_bannerDesc', t.bannerDesc);
+      setTextById('t_viewMembersBtn', t.viewMembersBtn);
+      setTextById('t_addMemberQuick', t.addMemberQuick);
+      setTextById('t_dashboardQuick', t.dashboardQuick);
+      setTextById('t_votingSectionTitle', t.votingSectionTitle);
+      setTextById('t_votingSectionSub', t.votingSectionSub);
+      setTextById('t_newLoanRequestBtn', t.newLoanRequestBtn);
+      setTextById('t_borrowersTitle', t.borrowersTitle);
+      setTextById('t_borrowersSub', t.borrowersSub);
+      setTextById('t_recInterestTitle', t.recInterestTitle);
+      setTextById('t_recInterestSub', t.recInterestSub);
+      setTextById('t_monthlyEntryTitle', t.monthlyTitle);
+      setTextById('t_monthlyEntrySub', t.monthlySub);
 
-      const vSecTitle = document.getElementById('t_votingSectionTitle');
-      const vSecSub = document.getElementById('t_votingSectionSub');
-      const newLrBtn = document.getElementById('t_newLoanRequestBtn');
-      const lrTitle = document.getElementById('t_lrModalTitle');
-      const lrMemLbl = document.getElementById('t_lrMemberLabel');
-      const lrAmtLbl = document.getElementById('t_lrAmountLabel');
-      const lrPrevSavLbl = document.getElementById('t_lrPrevSavingsLbl');
-      const lrPrevNewLbl = document.getElementById('t_lrPrevNewLoanLbl');
-      const lrPrevT2Lbl = document.getElementById('t_lrPrevTier2Lbl');
-      const lrPrevT5Lbl = document.getElementById('t_lrPrevTier5Lbl');
-      const lrPrevIntLbl = document.getElementById('t_lrPrevTotalIntLbl');
-      const lrSubBtn = document.getElementById('t_lrSubmitBtn');
-      if (vSecTitle) vSecTitle.innerText = t.votingSectionTitle;
-      if (vSecSub) vSecSub.innerText = t.votingSectionSub;
-      if (newLrBtn) newLrBtn.innerText = t.newLoanRequestBtn;
-      if (lrTitle) lrTitle.innerText = t.lrModalTitle;
-      if (lrMemLbl) lrMemLbl.innerText = t.lrMemberLabel;
-      if (lrAmtLbl) lrAmtLbl.innerText = t.lrAmountLabel;
-      if (lrPrevSavLbl) lrPrevSavLbl.innerText = t.lrPrevSavingsLbl;
-      if (lrPrevNewLbl) lrPrevNewLbl.innerText = t.lrPrevNewLoanLbl;
-      if (lrPrevT2Lbl) lrPrevT2Lbl.innerText = t.lrPrevTier2Lbl;
-      if (lrPrevT5Lbl) lrPrevT5Lbl.innerText = t.lrPrevTier5Lbl;
-      if (lrPrevIntLbl) lrPrevIntLbl.innerText = t.lrPrevTotalIntLbl;
-      if (lrSubBtn) lrSubBtn.innerText = t.lrSubmitBtn;
+      setTextById('t_backMenu', t.backMenu);
+      setTextById('t_addNewBtn', t.addNewBtn);
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.placeholder = t.searchPlaceholder;
 
-      const stmtClose = document.getElementById('t_stmtCloseBtn');
-      const stmtShare = document.getElementById('t_stmtSharePdfBtn');
-      if (stmtClose) stmtClose.innerText = t.closeBtn;
-      if (stmtShare) stmtShare.innerText = t.sharePdfBtn;
+      setTextById('t_lrModalTitle', t.lrModalTitle);
+      setTextById('t_lrMemberLabel', t.lrMemberLabel);
+      setTextById('t_lrAmountLabel', t.lrAmountLabel);
+      setTextById('t_lrPrevSavingsLbl', t.lrPrevSavingsLbl);
+      setTextById('t_lrPrevNewLoanLbl', t.lrPrevNewLoanLbl);
+      setTextById('t_lrPrevTier2Lbl', t.lrPrevTier2Lbl);
+      setTextById('t_lrPrevTier5Lbl', t.lrPrevTier5Lbl);
+      setTextById('t_lrPrevTotalIntLbl', t.lrPrevTotalIntLbl);
+      setTextById('t_lrSubmitBtn', t.lrSubmitBtn);
 
-      document.getElementById('t_settingsTitle').innerText = t.settingsTitle;
-      document.getElementById('t_setTeamName').innerText = t.setTeamName;
-      document.getElementById('t_setUsername').innerText = t.setUsername;
-      document.getElementById('t_setPassword').innerText = t.setPassword;
-      const setCancel = document.getElementById('t_setCancelBtn');
-      const setSave = document.getElementById('t_setSaveBtn');
-      if (setCancel) setCancel.innerText = t.cancelBtn;
-      if (setSave) setSave.innerText = t.saveBtn;
-      const uIn = document.getElementById('newUsername');
-      const pIn = document.getElementById('newPassword');
-      if (uIn) uIn.placeholder = t.setUsername;
-      if (pIn) pIn.placeholder = t.setPassword;
+      setTextById('t_riModalTitle', t.recInterestTitle);
+      setTextById('t_riTotalLabel', t.riTotalLabel);
+      setTextById('t_riRuleNote', t.riRuleNote);
+      setTextById('t_riListTitle', t.riListTitle);
+      setTextById('t_riCloseBtn', t.closeBtn);
 
-      document.getElementById('t_monthlyEntryTitle').innerText = t.monthlyTitle;
-      document.getElementById('t_monthlyEntrySub').innerText = t.monthlySub;
-      document.getElementById('t_mModalTitle').innerText = t.monthlyTitle;
-      document.getElementById('t_mLabelMonth').innerText = t.labelMonth;
-      document.getElementById('mMonthName').placeholder = t.monthPlaceholder;
-      document.getElementById('t_mLabelSavings').innerText = t.labelAddSavings;
-      document.getElementById('t_mLabelInterest').innerText = t.labelAddInterest;
-      document.getElementById('t_mInfo1').innerText = t.mInfo1;
-      document.getElementById('t_mInfo2').innerText = t.mInfo2;
-      document.getElementById('t_mInfo3').innerText = t.mInfo3;
-      document.getElementById('t_mCancelBtn').innerText = t.cancelBtn;
-      document.getElementById('t_mSaveBtn').innerText = t.mSubmitBtn;
-      document.getElementById('t_mHistoryTitle').innerText = t.historyTitle;
-      const logTitle = document.getElementById('t_activityLogTitle');
-      if (logTitle) logTitle.innerText = t.activityLogTitle;
+      setTextById('t_blModalTitle', t.borrowersTitle);
+      setTextById('t_blCountLabel', t.blCountLabel);
+      setTextById('t_blPrincipalLabel', t.blPrincipalLabel);
+      setTextById('t_blInterestLabel', t.blInterestLabel);
+      setTextById('t_blGrandLabel', t.blGrandLabel);
+      setTextById('t_blListHeader', t.blListHeader);
+      setTextById('t_blCloseBtn', t.closeBtn);
+      setTextById('t_blSharePdfBtn', t.sharePdfBtn);
 
-      document.getElementById('t_recInterestTitle').innerText = t.recInterestTitle;
-      document.getElementById('t_recInterestSub').innerText = t.recInterestSub;
-      document.getElementById('t_riModalTitle').innerText = '📊 ' + t.recInterestTitle;
-      document.getElementById('t_riTotalLabel').innerText = t.riTotalLabel;
-      document.getElementById('t_riRuleNote').innerText = t.riRuleNote;
-      document.getElementById('t_riListTitle').innerText = t.riListTitle;
-      document.getElementById('t_riCloseBtn').innerText = t.closeBtn;
-      document.getElementById('t_autoInterestHint').innerText = t.autoInterestHint;
+      setTextById('t_mModalTitle', t.monthlyTitle);
+      setTextById('t_mLabelMonth', t.labelMonth);
+      const mMonthName = document.getElementById('mMonthName');
+      if (mMonthName) mMonthName.placeholder = t.monthPlaceholder;
+      setTextById('t_mLabelSavings', t.labelAddSavings);
+      setTextById('t_mLabelInterest', t.labelAddInterest);
+      setTextById('t_mInfo1', t.mInfo1);
+      setTextById('t_mInfo2', t.mInfo2);
+      setTextById('t_mInfo3', t.mInfo3);
+      setTextById('t_mCancelBtn', t.cancelBtn);
+      setTextById('t_mSaveBtn', t.mSubmitBtn);
+      setTextById('t_mHistoryTitle', t.historyTitle);
+      setTextById('t_activityLogTitle', t.activityLogTitle);
 
-      document.getElementById('t_borrowersTitle').innerText = t.borrowersTitle;
-      document.getElementById('t_borrowersSub').innerText = t.borrowersSub;
-      document.getElementById('t_blModalTitle').innerText = '💳 ' + t.borrowersTitle;
-      document.getElementById('t_blCountLabel').innerText = t.blCountLabel;
-      document.getElementById('t_blPrincipalLabel').innerText = t.blPrincipalLabel;
-      document.getElementById('t_blInterestLabel').innerText = t.blInterestLabel;
-      document.getElementById('t_blGrandLabel').innerText = t.blGrandLabel;
-      document.getElementById('t_blListHeader').innerText = t.blListHeader;
-      document.getElementById('t_blCloseBtn').innerText = t.closeBtn;
-      const blShareBtn = document.getElementById('t_blSharePdfBtn');
-      if (blShareBtn) blShareBtn.innerText = t.sharePdfBtn;
+      setTextById('t_modalTitle', t.modalTitle);
+      setTextById('t_labelName', t.labelName);
+      const mName = document.getElementById('mName');
+      if (mName) mName.placeholder = t.namePlaceholder;
+      setTextById('t_labelSavings', t.labelSavings);
+      setTextById('t_labelInterestShare', t.labelInterestShare);
+      setTextById('t_labelLoan', t.labelLoan);
+      setTextById('t_labelInterest', t.labelInterest);
+      setTextById('t_autoInterestHint', t.autoInterestHint);
+      setTextById('t_cancelBtn', t.cancelBtn);
+      setTextById('t_saveBtn', t.saveBtn);
 
-      const bSec = document.getElementById('t_backupSectionTitle');
-      const bExp = document.getElementById('t_backupExportBtn');
-      const bRes = document.getElementById('t_backupRestoreBtn');
-      if (bSec) bSec.innerText = t.backupSectionTitle;
-      if (bExp) bExp.innerText = t.backupExportBtn;
-      if (bRes) bRes.innerText = t.backupRestoreBtn;
+      setTextById('t_dashTitle', t.dashTitle);
+      setTextById('t_dashSec1', t.dashSec1);
+      setTextById('t_dashSec2', t.dashSec2);
+      setTextById('t_dashSec3', t.dashSec3);
+      setTextById('t_dashFooter', t.dashFooter);
+      setTextById('t_closeBtn', t.closeBtn);
+      setTextById('t_sharePdfBtn', t.sharePdfBtn);
 
-      const mpSec = document.getElementById('t_memberPinSettingsTitle');
-      const mpHint = document.getElementById('t_memberPinSettingsHint');
-      const mvTitle = document.getElementById('t_mvPinModalTitle');
-      const mvSelLbl = document.getElementById('t_mvSelectMemberLbl');
-      const mvPinLbl = document.getElementById('t_mvPinInputLbl');
-      const mvSubBtn = document.getElementById('t_mvPinSubmitBtn');
-      const mvCanBtn = document.getElementById('t_mvPinCancelBtn');
-      if (mpSec) mpSec.innerText = t.memberPinSettingsTitle;
-      if (mpHint) mpHint.innerText = t.memberPinSettingsHint;
-      if (mvTitle) mvTitle.innerText = t.mvPinModalTitle;
-      if (mvSelLbl) mvSelLbl.innerText = t.mvSelectMemberLbl;
-      if (mvPinLbl) mvPinLbl.innerText = t.mvPinInputLbl;
-      if (mvSubBtn) mvSubBtn.innerText = t.mvPinSubmitBtn;
-      if (mvCanBtn) mvCanBtn.innerText = t.cancelBtn;
+      setTextById('t_stmtSubTitle', t.stmtSubTitle);
+      setTextById('t_slipTeamHeader', savedTeamName);
+      setTextById('t_slipSec1', t.slipSec1);
+      setTextById('t_sSavingsLbl', t.sSavingsLbl);
+      setTextById('t_sIntShareLbl', t.sIntShareLbl);
+      setTextById('t_sTotSavLbl', t.sTotSavLbl);
+      setTextById('t_slipSec2', t.slipSec2);
+      setTextById('t_sLoanLbl', t.sLoanLbl);
+      setTextById('t_sIntLbl', t.sIntLbl);
+      setTextById('t_sTotLoanLbl', t.sTotLoanLbl);
+      setTextById('t_slipSec3', t.slipSec3);
+      setTextById('t_calcPlusLbl', t.calcPlusLbl);
+      setTextById('t_calcMinusLbl', t.calcMinusLbl);
+      setTextById('t_calcFinalLbl', t.calcFinalLbl);
+      setTextById('t_stmtCloseBtn', t.closeBtn);
+      setTextById('t_stmtSharePdfBtn', t.sharePdfBtn);
 
-      if (document.getElementById('borrowersListModal').style.display === 'flex') {
-        openBorrowersListModal();
-      }
-      if (document.getElementById('receivableInterestModal').style.display === 'flex') {
-        openReceivableInterestModal();
-      }
-      if (document.getElementById('dashboardModal').style.display === 'flex') {
-        openDashboardModal();
-      }
-      if (document.getElementById('memberPinModal').style.display === 'flex') {
-        const sel = document.getElementById('mvMemberSelect');
-        if (sel && (!Array.isArray(members) || members.length === 0)) {
-          sel.innerHTML = `<option value="">${t.memberNotFound}</option>`;
-        }
-      }
+      setTextById('t_settingsTitle', t.settingsTitle);
+      setTextById('t_setTeamName', t.setTeamName);
+      setTextById('t_setUsername', t.setUsername);
+      setTextById('t_setPassword', t.setPassword);
+      setTextById('t_logoSettingsTitle', t.logoSettingsTitle);
+      setTextById('t_logoOptPreset', t.logoOptPreset);
+      setTextById('t_logoOptUrl', t.logoOptUrl);
+      setTextById('t_logoOptUpload', t.logoOptUpload);
+      setTextById('t_logoUploadBtn', t.logoUploadBtn);
+      setTextById('t_logoResetBtn', t.logoResetBtn);
+      setTextById('t_memberPinSettingsTitle', t.memberPinSettingsTitle);
+      setTextById('t_memberPinSettingsHint', t.memberPinSettingsHint);
+      setTextById('t_backupSectionTitle', t.backupSectionTitle);
+      setTextById('t_backupExportBtn', t.backupExportBtn);
+      setTextById('t_backupRestoreBtn', t.backupRestoreBtn);
+      setTextById('t_setCancelBtn', t.cancelBtn);
+      setTextById('t_setSaveBtn', t.saveBtn);
+
+      setTextById('t_delConfirmTitle', t.delConfirmTitle);
+      setTextById('t_delCancelBtn', t.delCancelBtn);
+      setTextById('t_delProceedBtn', t.delProceedBtn);
+
+      setTextById('t_mvPinModalTitle', t.mvPinModalTitle);
+      setTextById('t_mvSelectMemberLbl', t.mvSelectMemberLbl);
+      setTextById('t_mvPinInputLbl', t.mvPinInputLbl);
+      setTextById('t_mvPinCancelBtn', t.cancelBtn);
+      setTextById('t_mvPinSubmitBtn', t.mvPinSubmitBtn);
+
+      // Sync PDF template texts so every exported PDF matches selected language
+      setTextById('pdfBlTeamName', savedTeamName);
+      setTextById('pdfBlSubtitle', t.borrowersTitle);
+      setTextById('pdfBlCountLbl', t.blCountLabel);
+      setTextById('pdfBlPrincipalLbl', t.blPrincipalLabel);
+      setTextById('pdfBlInterestLbl', t.blInterestLabel);
+      setTextById('pdfBlThNo', t.thNo);
+      setTextById('pdfBlThName', t.thName);
+      setTextById('pdfBlThPrincipal', t.shortPrincipal);
+      setTextById('pdfBlThInterest', t.shortInterest);
+      setTextById('pdfBlThTotal', t.blGrandLabel);
+      setTextById('pdfBlFootLbl', t.totalSummaryRow);
+      setTextById('pdfBlFooterNote', t.dashFooter);
+
+      setTextById('pdfDashTeamName', savedTeamName);
+      setTextById('pdfDashSubtitle', t.bannerTitle);
+      setTextById('pdfDashSec1Lbl', t.dashSec1);
+      setTextById('pdfDashSec2Lbl', t.dashSec2);
+      setTextById('pdfDashSec3Lbl', t.dashSec3);
+      setTextById('pdfDashFooterNote', t.dashFooter);
+
+      setTextById('pdfStmtTeamName', savedTeamName);
+      setTextById('pdfStmtSubTitle', t.stmtSubTitle);
+      setTextById('pdfStmtNameLbl', t.labelName);
+      setTextById('pdfStmtSec1', t.slipSec1);
+      setTextById('pdfStmtSavingsLbl', t.sSavingsLbl);
+      setTextById('pdfStmtIntShareLbl', t.sIntShareLbl);
+      setTextById('pdfStmtTotSavLbl', t.sTotSavLbl);
+      setTextById('pdfStmtSec2', t.slipSec2);
+      setTextById('pdfStmtLoanLbl', t.sLoanLbl);
+      setTextById('pdfStmtIntLbl', t.sIntLbl);
+      setTextById('pdfStmtTotLoanLbl', t.sTotLoanLbl);
+      setTextById('pdfStmtSec3', t.slipSec3);
+      setTextById('pdfStmtCalcPlusLbl', t.calcPlusLbl);
+      setTextById('pdfStmtCalcMinusLbl', t.calcMinusLbl);
+      setTextById('pdfStmtCalcFinalLbl', t.calcFinalLbl);
+      setTextById('pdfStmtFooterNote', t.dashFooter);
+
+      document.querySelectorAll('.currency-label').forEach(el => {
+        el.innerText = t.currency;
+      });
+
       renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
-      renderLoanProposals();
       renderMonthlyHistory();
       renderActivityLogs();
-      if (document.getElementById('passwordModal').style.display === 'flex') {
-        renderMemberPinSettingsList();
-      }
+      renderLoanProposals();
+      renderMemberPinSettingsList();
     }
 
     function changeLanguage(lang) {
-      if (!translations[lang]) return;
-      currentLang = lang;
+      if (!translations[lang]) {
+        currentLang = 'my';
+      } else {
+        currentLang = lang;
+      }
       localStorage.setItem('app_lang', currentLang);
       translateUI();
     }
@@ -3307,13 +3303,9 @@
         showToast(t.toastLoginOk);
       } else {
         let errMsg = t.toastLoginErr;
-        if (!isUserValid && !isPassValid) {
-          errMsg = t.toastWrongBoth;
-        } else if (!isUserValid) {
-          errMsg = t.toastWrongUser;
-        } else if (!isPassValid) {
-          errMsg = t.toastWrongPass;
-        }
+        if (!isUserValid && !isPassValid) errMsg = t.toastWrongBoth;
+        else if (!isUserValid) errMsg = t.toastWrongUser;
+        else if (!isPassValid) errMsg = t.toastWrongPass;
         showLoginError(errMsg);
         showToast(errMsg);
       }
@@ -3434,12 +3426,8 @@
         parts[0] = Number(parts[0]).toLocaleString('en-US');
         input.value = parts.join('.');
       }
-      if (input.id === 'dashTotalSavingsInput') {
-        calculateDashboardNet();
-      }
-      if (input.id === 'mSavings' || input.id === 'mInterestShare' || input.id === 'mLoan') {
-        autoCalculateSplitInterest();
-      }
+      if (input.id === 'dashTotalSavingsInput') calculateDashboardNet();
+      if (input.id === 'mSavings' || input.id === 'mInterestShare' || input.id === 'mLoan') autoCalculateSplitInterest();
     }
 
     function calculateSplitInterestDetails(savings, interestShare, loan) {
@@ -3464,7 +3452,6 @@
       document.getElementById('mInterest').value = formatNumber(details.totalInterest);
     }
 
-    /* ==================== EXCESS LOAN LIVE VOTING SYSTEM ==================== */
     function openLoanRequestModal() {
       if (!requireAdminPermission()) return;
       const sel = document.getElementById('lrMemberSelect');
@@ -3509,7 +3496,7 @@
       const extraAmt = parseFormattedNumber(document.getElementById('lrExtraAmount').value);
       const m = members.find(item => item.id === memId);
       if (!m || extraAmt <= 0) {
-        showToast('⚠️ ထပ်တိုးချေးယူမည့် ပမာဏ ထည့်သွင်းပါ');
+        showToast(t.voteExtraAmountToast || '⚠️ ထပ်တိုးချေးယူမည့် ပမာဏ ထည့်သွင်းပါ');
         return false;
       }
 
@@ -3576,15 +3563,12 @@
       if (!prop || prop.status !== 'pending') return;
       if (!prop.votes || typeof prop.votes !== 'object') prop.votes = {};
 
-      prop.votes[voterName] = {
-        choice: choice,
-        time: new Date().toLocaleTimeString()
-      };
-
+      prop.votes[voterName] = { choice: choice, time: new Date().toLocaleTimeString() };
       localStorage.setItem('app_loan_proposals', JSON.stringify(loanProposals));
       syncAfterLocalWrite();
       renderLoanProposals();
-      showToast(`✅ ${voterName} — ${choice === 'yes' ? t.voteYesLabel : t.voteNoLabel}`);
+      const voteLabel = choice === 'yes' ? t.voteYesLabel : t.voteNoLabel;
+      showToast(typeof t.voteCastToast === 'function' ? t.voteCastToast(voterName, voteLabel) : `✅ ${voterName} — ${voteLabel}`);
     }
 
     function approveLoanProposal(proposalId) {
@@ -3599,11 +3583,7 @@
         const currentLoan = parseFloat(members[mIdx].loan) || 0;
         const updatedLoan = currentLoan + (parseFloat(prop.extraAmount) || 0);
         const calc = calculateSplitInterestDetails(members[mIdx].savings || 0, members[mIdx].interestShare || 0, updatedLoan);
-        members[mIdx] = {
-          ...members[mIdx],
-          loan: updatedLoan,
-          interest: calc.totalInterest
-        };
+        members[mIdx] = { ...members[mIdx], loan: updatedLoan, interest: calc.totalInterest };
         localStorage.setItem('app_members', JSON.stringify(members));
       }
 
@@ -3640,18 +3620,10 @@
       const curr = getCurrency();
 
       const pendingList = Array.isArray(loanProposals) ? loanProposals.filter(p => p.status === 'pending') : [];
-      if (badgeEl) {
-        badgeEl.innerText = `(${formatNumber(pendingList.length)} ${t.unitPerson})`;
-      }
-      if (bodyEl) {
-        bodyEl.style.display = isLoanVotingPanelOpen ? 'block' : 'none';
-      }
-      if (iconEl) {
-        iconEl.innerText = isLoanVotingPanelOpen ? '▲' : '▼';
-      }
-      if (!isLoanVotingPanelOpen) {
-        return;
-      }
+      if (badgeEl) badgeEl.innerText = `(${formatNumber(pendingList.length)} ${t.unitPerson})`;
+      if (bodyEl) bodyEl.style.display = isLoanVotingPanelOpen ? 'block' : 'none';
+      if (iconEl) iconEl.innerText = isLoanVotingPanelOpen ? '▲' : '▼';
+      if (!isLoanVotingPanelOpen) return;
 
       if (pendingList.length === 0) {
         selectedVotingProposalId = null;
@@ -3671,31 +3643,6 @@
       const totalMembersCount = Math.max(1, members.length);
       const yesPct = voterEntries.length > 0 ? Math.round((yesCount / voterEntries.length) * 100) : 0;
       const noPct = voterEntries.length > 0 ? (100 - yesPct) : 0;
-
-      const candidateSelectorHtml = pendingList.length > 1
-        ? `
-          <div class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-2.5 space-y-1.5">
-            <div class="text-[11px] font-bold text-indigo-300">👤 ${t.selectCandidatePrompt} (${pendingList.length})</div>
-            <div class="flex flex-wrap gap-1.5">
-              ${pendingList.map(p => {
-                const isSelected = p.id === activeProp.id;
-                const pVotes = Object.keys(p.votes || {}).length;
-                return `
-                  <button type="button" onclick="selectVotingProposal('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                    isSelected
-                      ? 'bg-indigo-600 text-white border border-indigo-400 shadow-md'
-                      : 'bg-darkBg text-slate-300 border border-slate-700'
-                  }">
-                    <span>${p.memberName}</span>
-                    <span class="ml-1 text-[10px] ${isSelected ? 'text-indigo-100' : 'text-amber-300'}">+${formatNumber(p.extraAmount)}</span>
-                    <span class="ml-1 text-[10px] ${isSelected ? 'text-emerald-200' : 'text-slate-400'}">(${pVotes}/${totalMembersCount})</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `
-        : '';
 
       const badgesHtml = voterEntries.length > 0
         ? voterEntries.map(([name, v]) => {
@@ -3718,7 +3665,6 @@
         : '';
 
       container.innerHTML = `
-        ${candidateSelectorHtml}
         <div class="bg-darkBg border border-slate-800 rounded-2xl p-3.5 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -3730,12 +3676,10 @@
               <div class="text-[10px] text-slate-400">${t.excessLoanCardLbl}</div>
             </div>
           </div>
-
           <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
             <span class="text-slate-300 font-bold">${t.extraReqInlineLbl} <span class="text-amber-300">+${formatNumber(activeProp.extraAmount)} ${curr}</span></span>
             <span class="text-slate-300 font-bold">${t.lrPrevNewLoanLbl} <span class="text-indigo-300">${formatNumber(activeProp.newTotalLoan)} ${curr}</span></span>
           </div>
-
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs font-bold">
               <div>${t.voteQuorumNote(yesCount, noCount, voterEntries.length, totalMembersCount)}</div>
@@ -3746,9 +3690,7 @@
               <div style="width: ${noPct}%; background-color: #f43f5e;" class="h-full"></div>
             </div>
           </div>
-
           <div class="flex flex-wrap gap-1.5">${badgesHtml}</div>
-
           <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <select id="voterSelect_${activeProp.id}" class="w-full px-3 py-2 text-xs font-bold bg-darkBg border border-slate-700 rounded-xl">
@@ -3762,13 +3704,11 @@
               <button type="button" onclick="castMemberVote('${activeProp.id}', 'no')" class="py-2 px-3 bg-rose-950/80 border border-rose-500/50 text-rose-300 text-xs font-bold rounded-xl cursor-pointer">${t.voteRejectBtn}</button>
             </div>
           </div>
-
           ${adminActionHtml}
         </div>
       `;
     }
 
-    /* ==================== MONTHLY SAVINGS & INTEREST DISTRIBUTION ==================== */
     function openMonthlyModal() {
       if (!requireAdminPermission()) return;
       document.getElementById('mMonthName').value = '';
@@ -3783,135 +3723,6 @@
       document.getElementById('monthlyModal').style.display = 'none';
     }
 
-    function toggleActivityLogView() {
-      const wrapper = document.getElementById('activityLogWrapper');
-      const icon = document.getElementById('activityLogToggleIcon');
-      if (!wrapper) return;
-      const isHidden = wrapper.style.display === 'none';
-      wrapper.style.display = isHidden ? 'block' : 'none';
-      if (icon) icon.innerText = isHidden ? '▲' : '▼';
-      if (isHidden) renderActivityLogs();
-    }
-
-    function saveMonthlyEntry(e) {
-      if (e) e.preventDefault();
-      if (!requireAdminPermission()) return false;
-      const t = translations[currentLang] || translations.my;
-      const monthName = document.getElementById('mMonthName').value.trim();
-      const addSavings = parseFormattedNumber(document.getElementById('mAddSavings').value);
-      const addInterest = parseFormattedNumber(document.getElementById('mAddInterest').value);
-
-      if (!monthName) return false;
-      if (members.length === 0) {
-        showToast(t.noMembersErr);
-        return false;
-      }
-
-      const memberCount = members.length;
-      const perMemberSavings = Number((addSavings / memberCount).toFixed(2));
-      const perMemberInterest = Number((addInterest / memberCount).toFixed(2));
-      const totalAddedToPool = Number((addSavings + addInterest).toFixed(2));
-
-      manualTotalSavings = Number(((parseFloat(manualTotalSavings) || 0) + totalAddedToPool).toFixed(2));
-      localStorage.setItem('app_manual_savings', manualTotalSavings);
-
-      members = members.map(m => {
-        const nextSavings = Number(((parseFloat(m.savings) || 0) + perMemberSavings).toFixed(2));
-        const nextInterestShare = Number(((parseFloat(m.interestShare) || 0) + perMemberInterest).toFixed(2));
-        const calc = calculateSplitInterestDetails(nextSavings, nextInterestShare, m.loan || 0);
-        return {
-          ...m,
-          savings: nextSavings,
-          interestShare: nextInterestShare,
-          interest: calc.totalInterest
-        };
-      });
-      localStorage.setItem('app_members', JSON.stringify(members));
-
-      monthlyHistory.unshift({
-        id: 'MH_' + Date.now(),
-        monthName,
-        addSavings,
-        addInterest,
-        totalAddedToPool,
-        perMemberSavings,
-        perMemberInterest,
-        memberCount,
-        date: new Date().toLocaleDateString()
-      });
-      localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
-
-      recordActivityLog(`လစဉ်ခွဲဝေမှု: ${monthName}`, `စုကြေး +${formatNumber(addSavings)}၊ အတိုး +${formatNumber(addInterest)} (${memberCount} ဦး)`);
-      syncAfterLocalWrite();
-      renderMonthlyHistory();
-      renderActivityLogs();
-      renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
-      closeMonthlyModal();
-      showToast(t.toastSaved);
-      return false;
-    }
-
-    function renderMonthlyHistory() {
-      const container = document.getElementById('monthlyHistoryContainer');
-      if (!container) return;
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-
-      if (!Array.isArray(monthlyHistory) || monthlyHistory.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-2">${t.noHistory}</p>`;
-        return;
-      }
-
-      container.innerHTML = monthlyHistory.map(h => `
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
-          <div class="min-w-0">
-            <div class="font-bold text-emerald-300 truncate">${h.monthName} <span class="text-[10px] text-slate-400">(${h.date})</span></div>
-            <div class="text-[10px] text-slate-300">${t.shortSavings}: +${formatNumber(h.addSavings)} ${curr} • ${t.shortInterest}: +${formatNumber(h.addInterest)} ${curr}</div>
-          </div>
-          ${(isAdminAuthenticated && !isReadOnlyMode)
-            ? `<button type="button" onclick="deleteMonthlyHistory('${h.id}')" class="px-2.5 py-1 bg-rose-950 border border-rose-500/40 text-rose-300 rounded-lg text-[10px] font-bold shrink-0 cursor-pointer">${t.delete}</button>`
-            : ''
-          }
-        </div>
-      `).join('');
-    }
-
-    function deleteMonthlyHistory(historyId) {
-      if (!requireAdminPermission()) return;
-      const t = translations[currentLang] || translations.my;
-      const item = monthlyHistory.find(h => h.id === historyId);
-      if (!item) return;
-      openDeleteConfirmModal(t.delConfirmHistoryMsg(item.monthName), () => {
-        const idx = monthlyHistory.findIndex(h => h.id === historyId);
-        if (idx === -1) return;
-        const h = monthlyHistory[idx];
-        manualTotalSavings = Number(Math.max(0, (parseFloat(manualTotalSavings) || 0) - (parseFloat(h.totalAddedToPool) || 0)).toFixed(2));
-        localStorage.setItem('app_manual_savings', manualTotalSavings);
-
-        members = members.map(m => {
-          const nextSavings = Number(Math.max(0, (parseFloat(m.savings) || 0) - (parseFloat(h.perMemberSavings) || 0)).toFixed(2));
-          const nextInterestShare = Number(Math.max(0, (parseFloat(m.interestShare) || 0) - (parseFloat(h.perMemberInterest) || 0)).toFixed(2));
-          const calc = calculateSplitInterestDetails(nextSavings, nextInterestShare, m.loan || 0);
-          return {
-            ...m,
-            savings: nextSavings,
-            interestShare: nextInterestShare,
-            interest: calc.totalInterest
-          };
-        });
-        localStorage.setItem('app_members', JSON.stringify(members));
-
-        monthlyHistory.splice(idx, 1);
-        localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
-        recordActivityLog(`လစဉ်မှတ်တမ်း ဖျက်သိမ်း: ${h.monthName}`, `ခွဲဝေပြီး စာရင်းများ ပြန်လည်နှုတ်ယူပြီးပါပြီ`);
-        syncAfterLocalWrite();
-        renderMonthlyHistory();
-        renderActivityLogs();
-        renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
-        showToast(t.toastHistoryDeleted);
-      });
-    }
-
     function renderActivityLogs() {
       const container = document.getElementById('activityLogContainer');
       if (!container) return;
@@ -3921,203 +3732,164 @@
         return;
       }
       container.innerHTML = activityLogs.map(log => `
-        <div class="bg-darkBg border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px]">
-          <div class="flex justify-between gap-2">
-            <span class="font-bold text-amber-300 truncate">${log.title}</span>
-            <span class="text-[10px] text-slate-500 shrink-0">${log.time}</span>
+        <div class="bg-darkBg border border-slate-800 rounded-xl px-3 py-2 text-[11px] space-y-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-amber-300 truncate">${log.title || '-'}</span>
+            <span class="text-[10px] text-slate-500 shrink-0">${log.time || ''}</span>
           </div>
-          <div class="text-slate-300 text-[10px] break-words">${log.detail}</div>
+          <div class="text-slate-300 break-words">${log.detail || ''}</div>
         </div>
       `).join('');
     }
 
-    /* ==================== RECEIVABLE INTEREST & BORROWERS MODALS ==================== */
-    function openReceivableInterestModal() {
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-      const container = document.getElementById('riBreakdownContainer');
-      let grandInterest = 0;
-
-      const rows = members.map(m => {
-        const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, m.loan || 0);
-        grandInterest = Number((grandInterest + calc.totalInterest).toFixed(2));
-        return { member: m, calc };
-      }).filter(item => (parseFloat(item.member.loan) || 0) > 0 || item.calc.totalInterest > 0);
-
-      document.getElementById('riGrandTotalDisplay').innerText = `${formatNumber(grandInterest)} ${curr}`;
-
-      if (rows.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4 col-span-full">${t.riNoBorrowers}</p>`;
-      } else {
-        container.innerHTML = rows.map(({ member, calc }) => `
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between font-bold">
-              <span class="text-slate-100 truncate">👤 ${member.name}</span>
-              <span class="text-amber-400 shrink-0">${formatNumber(calc.totalInterest)} ${curr}</span>
-            </div>
-            <div class="text-[11px] text-slate-400 flex justify-between">
-              <span>${t.riLoanPrincipalLbl}</span>
-              <span class="text-slate-200 font-bold">${formatNumber(member.loan || 0)} ${curr}</span>
-            </div>
-            <div class="text-[11px] text-slate-400 flex justify-between">
-              <span>${t.riSavingsEquityLbl}</span>
-              <span class="text-emerald-300 font-bold">${formatNumber(calc.totalEquity)} ${curr}</span>
-            </div>
-            <div class="text-[10px] text-slate-400 border-t border-slate-800 pt-1 flex justify-between">
-              <span>2% ${formatNumber(calc.interest2)} ${curr}</span>
-              <span>5% ${formatNumber(calc.interest5)} ${curr}</span>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      document.getElementById('receivableInterestModal').style.display = 'flex';
+    function toggleActivityLogView() {
+      const wrapper = document.getElementById('activityLogWrapper');
+      const icon = document.getElementById('activityLogToggleIcon');
+      if (!wrapper) return;
+      const isHidden = wrapper.style.display === 'none';
+      wrapper.style.display = isHidden ? 'block' : 'none';
+      if (icon) icon.innerText = isHidden ? '▲' : '▼';
+      if (isHidden) renderActivityLogs();
     }
-
-    function closeReceivableInterestModal() {
-      document.getElementById('receivableInterestModal').style.display = 'none';
-    }
-
-    function openBorrowersListModal() {
+    function deleteMonthlyHistory(id) {
+      if (!requireAdminPermission()) return;
       const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-      const container = document.getElementById('blContainer');
-
-      const borrowers = members.filter(m => (parseFloat(m.loan) || 0) > 0).map(m => {
-        const principal = parseFloat(m.loan) || 0;
-        const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, principal);
-        const interest = calc.totalInterest;
-        const total = Number((principal + interest).toFixed(2));
-        return { member: m, principal, interest, total };
+      const idx = monthlyHistory.findIndex(h => h.id === id);
+      if (idx === -1) return;
+      const h = monthlyHistory[idx];
+      const label = h.monthName || h.month || h.label || '-';
+      openDeleteConfirmModal(t.delConfirmHistoryMsg(label), () => {
+        // Delete only the history log entry without deducting from members or pool
+        monthlyHistory.splice(idx, 1);
+        localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
+        recordActivityLog(`လစဉ်မှတ်တမ်း ဖျက်ခြင်း: ${label}`, `မှတ်တမ်းကိုသာ ဖျက်သိမ်းပြီး စာရင်းများ မပြောင်းလဲပါ`);
+        syncAfterLocalWrite();
+        renderMonthlyHistory();
+        renderActivityLogs();
+        showToast(t.toastDeleted);
       });
-
-      const sumP = borrowers.reduce((acc, b) => acc + b.principal, 0);
-      const sumI = borrowers.reduce((acc, b) => acc + b.interest, 0);
-      const sumAll = Number((sumP + sumI).toFixed(2));
-
-      document.getElementById('blTotalCount').innerText = `${formatNumber(borrowers.length)} ${t.unitPerson}`;
-      document.getElementById('blTotalPrincipal').innerText = `${formatNumber(sumP)} ${curr}`;
-      document.getElementById('blTotalInterest').innerText = `${formatNumber(sumI)} ${curr}`;
-      document.getElementById('blGrandTotal').innerText = `${formatNumber(sumAll)} ${curr}`;
-
-      if (borrowers.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4 col-span-full">${t.blNoData}</p>`;
-      } else {
-        container.innerHTML = borrowers.map(({ member, principal, interest, total }) => `
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-1 text-xs">
-            <div class="flex items-center justify-between font-bold">
-              <span class="text-slate-100 truncate">👤 ${member.name}</span>
-              <span class="text-emerald-400 shrink-0">${formatNumber(total)} ${curr}</span>
-            </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>${t.shortPrincipal}</span>
-              <span class="text-amber-300 font-bold">${formatNumber(principal)} ${curr}</span>
-            </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>${t.shortInterest}</span>
-              <span class="text-rose-400 font-bold">${formatNumber(interest)} ${curr}</span>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      document.getElementById('borrowersListModal').style.display = 'flex';
     }
 
-    function closeBorrowersListModal() {
-      document.getElementById('borrowersListModal').style.display = 'none';
+    var pendingDeleteCallback = null;
+
+    function openDeleteConfirmModal(messageText, onConfirm) {
+      pendingDeleteCallback = typeof onConfirm === 'function' ? onConfirm : null;
+      const msgEl = document.getElementById('delConfirmMessage');
+      if (msgEl) msgEl.innerText = messageText || '';
+      const modal = document.getElementById('deleteConfirmModal');
+      if (modal) modal.style.display = 'flex';
     }
 
-    /* ==================== NAVIGATION & MEMBER CRUD ==================== */
+    function closeDeleteConfirmModal() {
+      pendingDeleteCallback = null;
+      const modal = document.getElementById('deleteConfirmModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function confirmPendingDelete() {
+      const cb = pendingDeleteCallback;
+      closeDeleteConfirmModal();
+      if (typeof cb === 'function') cb();
+    }
+
     function switchView(viewName) {
-      document.getElementById('menuView').style.display = 'none';
-      document.getElementById('membersView').style.display = 'none';
-
-      if (viewName === 'menu') {
-        document.getElementById('menuView').style.display = 'block';
-        renderLoanProposals();
-      } else if (viewName === 'members') {
-        document.getElementById('membersView').style.display = 'block';
-        const searchVal = document.getElementById('searchInput') ? document.getElementById('searchInput').value : '';
-        renderMembersList(searchVal);
+      const menuView = document.getElementById('menuView');
+      const membersView = document.getElementById('membersView');
+      if (viewName === 'members') {
+        if (menuView) menuView.style.display = 'none';
+        if (membersView) membersView.style.display = 'block';
+        renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
+      } else {
+        if (membersView) membersView.style.display = 'none';
+        if (menuView) menuView.style.display = 'block';
       }
-      applyAccessRoleUI();
     }
 
-    function renderMembersList(filterText = '') {
+    function filterMembers() {
+      const q = document.getElementById('searchInput') ? document.getElementById('searchInput').value : '';
+      renderMembersList(q);
+    }
+
+    function renderMembersList(queryText) {
       const container = document.getElementById('membersContainer');
-      if (!container) return;
+      const titleEl = document.getElementById('memberCountTitle');
       const t = translations[currentLang] || translations.my;
       const curr = getCurrency();
-      const q = (filterText || '').trim().toLowerCase();
+      const q = String(queryText || '').trim().toLowerCase();
 
-      const filtered = members.filter(m => !q || String(m.name || '').toLowerCase().includes(q));
-      const countEl = document.getElementById('memberCountTitle');
-      if (countEl) {
-        countEl.innerText = t.memberCount(filtered.length);
+      if (titleEl && typeof t.memberCount === 'function') {
+        titleEl.innerText = t.memberCount(members.length);
       }
+      if (!container) return;
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-cardBg border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400 col-span-full">${t.memberNotFound}</div>`;
+      const list = q
+        ? members.filter(m => String(m.name || '').toLowerCase().includes(q))
+        : members;
+
+      if (!Array.isArray(list) || list.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-cardBg border border-slate-800 rounded-2xl p-6 text-center text-xs sm:text-sm text-slate-400">${t.memberNotFound}</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(m => {
+      const canEdit = isAdminAuthenticated && !isReadOnlyMode;
+      container.innerHTML = list.map(m => {
         const sav = parseFloat(m.savings) || 0;
         const intShare = parseFloat(m.interestShare) || 0;
+        const savPlusShare = Number((sav + intShare).toFixed(2));
         const loan = parseFloat(m.loan) || 0;
         const calc = calculateSplitInterestDetails(sav, intShare, loan);
-        const canEdit = isAdminAuthenticated && !isReadOnlyMode;
+        const loanPlusInt = Number((loan + calc.totalInterest).toFixed(2));
+
+        const adminButtonsHtml = canEdit
+          ? `
+            <button type="button" onclick="openMemberModal('edit', '${m.id}')" class="flex-1 py-2 px-2 bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold rounded-xl cursor-pointer">${t.editMember}</button>
+            <button type="button" onclick="deleteMember('${m.id}')" class="py-2 px-2.5 bg-rose-950 border border-rose-500/50 text-rose-300 text-xs font-bold rounded-xl cursor-pointer">${t.delete}</button>
+          `
+          : '';
 
         return `
           <div class="bg-cardBg border border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
-              <h3 class="text-sm font-bold text-slate-100 truncate">👤 ${m.name}</h3>
-              <span class="text-[11px] font-bold text-amber-400 shrink-0">${t.shortInterest} ${formatNumber(calc.totalInterest)} ${curr}</span>
+              <div class="font-bold text-sm text-slate-100 truncate">👤 ${m.name}</div>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-950 border border-rose-500/40 text-rose-300 text-[11px] font-bold shrink-0">${t.shortInterest}: ${formatNumber(calc.totalInterest)} ${curr}</span>
             </div>
             <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="bg-slate-900 rounded-xl p-2">
-                <span class="block text-[10px] text-slate-400">${t.labelSavings}</span>
-                <span class="font-bold text-emerald-400">${formatNumber(sav)} ${curr}</span>
+              <div class="bg-darkBg border border-slate-800 rounded-xl p-2.5">
+                <div class="text-[10px] text-slate-400">${t.labelSavings}</div>
+                <div class="font-bold text-emerald-400">${formatNumber(sav)} ${curr}</div>
               </div>
-              <div class="bg-slate-900 rounded-xl p-2">
-                <span class="block text-[10px] text-slate-400">${t.labelInterestShare}</span>
-                <span class="font-bold text-emerald-300">${formatNumber(intShare)} ${curr}</span>
-              </div>
-              <div class="bg-slate-900 rounded-xl p-2 col-span-2 flex items-center justify-between">
-                <span class="text-[11px] text-slate-400">${t.labelLoan}</span>
-                <span class="font-bold text-amber-300">${formatNumber(loan)} ${curr}</span>
+              <div class="bg-darkBg border border-slate-800 rounded-xl p-2.5">
+                <div class="text-[10px] text-slate-400">${t.labelInterestShare}</div>
+                <div class="font-bold text-emerald-300">${formatNumber(intShare)} ${curr}</div>
               </div>
             </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+              <span class="text-slate-300">${t.riSavingsEquityLbl}</span>
+              <span class="font-bold text-emerald-400">${formatNumber(savPlusShare)} ${curr}</span>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+              <span class="text-slate-300">${t.blGrandLabel} (${t.shortPrincipal})</span>
+              <span class="font-bold text-amber-400">${formatNumber(loanPlusInt)} ${curr}</span>
+            </div>
             <div class="flex gap-2 pt-1">
-              ${canEdit
-                ? `<button type="button" onclick="openMemberModal('edit', '${m.id}')" class="flex-1 py-2 px-2 bg-slate-800 border border-slate-700 text-amber-300 rounded-xl text-xs font-bold cursor-pointer">${t.editMember}</button>`
-                : ''
-              }
-              <button type="button" onclick="openStatementModal('${m.id}')" class="flex-1 py-2 px-2 bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 rounded-xl text-xs font-bold cursor-pointer">${t.viewSlip}</button>
-              ${canEdit
-                ? `<button type="button" onclick="deleteMember('${m.id}')" class="py-2 px-2.5 bg-rose-950 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-bold cursor-pointer">${t.delete}</button>`
-                : ''
-              }
+              <button type="button" onclick="openStatementModal('${m.id}')" class="flex-1 py-2 px-2 bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold rounded-xl cursor-pointer">${t.viewSlip}</button>
+              ${adminButtonsHtml}
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function filterMembers() {
-      const val = document.getElementById('searchInput') ? document.getElementById('searchInput').value : '';
-      renderMembersList(val);
-    }
-
-    function openMemberModal(mode, id = null) {
+    function openMemberModal(mode, memberId) {
       if (!requireAdminPermission()) return;
       const t = translations[currentLang] || translations.my;
-      document.getElementById('t_modalTitle').innerText = t.modalTitle;
+      const form = document.getElementById('memberForm');
+      if (form) form.reset();
 
-      if (mode === 'edit' && id) {
-        const m = members.find(item => item.id === id);
+      if (mode === 'edit' && memberId) {
+        const m = members.find(item => item.id === memberId);
         if (!m) return;
+        setTextById('t_modalTitle', t.modalTitle);
         document.getElementById('editMemberId').value = m.id;
         document.getElementById('mName').value = m.name || '';
         document.getElementById('mSavings').value = formatNumber(m.savings || 0);
@@ -4125,6 +3897,7 @@
         document.getElementById('mLoan').value = formatNumber(m.loan || 0);
         autoCalculateSplitInterest();
       } else {
+        setTextById('t_modalTitle', t.addMemberQuick);
         document.getElementById('editMemberId').value = '';
         document.getElementById('mName').value = '';
         document.getElementById('mSavings').value = '0';
@@ -4132,7 +3905,6 @@
         document.getElementById('mLoan').value = '0';
         document.getElementById('mInterest').value = '0';
       }
-
       document.getElementById('memberModal').style.display = 'flex';
     }
 
@@ -4144,94 +3916,243 @@
       if (e) e.preventDefault();
       if (!requireAdminPermission()) return false;
       const t = translations[currentLang] || translations.my;
-      const id = document.getElementById('editMemberId').value;
-      const name = document.getElementById('mName').value.trim();
+      const editId = (document.getElementById('editMemberId').value || '').trim();
+      const name = (document.getElementById('mName').value || '').trim();
+      if (!name) return false;
+
       const savings = parseFormattedNumber(document.getElementById('mSavings').value);
       const interestShare = parseFormattedNumber(document.getElementById('mInterestShare').value);
       const loan = parseFormattedNumber(document.getElementById('mLoan').value);
       const calc = calculateSplitInterestDetails(savings, interestShare, loan);
 
-      if (!name) return false;
-
-      if (id) {
-        const idx = members.findIndex(m => m.id === id);
+      if (editId) {
+        const idx = members.findIndex(m => m.id === editId);
         if (idx !== -1) {
-          members[idx] = {
-            ...members[idx],
-            name,
-            savings,
-            interestShare,
-            loan,
-            interest: calc.totalInterest
-          };
-          recordActivityLog(`အဖွဲ့ဝင် ပြင်ဆင် ${name}`, `စုငွေ ${formatNumber(savings)}၊ ချေးငွေ ${formatNumber(loan)}`);
+          members[idx] = { ...members[idx], name, savings, interestShare, loan, interest: calc.totalInterest };
+          recordActivityLog(`အဖွဲ့ဝင် ပြင်ဆင်ခြင်း: ${name}`, `စုကြေး ${formatNumber(savings)}, ချေးငွေ ${formatNumber(loan)}`);
         }
       } else {
         const newId = 'M_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-        members.push({
-          id: newId,
-          name,
-          savings,
-          interestShare,
-          loan,
-          interest: calc.totalInterest
-        });
-        recordActivityLog(`အဖွဲ့ဝင် အသစ်ထည့် ${name}`, `စုငွေ ${formatNumber(savings)}၊ ချေးငွေ ${formatNumber(loan)}`);
+        members.push({ id: newId, name, savings, interestShare, loan, interest: calc.totalInterest });
+        recordActivityLog(`အဖွဲ့ဝင် အသစ်ထည့်ခြင်း: ${name}`, `စုကြေး ${formatNumber(savings)}, ချေးငွေ ${formatNumber(loan)}`);
       }
 
       localStorage.setItem('app_members', JSON.stringify(members));
       syncAfterLocalWrite();
       closeMemberModal();
       renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
-      renderLoanProposals();
       showToast(t.toastSaved);
       return false;
     }
 
-    function openDeleteConfirmModal(message, onConfirmCallback) {
-      window.__pendingDeleteCallback = onConfirmCallback;
-      const t = translations[currentLang] || translations.my;
-      document.getElementById('t_delConfirmTitle').innerText = t.delConfirmTitle;
-      document.getElementById('delConfirmMessage').innerText = message;
-      document.getElementById('t_delCancelBtn').innerText = t.delCancelBtn;
-      document.getElementById('t_delProceedBtn').innerText = t.delProceedBtn;
-      document.getElementById('deleteConfirmModal').style.display = 'flex';
-    }
-
-    function closeDeleteConfirmModal() {
-      window.__pendingDeleteCallback = null;
-      document.getElementById('deleteConfirmModal').style.display = 'none';
-    }
-
-    function confirmPendingDelete() {
-      const cb = window.__pendingDeleteCallback;
-      closeDeleteConfirmModal();
-      if (typeof cb === 'function') {
-        cb();
-      }
-    }
-
-    function deleteMember(id) {
+    function deleteMember(memberId) {
       if (!requireAdminPermission()) return;
       const t = translations[currentLang] || translations.my;
-      const m = members.find(item => item.id === id);
-      if (!m) return;
-      openDeleteConfirmModal(t.delConfirmMemberMsg(m.name), () => {
-        members = members.filter(item => item.id !== id);
-        if (memberPins && memberPins[id]) {
-          delete memberPins[id];
-          localStorage.setItem('app_member_pins', JSON.stringify(memberPins));
-        }
+      const idx = members.findIndex(m => m.id === memberId);
+      if (idx === -1) return;
+      const target = members[idx];
+      openDeleteConfirmModal(t.delConfirmMemberMsg(target.name), () => {
+        members.splice(idx, 1);
+        delete memberPins[target.id];
         localStorage.setItem('app_members', JSON.stringify(members));
-        recordActivityLog(`အဖွဲ့ဝင် ဖျက်သိမ်း ${m.name}`, `စာရင်းမှ ဖယ်ရှားပြီးပါပြီ`);
+        localStorage.setItem('app_member_pins', JSON.stringify(memberPins));
+        recordActivityLog(`အဖွဲ့ဝင် ဖျက်ခြင်း: ${target.name}`, `စာရင်းမှ ဖယ်ရှားပြီးပါပြီ`);
         syncAfterLocalWrite();
         renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
-        renderLoanProposals();
         showToast(t.toastDeleted);
       });
     }
 
-    /* ==================== DASHBOARD & STATEMENT MODALS ==================== */
+    function openBorrowersListModal() {
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
+      const borrowers = members
+        .filter(m => (parseFloat(m.loan) || 0) > 0)
+        .map(m => {
+          const principal = parseFloat(m.loan) || 0;
+          const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, principal);
+          const interest = calc.totalInterest;
+          const total = Number((principal + interest).toFixed(2));
+          return { name: m.name, principal, interest, total };
+        });
+
+      const sumP = borrowers.reduce((acc, b) => acc + b.principal, 0);
+      const sumI = borrowers.reduce((acc, b) => acc + b.interest, 0);
+      const sumGrand = Number((sumP + sumI).toFixed(2));
+
+      setTextById('blTotalCount', `${formatNumber(borrowers.length)} ${t.unitPerson}`);
+      setTextById('blTotalPrincipal', `${formatNumber(sumP)} ${curr}`);
+      setTextById('blTotalInterest', `${formatNumber(sumI)} ${curr}`);
+      setTextById('blGrandTotal', `${formatNumber(sumGrand)} ${curr}`);
+
+      const container = document.getElementById('blContainer');
+      if (container) {
+        if (borrowers.length === 0) {
+          container.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-4 bg-darkBg border border-slate-800 rounded-xl">${t.blNoData}</div>`;
+        } else {
+          container.innerHTML = borrowers.map(b => `
+            <div class="bg-darkBg border border-slate-800 rounded-xl p-3 space-y-1 text-xs">
+              <div class="font-bold text-slate-100">👤 ${b.name}</div>
+              <div class="flex justify-between text-slate-300"><span>${t.shortPrincipal}</span><span class="font-bold text-amber-400">${formatNumber(b.principal)} ${curr}</span></div>
+              <div class="flex justify-between text-slate-300"><span>${t.shortInterest}</span><span class="font-bold text-rose-400">${formatNumber(b.interest)} ${curr}</span></div>
+              <div class="flex justify-between border-t border-slate-800 pt-1 font-bold text-emerald-400"><span>အရင်း+အတိုး စုစုပေါင်း</span><span>${formatNumber(b.total)} ${curr}</span></div>
+            </div>
+          `).join('');
+        }
+      }
+      document.getElementById('borrowersListModal').style.display = 'flex';
+    }
+
+    function closeBorrowersListModal() {
+      document.getElementById('borrowersListModal').style.display = 'none';
+    }
+
+    function openReceivableInterestModal() {
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
+      const rows = members
+        .map(m => {
+          const sav = parseFloat(m.savings) || 0;
+          const intShare = parseFloat(m.interestShare) || 0;
+          const loan = parseFloat(m.loan) || 0;
+          const calc = calculateSplitInterestDetails(sav, intShare, loan);
+          return {
+            name: m.name,
+            equity: calc.totalEquity,
+            loan,
+            interest2: calc.interest2,
+            interest5: calc.interest5,
+            interest: calc.totalInterest
+          };
+        })
+        .filter(r => r.loan > 0 || r.interest > 0);
+
+      const grandTotal = Number(rows.reduce((sum, r) => sum + r.interest, 0).toFixed(2));
+      setTextById('riGrandTotalDisplay', `${formatNumber(grandTotal)} ${curr}`);
+
+      const container = document.getElementById('riBreakdownContainer');
+      if (container) {
+        if (rows.length === 0) {
+          container.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-4 bg-darkBg border border-slate-800 rounded-xl">${t.riNoBorrowers}</div>`;
+        } else {
+          container.innerHTML = rows.map(r => `
+            <div class="bg-darkBg border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs">
+              <div class="font-bold text-slate-100 border-b border-slate-800 pb-1">👤 ${r.name}</div>
+              <div class="flex justify-between text-slate-300">
+                <span>${t.riSavingsEquityLbl}</span>
+                <span class="font-bold text-emerald-400">${formatNumber(r.equity)} ${curr}</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>${t.riLoanPrincipalLbl}</span>
+                <span class="font-bold text-amber-400">${formatNumber(r.loan)} ${curr}</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>2% ${t.shortInterest}</span>
+                <span class="font-bold text-emerald-300">${formatNumber(r.interest2)} ${curr}</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>5% ${t.shortInterest}</span>
+                <span class="font-bold text-rose-400">${formatNumber(r.interest5)} ${curr}</span>
+              </div>
+              <div class="flex justify-between border-t border-slate-800 pt-1.5 font-bold text-amber-400">
+                <span>စုစုပေါင်းအတိုး</span>
+                <span>${formatNumber(r.interest)} ${curr}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+      document.getElementById('receivableInterestModal').style.display = 'flex';
+    }
+
+    function closeReceivableInterestModal() {
+      document.getElementById('receivableInterestModal').style.display = 'none';
+    }
+
+    function renderMonthlyHistory() {
+      const container = document.getElementById('monthlyHistoryContainer');
+      if (!container) return;
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
+
+      if (!Array.isArray(monthlyHistory) || monthlyHistory.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-2">${t.noHistory}</p>`;
+        return;
+      }
+
+      const canEdit = isAdminAuthenticated && !isReadOnlyMode;
+      container.innerHTML = monthlyHistory.map(h => {
+        const label = h.monthName || h.month || h.label || '-';
+        const sav = parseFloat(h.addSavings ?? h.savings ?? 0) || 0;
+        const intAmt = parseFloat(h.addInterest ?? h.interest ?? 0) || 0;
+        const dateStr = h.date || '';
+        const delBtn = canEdit
+          ? `<button type="button" onclick="deleteMonthlyHistory('${h.id}')" class="px-2.5 py-1 bg-rose-950 border border-rose-500/50 text-rose-300 text-[11px] font-bold rounded-lg cursor-pointer shrink-0">${t.delete}</button>`
+          : '';
+        return `
+          <div class="bg-darkBg border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-100 truncate">${label} ${dateStr ? `<span class="text-[10px] text-slate-400">(${dateStr})</span>` : ''}</div>
+              <div class="text-[11px] text-emerald-400">${t.shortSavings}: +${formatNumber(sav)} ${curr} • ${t.shortInterest}: +${formatNumber(intAmt)} ${curr}</div>
+            </div>
+            ${delBtn}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveMonthlyEntry(e) {
+      if (e) e.preventDefault();
+      if (!requireAdminPermission()) return false;
+      const t = translations[currentLang] || translations.my;
+      const monthName = (document.getElementById('mMonthName').value || '').trim();
+      if (!monthName) return false;
+
+      if (!Array.isArray(members) || members.length === 0) {
+        showToast(t.noMembersErr);
+        return false;
+      }
+
+      const addSavings = parseFormattedNumber(document.getElementById('mAddSavings').value);
+      const addInterest = parseFormattedNumber(document.getElementById('mAddInterest').value);
+      const count = members.length;
+      const shareSavings = addSavings / count;
+      const shareInterest = addInterest / count;
+
+      members = members.map(m => {
+        const nextSav = Number(((parseFloat(m.savings) || 0) + shareSavings).toFixed(2));
+        const nextIntShare = Number(((parseFloat(m.interestShare) || 0) + shareInterest).toFixed(2));
+        const loan = parseFloat(m.loan) || 0;
+        const calc = calculateSplitInterestDetails(nextSav, nextIntShare, loan);
+        return { ...m, savings: nextSav, interestShare: nextIntShare, interest: calc.totalInterest };
+      });
+
+      manualTotalSavings = Number(((parseFloat(manualTotalSavings) || 0) + addSavings + addInterest).toFixed(2));
+
+      const entry = {
+        id: 'MH_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        monthName,
+        addSavings,
+        addInterest,
+        date: new Date().toLocaleDateString()
+      };
+      if (!Array.isArray(monthlyHistory)) monthlyHistory = [];
+      monthlyHistory.unshift(entry);
+
+      localStorage.setItem('app_members', JSON.stringify(members));
+      localStorage.setItem('app_manual_savings', manualTotalSavings);
+      localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
+
+      recordActivityLog(`လစဉ်ခွဲဝေမှု: ${monthName}`, `စုကြေး +${formatNumber(addSavings)}, အတိုး +${formatNumber(addInterest)}`);
+      syncAfterLocalWrite();
+      renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
+      renderMonthlyHistory();
+      renderActivityLogs();
+      closeMonthlyModal();
+      showToast(t.toastSaved);
+      return false;
+    }
+
     function openDashboardModal() {
       const curr = getCurrency();
       const totalLoanPrincipal = members.reduce((sum, m) => sum + (parseFloat(m.loan) || 0), 0);
@@ -4265,7 +4186,6 @@
       if (!m) return;
       const t = translations[currentLang] || translations.my;
       const curr = getCurrency();
-
       const sav = parseFloat(m.savings) || 0;
       const intShare = parseFloat(m.interestShare) || 0;
       const totSav = Number((sav + intShare).toFixed(2));
@@ -4273,15 +4193,10 @@
       const calc = calculateSplitInterestDetails(sav, intShare, loan);
       const totPayable = Number((loan + calc.totalInterest).toFixed(2));
       const net = Number((totSav - totPayable).toFixed(2));
-
       document.getElementById('stmtName').innerText = m.name;
-      document.getElementById('stmtDate').innerText = new Date().toLocaleDateString();
-      document.getElementById('t_slipTeamHeader').innerText = savedTeamName;
-
       document.getElementById('stmtSavings').innerText = `${formatNumber(sav)} ${curr}`;
       document.getElementById('stmtInterestShare').innerText = `${formatNumber(intShare)} ${curr}`;
       document.getElementById('stmtTotalSavingsVal').innerText = `${formatNumber(totSav)} ${curr}`;
-
       document.getElementById('stmtLoan').innerText = `${formatNumber(loan)} ${curr}`;
       document.getElementById('stmtTier2Label').innerText = t.tier2Fmt(formatNumber(calc.base2Amount), curr);
       document.getElementById('stmtTier2Val').innerText = `${formatNumber(calc.interest2)} ${curr}`;
@@ -4289,27 +4204,10 @@
       document.getElementById('stmtTier5Val').innerText = `${formatNumber(calc.interest5)} ${curr}`;
       document.getElementById('stmtMonthlyInterest').innerText = `${formatNumber(calc.totalInterest)} ${curr}`;
       document.getElementById('stmtTotalPayable').innerText = `${formatNumber(totPayable)} ${curr}`;
-
       document.getElementById('calcPlus').innerText = `${formatNumber(totSav)} ${curr}`;
       document.getElementById('calcMinus').innerText = `${formatNumber(totPayable)} ${curr}`;
-
-      const box = document.getElementById('calcFinalBox');
-      const lbl = document.getElementById('t_calcFinalLbl');
       const netEl = document.getElementById('calcNetFinal');
-      if (net >= 0) {
-        box.className = "bg-emerald-950 border border-emerald-500/60 rounded-lg p-2 text-center mt-1";
-        lbl.className = "block text-[10px] text-emerald-300 font-bold";
-        lbl.innerText = t.calcFinalLbl;
-        netEl.className = "text-sm font-black text-emerald-300";
-        netEl.innerText = `+${formatNumber(net)} ${curr}`;
-      } else {
-        box.className = "bg-rose-950 border border-rose-500/60 rounded-lg p-2 text-center mt-1";
-        lbl.className = "block text-[10px] text-rose-300 font-bold";
-        lbl.innerText = t.calcFinalPayableLbl;
-        netEl.className = "text-sm font-black text-rose-300";
-        netEl.innerText = `${formatNumber(net)} ${curr}`;
-      }
-
+      netEl.innerText = `${net >= 0 ? '+' : ''}${formatNumber(net)} ${curr}`;
       document.getElementById('statementModal').dataset.memberId = id;
       document.getElementById('statementModal').style.display = 'flex';
     }
@@ -4318,7 +4216,6 @@
       document.getElementById('statementModal').style.display = 'none';
     }
 
-    /* ==================== SETTINGS MODAL ==================== */
     function openChangePasswordModal() {
       if (!requireAdminPermission()) return;
       document.getElementById('newTeamName').value = savedTeamName;
@@ -4336,49 +4233,22 @@
     function saveSettings() {
       if (!requireAdminPermission()) return;
       const t = translations[currentLang] || translations.my;
-      const teamName = document.getElementById('newTeamName').value.trim();
-      const user = document.getElementById('newUsername').value.trim();
-      const pass = document.getElementById('newPassword').value.trim();
-      const modeSel = document.getElementById('logoModeSelect');
-      const urlInp = document.getElementById('customLogoUrlInput');
-
-      if (teamName) {
-        savedTeamName = teamName;
-        localStorage.setItem('app_team_name', savedTeamName);
-      }
-      if (user) {
-        currentUsername = user;
-        localStorage.setItem('app_username', currentUsername);
-      }
-      if (pass) {
-        currentPassword = pass;
-        localStorage.setItem('app_password', currentPassword);
-      }
-
-      if (modeSel) {
-        logoConfig.mode = modeSel.value || 'preset_png';
-      }
-      if (urlInp) {
-        logoConfig.url = (urlInp.value || '').trim();
-      }
-      localStorage.setItem('app_logo_config', JSON.stringify(logoConfig));
-
+      savedTeamName = document.getElementById('newTeamName').value.trim() || savedTeamName;
+      currentUsername = document.getElementById('newUsername').value.trim() || currentUsername;
+      currentPassword = document.getElementById('newPassword').value.trim() || currentPassword;
+      localStorage.setItem('app_team_name', savedTeamName);
+      localStorage.setItem('app_username', currentUsername);
+      localStorage.setItem('app_password', currentPassword);
       const pinInputs = document.querySelectorAll('#memberPinListContainer input[data-pin-member-id]');
-      if (!memberPins || typeof memberPins !== 'object') memberPins = {};
       pinInputs.forEach(inp => {
         const mid = inp.getAttribute('data-pin-member-id');
+        const cleanPin = normalizePinNumber(inp.value);
         if (mid) {
-          const cleanPin = normalizePinNumber(inp.value);
-          if (cleanPin) {
-            memberPins[mid] = cleanPin;
-          } else {
-            delete memberPins[mid];
-          }
+          if (cleanPin) memberPins[mid] = cleanPin;
+          else delete memberPins[mid];
         }
       });
       localStorage.setItem('app_member_pins', JSON.stringify(memberPins));
-
-      recordActivityLog('အဖွဲ့နှင့် လော့ဂ်အင် ပြင်ဆင်ခြင်း', `အဖွဲ့အမည် ${savedTeamName}`);
       syncAfterLocalWrite();
       generateAppIcon();
       translateUI();
@@ -4386,152 +4256,94 @@
       showToast(t.toastSaved);
     }
 
-    /* ==================== PDF EXPORT WITH RECEIPT LOGOS ==================== */
     async function exportCanvasToPDFFile(canvas, fileName) {
       const t = translations[currentLang] || translations.my;
-      try {
-        const jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
-        if (!jsPDFCtor || !canvas) {
-          showToast(t.pdfError);
-          return;
-        }
-        const imgData = canvas.toDataURL('image/png', 1.0);
-        const pdf = new jsPDFCtor({
-          orientation: 'portrait',
-          unit: 'mm',
-          format: 'a4'
-        });
-        const pageWidth = pdf.internal.pageSize.getWidth();
-        const pageHeight = pdf.internal.pageSize.getHeight();
-        const margin = 10;
-        const usableWidth = pageWidth - margin * 2;
-        const ratio = canvas.height / canvas.width;
-        let renderWidth = usableWidth;
-        let renderHeight = renderWidth * ratio;
-        if (renderHeight > pageHeight - margin * 2) {
-          renderHeight = pageHeight - margin * 2;
-          renderWidth = renderHeight / ratio;
-        }
-        const xOffset = (pageWidth - renderWidth) / 2;
-        pdf.addImage(imgData, 'PNG', xOffset, margin, renderWidth, renderHeight);
-
-        const pdfBlob = pdf.output('blob');
-        const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
-
-        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-          try {
-            await navigator.share({
-              files: [pdfFile],
-              title: savedTeamName,
-              text: savedTeamName
-            });
-            showToast(t.pdfSharedOk);
-            return;
-          } catch (shareErr) {
-            // Fall back to direct download
-          }
-        }
-
-        pdf.save(fileName);
-        showToast(t.pdfDownloadedOk);
-      } catch (err) {
-        showToast(t.pdfError);
-      }
+      const jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      if (!jsPDFCtor || !canvas) return showToast(t.pdfError);
+      const pdf = new jsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const renderWidth = pageWidth - 20;
+      let renderHeight = renderWidth * (canvas.height / canvas.width);
+      if (renderHeight > pageHeight - 20) renderHeight = pageHeight - 20;
+      pdf.addImage(canvas.toDataURL('image/png', 1.0), 'PNG', 10, 10, renderWidth, renderHeight);
+      pdf.save(fileName);
+      showToast(t.pdfDownloadedOk);
     }
 
     async function shareBorrowersPDF() {
       const t = translations[currentLang] || translations.my;
       const curr = getCurrency();
-      showToast(t.pdfCreating);
+      const borrowers = members
+        .filter(m => (parseFloat(m.loan) || 0) > 0)
+        .map(m => {
+          const principal = parseFloat(m.loan) || 0;
+          const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, principal);
+          const interest = calc.totalInterest;
+          const total = Number((principal + interest).toFixed(2));
+          return { name: m.name, principal, interest, total };
+        });
 
-      const borrowers = members.filter(m => (parseFloat(m.loan) || 0) > 0).map(m => {
-        const principal = parseFloat(m.loan) || 0;
-        const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, principal);
-        const interest = calc.totalInterest;
-        const total = Number((principal + interest).toFixed(2));
-        return { name: m.name, principal, interest, total };
-      });
+      const sumP = borrowers.reduce((acc, b) => acc + b.principal, 0);
+      const sumI = borrowers.reduce((acc, b) => acc + b.interest, 0);
+      const sumGrand = Number((sumP + sumI).toFixed(2));
 
-      const sumP = borrowers.reduce((a, b) => a + b.principal, 0);
-      const sumI = borrowers.reduce((a, b) => a + b.interest, 0);
-      const grandTot = Number((sumP + sumI).toFixed(2));
-
-      document.getElementById('pdfBlTeamName').innerText = savedTeamName;
-      document.getElementById('pdfBlSubtitle').innerText = '💳 ' + t.borrowersTitle;
-      document.getElementById('pdfBlDate').innerText = 'Date: ' + new Date().toLocaleDateString();
-      document.getElementById('pdfBlCountLbl').innerText = t.blCountLabel;
-      document.getElementById('pdfBlCount').innerText = `${formatNumber(borrowers.length)} ${t.unitPerson}`;
-      document.getElementById('pdfBlPrincipalLbl').innerText = t.blPrincipalLabel;
-      document.getElementById('pdfBlPrincipal').innerText = `${formatNumber(sumP)} ${curr}`;
-      document.getElementById('pdfBlInterestLbl').innerText = t.blInterestLabel;
-      document.getElementById('pdfBlInterest').innerText = `${formatNumber(sumI)} ${curr}`;
-      document.getElementById('pdfBlThNo').innerText = t.thNo;
-      document.getElementById('pdfBlThName').innerText = t.labelName;
-      document.getElementById('pdfBlThPrincipal').innerText = t.shortPrincipal;
-      document.getElementById('pdfBlThInterest').innerText = t.shortInterest;
-      document.getElementById('pdfBlThTotal').innerText = t.shortTotal;
-      document.getElementById('pdfBlFootLbl').innerText = t.blGrandLabel;
-      document.getElementById('pdfBlFootPrincipal').innerText = formatNumber(sumP);
-      document.getElementById('pdfBlFootInterest').innerText = formatNumber(sumI);
-      document.getElementById('pdfBlFootGrand').innerText = `${formatNumber(grandTot)} ${curr}`;
-      document.getElementById('pdfBlFooterNote').innerText = t.dashFooter;
+      setTextById('pdfBlTeamName', savedTeamName);
+      setTextById('pdfBlDate', `Date: ${new Date().toLocaleDateString()}`);
+      setTextById('pdfBlCount', `${formatNumber(borrowers.length)} ${t.unitPerson}`);
+      setTextById('pdfBlPrincipal', `${formatNumber(sumP)} ${curr}`);
+      setTextById('pdfBlInterest', `${formatNumber(sumI)} ${curr}`);
 
       const tbody = document.getElementById('pdfBlTableBody');
-      tbody.innerHTML = borrowers.length > 0
-        ? borrowers.map((b, i) => `
-            <tr class="bg-slate-900 text-slate-100">
+      if (tbody) {
+        if (borrowers.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-3 px-2 text-center text-slate-500 border border-slate-700">${t.blNoData}</td></tr>`;
+        } else {
+          tbody.innerHTML = borrowers.map((b, i) => `
+            <tr class="bg-white text-slate-900">
               <td class="py-2 px-2 text-center border border-slate-700 font-bold">${i + 1}</td>
               <td class="py-2 px-3 text-left border border-slate-700 font-bold">${b.name}</td>
-              <td class="py-2 px-3 text-right border border-slate-700 font-bold text-amber-300">${formatNumber(b.principal)}</td>
-              <td class="py-2 px-3 text-right border border-slate-700 font-bold text-rose-300">${formatNumber(b.interest)}</td>
-              <td class="py-2 px-3 text-right border border-slate-700 font-bold text-emerald-300">${formatNumber(b.total)}</td>
+              <td class="py-2 px-3 text-right border border-slate-700 font-bold text-amber-700">${formatNumber(b.principal)}</td>
+              <td class="py-2 px-3 text-right border border-slate-700 font-bold text-rose-700">${formatNumber(b.interest)}</td>
+              <td class="py-2 px-3 text-right border border-slate-700 font-black text-emerald-800">${formatNumber(b.total)} ${curr}</td>
             </tr>
-          `).join('')
-        : `<tr><td colspan="5" class="py-4 text-center text-slate-400 border border-slate-700">${t.blNoData}</td></tr>`;
+          `).join('');
+        }
+      }
 
-      await prepareReceiptLogoForRender(document.getElementById('pdfBlLogoImg'), 128);
-      const tpl = document.getElementById('pdfBorrowersTemplate');
-      const canvas = await html2canvas(tpl, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+      setTextById('pdfBlFootPrincipal', formatNumber(sumP));
+      setTextById('pdfBlFootInterest', formatNumber(sumI));
+      setTextById('pdfBlFootGrand', `${formatNumber(sumGrand)} ${curr}`);
+
+      await prepareReceiptLogoForRender(document.getElementById('pdfBlLogoImg'));
+      const canvas = await html2canvas(document.getElementById('pdfBorrowersTemplate'), { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
       await exportCanvasToPDFFile(canvas, `Borrowers_Summary_${new Date().toISOString().slice(0, 10)}.pdf`);
     }
 
     async function shareDashboardPDF() {
-      const t = translations[currentLang] || translations.my;
       const curr = getCurrency();
-      showToast(t.pdfCreating);
-
-      const totalFunds = parseFormattedNumber(document.getElementById('dashTotalSavingsInput').value);
       const totalLoanPrincipal = members.reduce((sum, m) => sum + (parseFloat(m.loan) || 0), 0);
+      const totalFunds = parseFloat(manualTotalSavings) || 0;
       const net = Number((totalFunds - totalLoanPrincipal).toFixed(2));
 
-      document.getElementById('pdfDashTeamName').innerText = savedTeamName;
-      document.getElementById('pdfDashSubtitle').innerText = t.dashTitle;
-      document.getElementById('pdfDashDate').innerText = 'Date: ' + new Date().toLocaleDateString();
-      document.getElementById('pdfDashSec1Lbl').innerText = t.dashSec1;
-      document.getElementById('pdfDashSavingsVal').innerText = formatNumber(totalFunds);
-      document.getElementById('pdfDashSec2Lbl').innerText = t.dashSec2;
-      document.getElementById('pdfDashLoanVal').innerText = formatNumber(totalLoanPrincipal);
-      document.getElementById('pdfDashSec3Lbl').innerText = t.dashSec3;
-      const pdfNetEl = document.getElementById('pdfDashNetVal');
-      pdfNetEl.innerText = `${net >= 0 ? '+' : ''}${formatNumber(net)} ${curr}`;
-      pdfNetEl.className = `text-2xl font-black ${net >= 0 ? 'text-emerald-300' : 'text-rose-300'}`;
-      document.getElementById('pdfDashFooterNote').innerText = t.dashFooter;
+      setTextById('pdfDashTeamName', savedTeamName);
+      setTextById('pdfDashDate', `Date: ${new Date().toLocaleDateString()}`);
+      setTextById('pdfDashSavingsVal', formatNumber(totalFunds));
+      setTextById('pdfDashLoanVal', formatNumber(totalLoanPrincipal));
+      setTextById('pdfDashNetVal', `${net >= 0 ? '+' : ''}${formatNumber(net)} ${curr}`);
       document.querySelectorAll('#pdfDashboardTemplate .currency-label').forEach(el => { el.innerText = curr; });
 
-      await prepareReceiptLogoForRender(document.getElementById('pdfDashLogoImg'), 128);
-      const tpl = document.getElementById('pdfDashboardTemplate');
-      const canvas = await html2canvas(tpl, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+      await prepareReceiptLogoForRender(document.getElementById('pdfDashLogoImg'));
+      const canvas = await html2canvas(document.getElementById('pdfDashboardTemplate'), { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
       await exportCanvasToPDFFile(canvas, `Dashboard_Summary_${new Date().toISOString().slice(0, 10)}.pdf`);
     }
 
     async function shareMemberPDF() {
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
       const id = document.getElementById('statementModal').dataset.memberId;
       const m = members.find(item => item.id === id);
       if (!m) return;
-
-      showToast(t.pdfCreating);
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
       const sav = parseFloat(m.savings) || 0;
       const intShare = parseFloat(m.interestShare) || 0;
       const totSav = Number((sav + intShare).toFixed(2));
@@ -4540,60 +4352,25 @@
       const totPayable = Number((loan + calc.totalInterest).toFixed(2));
       const net = Number((totSav - totPayable).toFixed(2));
 
-      document.getElementById('pdfStmtTeamName').innerText = savedTeamName;
-      document.getElementById('pdfStmtSubTitle').innerText = t.stmtSubTitle;
-      document.getElementById('pdfStmtDate').innerText = 'Date: ' + new Date().toLocaleDateString();
-      document.getElementById('pdfStmtNameLbl').innerText = t.labelName;
-      document.getElementById('pdfStmtName').innerText = m.name;
+      setTextById('pdfStmtTeamName', savedTeamName);
+      setTextById('pdfStmtDate', `Date: ${new Date().toLocaleDateString()}`);
+      setTextById('pdfStmtName', m.name);
+      setTextById('pdfStmtSavings', `${formatNumber(sav)} ${curr}`);
+      setTextById('pdfStmtInterestShare', `${formatNumber(intShare)} ${curr}`);
+      setTextById('pdfStmtTotalSavings', `${formatNumber(totSav)} ${curr}`);
+      setTextById('pdfStmtLoan', `${formatNumber(loan)} ${curr}`);
+      setTextById('pdfStmtTier2Lbl', t.tier2Fmt(formatNumber(calc.base2Amount), curr));
+      setTextById('pdfStmtTier2Val', `${formatNumber(calc.interest2)} ${curr}`);
+      setTextById('pdfStmtTier5Lbl', t.tier5Fmt(formatNumber(calc.excess5Amount), curr));
+      setTextById('pdfStmtTier5Val', `${formatNumber(calc.interest5)} ${curr}`);
+      setTextById('pdfStmtInterest', `${formatNumber(calc.totalInterest)} ${curr}`);
+      setTextById('pdfStmtTotalPayable', `${formatNumber(totPayable)} ${curr}`);
+      setTextById('pdfStmtCalcPlus', `${formatNumber(totSav)} ${curr}`);
+      setTextById('pdfStmtCalcMinus', `${formatNumber(totPayable)} ${curr}`);
+      setTextById('pdfStmtCalcNet', `${net >= 0 ? '+' : ''}${formatNumber(net)} ${curr}`);
 
-      document.getElementById('pdfStmtSec1').innerText = t.slipSec1;
-      document.getElementById('pdfStmtSavingsLbl').innerText = t.sSavingsLbl;
-      document.getElementById('pdfStmtSavings').innerText = `${formatNumber(sav)} ${curr}`;
-      document.getElementById('pdfStmtIntShareLbl').innerText = t.sIntShareLbl;
-      document.getElementById('pdfStmtInterestShare').innerText = `${formatNumber(intShare)} ${curr}`;
-      document.getElementById('pdfStmtTotSavLbl').innerText = t.sTotSavLbl;
-      document.getElementById('pdfStmtTotalSavings').innerText = `${formatNumber(totSav)} ${curr}`;
-
-      document.getElementById('pdfStmtSec2').innerText = t.slipSec2;
-      document.getElementById('pdfStmtLoanLbl').innerText = t.sLoanLbl;
-      document.getElementById('pdfStmtLoan').innerText = `${formatNumber(loan)} ${curr}`;
-      document.getElementById('pdfStmtTier2Lbl').innerText = t.tier2Fmt(formatNumber(calc.base2Amount), curr);
-      document.getElementById('pdfStmtTier2Val').innerText = `${formatNumber(calc.interest2)} ${curr}`;
-      document.getElementById('pdfStmtTier5Lbl').innerText = t.tier5Fmt(formatNumber(calc.excess5Amount), curr);
-      document.getElementById('pdfStmtTier5Val').innerText = `${formatNumber(calc.interest5)} ${curr}`;
-      document.getElementById('pdfStmtIntLbl').innerText = t.sIntLbl;
-      document.getElementById('pdfStmtInterest').innerText = `${formatNumber(calc.totalInterest)} ${curr}`;
-      document.getElementById('pdfStmtTotLoanLbl').innerText = t.sTotLoanLbl;
-      document.getElementById('pdfStmtTotalPayable').innerText = `${formatNumber(totPayable)} ${curr}`;
-
-      document.getElementById('pdfStmtSec3').innerText = t.slipSec3;
-      document.getElementById('pdfStmtCalcPlusLbl').innerText = t.calcPlusLbl;
-      document.getElementById('pdfStmtCalcPlus').innerText = `${formatNumber(totSav)} ${curr}`;
-      document.getElementById('pdfStmtCalcMinusLbl').innerText = t.calcMinusLbl;
-      document.getElementById('pdfStmtCalcMinus').innerText = `${formatNumber(totPayable)} ${curr}`;
-      document.getElementById('pdfStmtFooterNote').innerText = t.dashFooter;
-
-      const pdfBox = document.getElementById('pdfStmtFinalBox');
-      const pdfLbl = document.getElementById('pdfStmtCalcFinalLbl');
-      const pdfNet = document.getElementById('pdfStmtCalcNet');
-
-      if (net >= 0) {
-        pdfBox.className = "bg-emerald-950 border border-emerald-500/60 rounded-xl p-3 text-center mt-2";
-        pdfLbl.className = "block text-xs text-emerald-300 font-bold";
-        pdfLbl.innerText = t.calcFinalLbl;
-        pdfNet.className = "text-base font-black text-emerald-300";
-        pdfNet.innerText = `+${formatNumber(net)} ${curr}`;
-      } else {
-        pdfBox.className = "bg-rose-950 border border-rose-500/60 rounded-xl p-3 text-center mt-2";
-        pdfLbl.className = "block text-xs text-rose-300 font-bold";
-        pdfLbl.innerText = t.calcFinalPayableLbl;
-        pdfNet.className = "text-base font-black text-rose-300";
-        pdfNet.innerText = `${formatNumber(net)} ${curr}`;
-      }
-
-      await prepareReceiptLogoForRender(document.getElementById('pdfStmtLogoImg'), 128);
-      const tpl = document.getElementById('pdfStatementTemplate');
-      const canvas = await html2canvas(tpl, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+      await prepareReceiptLogoForRender(document.getElementById('pdfStmtLogoImg'));
+      const canvas = await html2canvas(document.getElementById('pdfStatementTemplate'), { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
       await exportCanvasToPDFFile(canvas, `${m.name}_Statement_${new Date().toISOString().slice(0, 10)}.pdf`);
     }
   </script>

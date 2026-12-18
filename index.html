@@ -3920,6 +3920,8 @@
         const netBadgeAmount = `${isPositiveNet ? '+' : '-'}${formatNumber(Math.abs(netBalance))} ${curr}`;
         const loanBoxLabel = currentLang === 'my' ? 'ချေးငွေအရင်း' : t.shortPrincipal;
         const totalInterestBoxLabel = t.totalInterestLabel || 'စုစုပေါင်းအတိုး';
+        const tier2Label = currentLang === 'my' ? '2% အတိုး' : '2%';
+        const tier5Label = currentLang === 'my' ? '5% အတိုး' : '5%';
 
         return `
           <div class="bg-cardBg border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-5 space-y-3 shadow-sm flex flex-col justify-between min-w-0">
@@ -3950,11 +3952,11 @@
                 </div>
                 <div class="bg-rose-950/70 border border-rose-500/30 rounded-xl p-2.5 space-y-1">
                   <div class="flex items-center justify-between gap-1 text-[10px] text-emerald-300">
-                    <span>2%</span>
+                    <span>${tier2Label}</span>
                     <span class="font-bold">${formatNumber(calc.interest2)} ${curr}</span>
                   </div>
                   <div class="flex items-center justify-between gap-1 text-[10px] text-amber-300">
-                    <span>5%</span>
+                    <span>${tier5Label}</span>
                     <span class="font-bold">${formatNumber(calc.interest5)} ${curr}</span>
                   </div>
                   <div class="border-t border-rose-500/30 pt-1">

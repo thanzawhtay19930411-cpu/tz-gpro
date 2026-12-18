@@ -354,8 +354,12 @@
     }
 
     .toast-center {
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, -50%);
+      max-width: min(90vw, 24rem);
+      text-align: center;
+      pointer-events: none;
     }
 
     @media (min-width: 640px) {
@@ -424,6 +428,18 @@
       border: 3.5px solid #1e293b;
       border-radius: 1.25rem;
       font-family: var(--app-font);
+    }
+
+    /* Fallback monogram badge when image logo is missing or fails to load */
+    .logo-fallback-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 55%, #4f46e5 100%);
+      color: #020617;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      user-select: none;
     }
 
     @keyframes liveDotPulse {
@@ -511,7 +527,7 @@
 <body class="bg-darkBg text-slate-100">
 
   <!-- Toast Notification -->
-  <div id="toast" style="display:none;" class="fixed top-5 toast-center z-50 bg-emerald-950 border border-emerald-500/50 text-emerald-300 px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold">
+  <div id="toast" style="display:none;" class="fixed toast-center z-[70] bg-emerald-950 border border-emerald-500/60 text-emerald-300 px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold leading-relaxed">
     <span id="toastMsg">အောင်မြင်ပါသည်</span>
   </div>
 
@@ -552,7 +568,8 @@
         </div>
 
         <div class="relative w-20 h-20 mx-auto">
-          <img id="loginAppIconImg" src="./logo.png" alt="TZ App Icon" onerror="this.removeAttribute('src'); this.style.display='none';" class="relative w-20 h-20 rounded-2xl border border-amber-500/50 shadow-lg object-cover bg-darkBg" />
+          <img id="loginAppIconImg" src="./logo.png" alt="TZ App Icon" class="relative w-20 h-20 rounded-2xl border border-amber-500/50 shadow-lg object-cover bg-darkBg" />
+          <div id="loginAppIconFallback" class="logo-fallback-badge w-20 h-20 rounded-2xl border border-amber-500/50 shadow-lg text-2xl">TZ</div>
         </div>
 
         <div class="space-y-1">
@@ -615,7 +632,10 @@
   <header id="mainHeader" style="display:none;" class="bg-cardBg border-b border-slate-800 sticky top-0 z-30 px-3 sm:px-6 py-3 shadow-md w-full">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-4 w-full">
       <div class="flex items-center space-x-3 min-w-0 flex-1">
-        <img id="headerAppIconImg" src="./logo.png" alt="TZ Icon" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-xl border border-amber-500/40 object-cover bg-darkBg" />
+        <div class="relative w-9 h-9 sm:w-11 sm:h-11 shrink-0">
+          <img id="headerAppIconImg" src="./logo.png" alt="TZ Icon" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl border border-amber-500/40 object-cover bg-darkBg" />
+          <div id="headerAppIconFallback" class="logo-fallback-badge w-9 h-9 sm:w-11 sm:h-11 rounded-xl border border-amber-500/40 text-sm">TZ</div>
+        </div>
         <div class="min-w-0 flex-1">
           <h1 id="appHeaderTitle" class="text-sm sm:text-base lg:text-lg font-bold text-slate-100 truncate">မိသားစု စီးပွားရေး စာရင်း</h1>
           <p id="t_headerSubtitle" class="text-[10px] sm:text-xs text-slate-400 truncate">အဖွဲ့လိုက် စုကြေး &amp; ချေးငွေ စနစ်</p>
@@ -1112,7 +1132,10 @@
         </div>
 
         <div class="flex items-center gap-3 bg-darkBg border border-slate-800 rounded-2xl p-2.5">
-          <img id="settingsLogoPreviewImg" src="./logo.png" alt="Logo Preview" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-12 h-12 rounded-xl border border-amber-500/40 object-cover bg-slate-900 shrink-0" />
+          <div class="relative w-12 h-12 shrink-0">
+            <img id="settingsLogoPreviewImg" src="./logo.png" alt="Logo Preview" class="w-12 h-12 rounded-xl border border-amber-500/40 object-cover bg-slate-900" />
+            <div id="settingsLogoPreviewFallback" class="logo-fallback-badge w-12 h-12 rounded-xl border border-amber-500/40 text-base">TZ</div>
+          </div>
           <div class="min-w-0 flex-1 space-y-1.5">
             <select id="logoModeSelect" onchange="onLogoModeChange(this.value)" class="w-full px-2.5 py-2 text-xs font-bold bg-slate-900 border border-slate-700 text-amber-300 rounded-xl cursor-pointer">
               <option id="t_logoOptPreset" value="preset_png">TZ Root PNG (./logo.png)</option>
@@ -1214,7 +1237,7 @@
   <div style="position: fixed; left: -9999px; top: 0; width: 650px; pointer-events: none;">
     <div id="pdfBorrowersTemplate" class="bg-white text-slate-900 p-7 pdf-bold-frame space-y-4" style="width: 650px;">
       <div class="text-center border-b-2 border-slate-700 pb-3 space-y-1">
-        <img id="pdfBlLogoImg" src="./logo.png" alt="Receipt Logo" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
+        <img id="pdfBlLogoImg" src="./logo.png" alt="Receipt Logo" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
         <h2 id="pdfBlTeamName" class="text-2xl font-bold text-indigo-950">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfBlSubtitle" class="text-base font-bold text-rose-700">💳 ချေးငွေရယူထားသူများ စာရင်းချုပ်</p>
         <p id="pdfBlDate" class="text-xs font-bold text-slate-500">Date: 01/12/2026</p>
@@ -1263,7 +1286,7 @@
 
     <div id="pdfDashboardTemplate" class="bg-white text-slate-900 p-8 pdf-bold-frame space-y-6" style="width: 600px;">
       <div class="text-center border-b-2 border-slate-700 pb-4 space-y-1">
-        <img id="pdfDashLogoImg" src="./logo.png" alt="Receipt Logo" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
+        <img id="pdfDashLogoImg" src="./logo.png" alt="Receipt Logo" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
         <h2 id="pdfDashTeamName" class="text-2xl font-bold text-indigo-950">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfDashSubtitle" class="text-sm font-bold text-slate-500">အဖွဲ့လိုက် စုကြေး &amp; ချေးငွေ အကျဉ်းချုပ်</p>
         <p id="pdfDashDate" class="text-xs font-bold text-slate-500 pt-1">Date: 26/11/2026</p>
@@ -1287,7 +1310,7 @@
 
     <div id="pdfStatementTemplate" class="bg-white text-slate-900 p-7 pdf-bold-frame space-y-4" style="width: 600px;">
       <div class="text-center border-b-2 border-slate-700 pb-3.5">
-        <img id="pdfStmtLogoImg" src="./logo.png" alt="Receipt Logo" onerror="this.removeAttribute('src'); this.style.display='none';" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
+        <img id="pdfStmtLogoImg" src="./logo.png" alt="Receipt Logo" class="w-12 h-12 mx-auto rounded-xl border border-slate-700 object-cover bg-white mb-1" />
         <h2 id="pdfStmtTeamName" class="text-2xl font-bold text-indigo-950">မိသားစု စီးပွားရေး စာရင်း</h2>
         <p id="pdfStmtSubTitle" class="text-sm text-slate-500">အဖွဲ့ဝင် လစဉ် ငွေစာရင်း အခိုင်အမာ (Monthly Statement)</p>
         <p id="pdfStmtDate" class="text-xs text-slate-500 mt-1">Date: 27-10-2026</p>
@@ -1490,7 +1513,9 @@
   </script>
 
   <script>
-    const ROOT_LOGO_PNG = './logo.png';
+    const ROOT_LOGO_PNG = 'https://raw.githubusercontent.com/thanzawhtay19930411-cpu/tz-gpro/main/logo.png';
+    const FALLBACK_LOCAL_LOGO_PNG = './logo.png';
+    const MAX_LOGO_UPLOAD_BYTES = 2 * 1024 * 1024; // 2MB limit for localStorage & Firestore safety
 
     var logoConfig = JSON.parse(localStorage.getItem('app_logo_config') || JSON.stringify({
       mode: 'preset_png',
@@ -1509,21 +1534,53 @@
       return ROOT_LOGO_PNG;
     }
 
-    function applyDirectPng(imgEl) {
+    function isSafeLogoUrl(urlStr) {
+      const trimmed = String(urlStr || '').trim();
+      if (!trimmed) return false;
+      if (trimmed.startsWith('./') || trimmed.startsWith('/') || trimmed.startsWith('data:image/')) return true;
+      try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function toggleLogoFallback(imgEl, fallbackId, showFallback) {
+      const fb = fallbackId ? document.getElementById(fallbackId) : null;
+      if (imgEl) imgEl.style.display = showFallback ? 'none' : '';
+      if (fb) fb.style.display = showFallback ? 'flex' : 'none';
+    }
+
+    function applyDirectPng(imgEl, fallbackId) {
       if (!imgEl) return;
-      const targetSrc = getActiveLogoSrc() || ROOT_LOGO_PNG;
+      const candidate = getActiveLogoSrc() || ROOT_LOGO_PNG;
+      const targetSrc = isSafeLogoUrl(candidate) ? candidate : ROOT_LOGO_PNG;
+      toggleLogoFallback(imgEl, fallbackId, false);
       imgEl.onerror = function() {
-        imgEl.removeAttribute('src');
-        imgEl.style.display = 'none';
+        if (imgEl.dataset.logoRetried !== '1' && targetSrc === ROOT_LOGO_PNG) {
+          imgEl.dataset.logoRetried = '1';
+          imgEl.src = FALLBACK_LOCAL_LOGO_PNG;
+          return;
+        }
+        toggleLogoFallback(imgEl, fallbackId, true);
       };
-      imgEl.style.display = '';
+      imgEl.onload = function() {
+        imgEl.dataset.logoRetried = '';
+        toggleLogoFallback(imgEl, fallbackId, false);
+      };
+      imgEl.dataset.logoRetried = '';
       imgEl.src = targetSrc;
+      if (imgEl.complete && imgEl.naturalWidth === 0) {
+        imgEl.onerror();
+      }
     }
 
     function prepareReceiptLogoForRender(imgEl) {
       return new Promise((resolve) => {
         if (!imgEl) return resolve();
-        const targetSrc = getActiveLogoSrc() || ROOT_LOGO_PNG;
+        const candidate = getActiveLogoSrc() || ROOT_LOGO_PNG;
+        const targetSrc = isSafeLogoUrl(candidate) ? candidate : ROOT_LOGO_PNG;
         let settled = false;
         const finish = () => {
           if (settled) return;
@@ -1538,7 +1595,6 @@
         };
         imgEl.onerror = () => {
           clearTimeout(timer);
-          imgEl.removeAttribute('src');
           imgEl.style.display = 'none';
           finish();
         };
@@ -1550,6 +1606,9 @@
         }
       });
     }
+
+    var activeManifestBlobUrl = null;
+    var activeServiceWorkerUrl = null;
 
     function setupStandalonePWA(activeSrc) {
       try {
@@ -1571,20 +1630,23 @@
             { src: iconHref, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
           ]
         };
+        if (activeManifestBlobUrl) {
+          URL.revokeObjectURL(activeManifestBlobUrl);
+        }
         const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
+        activeManifestBlobUrl = URL.createObjectURL(manifestBlob);
         const manifestLink = document.getElementById('dynamicManifest');
-        if (manifestLink) manifestLink.href = manifestUrl;
+        if (manifestLink) manifestLink.href = activeManifestBlobUrl;
 
-        if ('serviceWorker' in navigator && window.isSecureContext) {
+        if ('serviceWorker' in navigator && window.isSecureContext && !activeServiceWorkerUrl) {
           const swCode = `
             self.addEventListener('install', (e) => { self.skipWaiting(); });
             self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
             self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request)); });
           `;
           const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
+          activeServiceWorkerUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(activeServiceWorkerUrl).catch(() => {});
         }
       } catch (err) {
         // Ignore PWA registration errors in restricted frames
@@ -1617,19 +1679,20 @@
     function generateAppIcon() {
       try {
         const activeSrc = getActiveLogoSrc() || ROOT_LOGO_PNG;
+        const safeHref = isSafeLogoUrl(activeSrc) ? activeSrc : ROOT_LOGO_PNG;
         const appleIcon = document.getElementById('dynamicAppleIcon');
         const favicon = document.getElementById('dynamicFavicon');
-        if (appleIcon) appleIcon.href = activeSrc;
-        if (favicon) favicon.href = activeSrc;
+        if (appleIcon) appleIcon.href = safeHref;
+        if (favicon) favicon.href = safeHref;
 
-        applyDirectPng(document.getElementById('loginAppIconImg'));
-        applyDirectPng(document.getElementById('headerAppIconImg'));
-        applyDirectPng(document.getElementById('settingsLogoPreviewImg'));
-        applyDirectPng(document.getElementById('pdfBlLogoImg'));
-        applyDirectPng(document.getElementById('pdfDashLogoImg'));
-        applyDirectPng(document.getElementById('pdfStmtLogoImg'));
+        applyDirectPng(document.getElementById('loginAppIconImg'), 'loginAppIconFallback');
+        applyDirectPng(document.getElementById('headerAppIconImg'), 'headerAppIconFallback');
+        applyDirectPng(document.getElementById('settingsLogoPreviewImg'), 'settingsLogoPreviewFallback');
+        applyDirectPng(document.getElementById('pdfBlLogoImg'), null);
+        applyDirectPng(document.getElementById('pdfDashLogoImg'), null);
+        applyDirectPng(document.getElementById('pdfStmtLogoImg'), null);
 
-        setupStandalonePWA(activeSrc);
+        setupStandalonePWA(safeHref);
         syncLogoSwitcherUI();
       } catch (e) {
         // Safe fallback
@@ -1652,13 +1715,24 @@
     function handleLogoFileUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
+      const t = translations[currentLang] || translations.my;
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('⚠️ ပုံဖိုင် (Image) သာ ရွေးချယ်ပါ');
+        event.target.value = '';
+        return;
+      }
+      if (file.size > MAX_LOGO_UPLOAD_BYTES) {
+        showToast('⚠️ Logo ပုံဖိုင်အရွယ်အစား 2MB ထက် မကျော်ရပါ');
+        event.target.value = '';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = function(e) {
         logoConfig.mode = 'upload';
         logoConfig.uploadDataUrl = e.target.result || '';
         localStorage.setItem('app_logo_config', JSON.stringify(logoConfig));
+        syncAfterLocalWrite();
         generateAppIcon();
-        const t = translations[currentLang] || translations.my;
         showToast(t.logoUploadToast || '✅ Logo ပုံဖိုင် ပြောင်းလဲပြီးပါပြီ');
       };
       reader.readAsDataURL(file);
@@ -1672,20 +1746,10 @@
         uploadDataUrl: ''
       };
       localStorage.setItem('app_logo_config', JSON.stringify(logoConfig));
+      syncAfterLocalWrite();
       generateAppIcon();
       const t = translations[currentLang] || translations.my;
       showToast(t.logoResetToast || '✅ မူလ TZ PNG Logo ပြန်ထားပြီးပါပြီ');
-    }
-
-    function resetDefaultLogo() {
-      logoConfig = {
-        mode: 'preset_png',
-        url: '',
-        uploadDataUrl: ''
-      };
-      localStorage.setItem('app_logo_config', JSON.stringify(logoConfig));
-      generateAppIcon();
-      showToast('✅ မူလ TZ PNG Logo ပြန်ထားပြီးပါပြီ');
     }
 
     window.generateAppIcon = generateAppIcon;
@@ -2114,10 +2178,12 @@
         lrPrevTotalIntLbl: 'တွက်ချက်ရရှိ ပေးရန်အတိုး',
         lrSubmitBtn: 'မဲပေးရန် တင်မည်',
         excessLoanCardLbl: 'စုကြေးနှင့်အတိုးရရှိမှုထက် ကျော်လွန်ချေးငွေပမာဏ',
+        prevLoanCardLbl: 'အရင်လချေးယူပြီးငွေ',
         extraReqInlineLbl: 'ထပ်တိုးတောင်းခံငွေ',
-        voteSelectVoter: 'မဲပေးသူ အမည်ရွေးပါ',
-        votePinLabel: 'မဲပေးသူ ကိုယ်ပိုင် PIN Number (ဂဏန်းသက်သက်)',
-        votePinPlaceholder: 'PIN ဂဏန်း ရိုက်ထည့်ပါ',
+        excessTotalCardLbl: 'ကျော်လွန်ချေးငွေ စုစုပေါင်း',
+        voteSelectVoter: 'မဲပေးသူအမည်',
+        votePinLabel: 'PIN',
+        votePinPlaceholder: 'PIN',
         pinRequiredToast: '⚠️ ကိုယ်ပိုင် PIN Number (ဂဏန်း) ရိုက်ထည့်ပါ',
         pinNotSetToast: '⚠️ ဤအဖွဲ့ဝင်အတွက် PIN Number မသတ်မှတ်ရသေးပါ (Admin ကို ဆက်သွယ်ပါ)',
         pinWrongToast: '❌ PIN Number မှားယွင်းနေပါသည်',
@@ -2135,10 +2201,13 @@
         noLoanProposals: 'လက်ရှိတွင် မဲပေးရန် ချေးငွေတောင်းခံလွှာ မရှိသေးပါ',
         voteYesLabel: 'သဘောတူသည်',
         voteNoLabel: 'သဘောမတူပါ',
+        netReceivableLabel: 'ရရန်ငွေစုစုပေါင်း',
+        netPayableLabel: 'ငွေသွင်းရန်ကျန်ရှိငွေစုစုပေါင်း',
+        totalInterestLabel: 'စုစုပေါင်းအတိုး',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
-          return `<span class="text-emerald-400">သဘောတူ ${yesPct}% (${yes} ဦး)</span> <span class="text-slate-500">•</span> <span class="text-rose-400">ကန့်ကွက် ${noPct}% (${no} ဦး)</span> <span class="text-slate-300">စုစုပေါင်း ${totalCast}/${totalMembers} ဦး</span>`;
+          return `<span class="text-emerald-400">သဘောတူ ${yesPct}% (${yes})</span> <span class="text-slate-500">•</span> <span class="text-rose-400">ကန့်ကွက် ${noPct}% (${no})</span> <span class="text-slate-300">စုစုပေါင်း ${totalCast}/${totalMembers} ဦး</span>`;
         }
       },
       en: {
@@ -2287,10 +2356,12 @@
         lrPrevTotalIntLbl: 'Calculated Interest',
         lrSubmitBtn: 'Submit Proposal',
         excessLoanCardLbl: 'Excess over savings & share',
+        prevLoanCardLbl: 'Previous Loan',
         extraReqInlineLbl: 'Extra requested',
-        voteSelectVoter: 'Select voter',
-        votePinLabel: 'Voter PIN (digits)',
-        votePinPlaceholder: 'Enter PIN',
+        excessTotalCardLbl: 'Total Excess Loan',
+        voteSelectVoter: 'Voter Name',
+        votePinLabel: 'PIN',
+        votePinPlaceholder: 'PIN',
         pinRequiredToast: '⚠️ Enter numeric PIN',
         pinNotSetToast: '⚠️ PIN not set for this member',
         pinWrongToast: '❌ Incorrect PIN',
@@ -2308,6 +2379,9 @@
         noLoanProposals: 'No pending loan proposals',
         voteYesLabel: 'Approved',
         voteNoLabel: 'Rejected',
+        netReceivableLabel: 'Net Receivable',
+        netPayableLabel: 'Net Payable',
+        totalInterestLabel: 'Total Interest',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
@@ -2315,7 +2389,7 @@
         }
       },
       ms: {
-        currency: 'MMK',
+        currency: 'RM',
         adminOnlyToast: '🔒 Hanya Admin boleh melakukan tindakan ini',
         loginTitle: 'Log Masuk',
         loginSubtitle: 'Masukkan Nama Pengguna dan Kata Laluan',
@@ -2460,10 +2534,12 @@
         lrPrevTotalIntLbl: 'Faedah Dikira',
         lrSubmitBtn: 'Hantar Cadangan',
         excessLoanCardLbl: 'Lebihan melebihi simpanan',
+        prevLoanCardLbl: 'Pinjaman Lalu',
         extraReqInlineLbl: 'Tambahan diminta',
-        voteSelectVoter: 'Pilih pengundi',
-        votePinLabel: 'PIN Pengundi',
-        votePinPlaceholder: 'Masukkan PIN',
+        excessTotalCardLbl: 'Jumlah Lebihan',
+        voteSelectVoter: 'Nama Pengundi',
+        votePinLabel: 'PIN',
+        votePinPlaceholder: 'PIN',
         pinRequiredToast: '⚠️ Masukkan PIN nombor',
         pinNotSetToast: '⚠️ PIN belum ditetapkan',
         pinWrongToast: '❌ PIN salah',
@@ -2481,6 +2557,9 @@
         noLoanProposals: 'Tiada cadangan menunggu',
         voteYesLabel: 'Setuju',
         voteNoLabel: 'Tolak',
+        netReceivableLabel: 'Jumlah Diterima',
+        netPayableLabel: 'Baki Perlu Bayar',
+        totalInterestLabel: 'Jumlah Faedah',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
@@ -2488,7 +2567,7 @@
         }
       },
       ne: {
-        currency: 'MMK',
+        currency: 'NPR',
         adminOnlyToast: '🔒 यो कार्य एडमिनले मात्र गर्न सक्नुहुन्छ',
         loginTitle: 'लगइन गर्नुहोस्',
         loginSubtitle: 'प्रयोगकर्ता नाम र पासवर्ड प्रविष्ट गर्नुहोस्',
@@ -2633,10 +2712,12 @@
         lrPrevTotalIntLbl: 'गणना गरिएको ब्याज',
         lrSubmitBtn: 'प्रस्ताव पठाउनुहोस्',
         excessLoanCardLbl: 'बचत भन्दा बढी ऋण',
+        prevLoanCardLbl: 'अघिल्लो ऋण',
         extraReqInlineLbl: 'थप माग',
-        voteSelectVoter: 'मतदाता छान्नुहोस्',
-        votePinLabel: 'मतदाता PIN',
-        votePinPlaceholder: 'PIN राख्नुहोस्',
+        excessTotalCardLbl: 'कुल अतिरिक्त ऋण',
+        voteSelectVoter: 'मतदाताको नाम',
+        votePinLabel: 'PIN',
+        votePinPlaceholder: 'PIN',
         pinRequiredToast: '⚠️ PIN अंक राख्नुहोस्',
         pinNotSetToast: '⚠️ PIN सेट गरिएको छैन',
         pinWrongToast: '❌ गलत PIN',
@@ -2654,6 +2735,9 @@
         noLoanProposals: 'कुनै प्रस्ताव बाँकी छैन',
         voteYesLabel: 'स्वीकृत',
         voteNoLabel: 'अस्वीकृत',
+        netReceivableLabel: 'कुल पाउनुपर्ने',
+        netPayableLabel: 'कुल तिर्नुपर्ने',
+        totalInterestLabel: 'कुल ब्याज',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
@@ -2661,7 +2745,7 @@
         }
       },
       bn: {
-        currency: 'MMK',
+        currency: '৳',
         adminOnlyToast: '🔒 শুধুমাত্র অ্যাডমিন এই কাজটি করতে পারবেন',
         loginTitle: 'লগইন করুন',
         loginSubtitle: 'ইউজারনেম এবং পাসওয়ার্ড দিন',
@@ -2806,10 +2890,12 @@
         lrPrevTotalIntLbl: 'হিসাবকৃত সুদ',
         lrSubmitBtn: 'প্রস্তাব জমা দিন',
         excessLoanCardLbl: 'সঞ্চয়ের অতিরিক্ত ঋণ',
+        prevLoanCardLbl: 'আগের ঋণ',
         extraReqInlineLbl: 'অতিরিক্ত অনুরোধ',
-        voteSelectVoter: 'ভোটার নির্বাচন করুন',
-        votePinLabel: 'ভোটার PIN',
-        votePinPlaceholder: 'PIN লিখুন',
+        excessTotalCardLbl: 'মোট অতিরিক্ত ঋণ',
+        voteSelectVoter: 'ভোটারের নাম',
+        votePinLabel: 'PIN',
+        votePinPlaceholder: 'PIN',
         pinRequiredToast: '⚠️ সংখ্যার PIN লিখুন',
         pinNotSetToast: '⚠️ PIN সেট করা নেই',
         pinWrongToast: '❌ ভুল PIN',
@@ -2827,6 +2913,9 @@
         noLoanProposals: 'কোনো প্রস্তাব নেই',
         voteYesLabel: 'সম্মত',
         voteNoLabel: 'অসম্মত',
+        netReceivableLabel: 'মোট প্রাপ্য',
+        netPayableLabel: 'মোট বকেয়া',
+        totalInterestLabel: 'মোট সুদ',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
@@ -2834,7 +2923,7 @@
         }
       },
       th: {
-        currency: 'MMK',
+        currency: '฿',
         adminOnlyToast: '🔒 เฉพาะแอดมินเท่านั้นที่ทำรายการนี้ได้',
         loginTitle: 'เข้าสู่ระบบ',
         loginSubtitle: 'กรอกชื่อผู้ใช้และรหัสผ่าน',
@@ -2979,10 +3068,12 @@
         lrPrevTotalIntLbl: 'ดอกเบี้ยที่คำนวณได้',
         lrSubmitBtn: 'ส่งคำขอโหวต',
         excessLoanCardLbl: 'ส่วนเกินจากเงินออม',
+        prevLoanCardLbl: 'ยอดกู้เดิม',
         extraReqInlineLbl: 'ขอเพิ่ม',
-        voteSelectVoter: 'เลือกผู้โหวต',
-        votePinLabel: 'PIN ผู้โหวต',
-        votePinPlaceholder: 'กรอก PIN',
+        excessTotalCardLbl: 'ยอดเกินรวม',
+        voteSelectVoter: 'ชื่อผู้โหวต',
+        votePinLabel: 'PIN',
+        votePinPlaceholder: 'PIN',
         pinRequiredToast: '⚠️ กรอก PIN ตัวเลข',
         pinNotSetToast: '⚠️ ยังไม่ได้ตั้ง PIN',
         pinWrongToast: '❌ PIN ไม่ถูกต้อง',
@@ -3000,6 +3091,9 @@
         noLoanProposals: 'ไม่มีรายการรอโหวต',
         voteYesLabel: 'เห็นด้วย',
         voteNoLabel: 'ไม่เห็นด้วย',
+        netReceivableLabel: 'ยอดคงเหลือรับ',
+        netPayableLabel: 'ยอดคงเหลือจ่าย',
+        totalInterestLabel: 'ดอกเบี้ยรวม',
         voteQuorumNote: (yes, no, totalCast, totalMembers) => {
           const yesPct = totalCast > 0 ? Math.round((yes / totalCast) * 100) : 0;
           const noPct = totalCast > 0 ? (100 - yesPct) : 0;
@@ -3158,7 +3252,6 @@
       setTextById('t_mvPinCancelBtn', t.cancelBtn);
       setTextById('t_mvPinSubmitBtn', t.mvPinSubmitBtn);
 
-      // Sync PDF template texts so every exported PDF matches selected language
       setTextById('pdfBlTeamName', savedTeamName);
       setTextById('pdfBlSubtitle', t.borrowersTitle);
       setTextById('pdfBlCountLbl', t.blCountLabel);
@@ -3200,6 +3293,7 @@
         el.innerText = t.currency;
       });
 
+      syncLogoSwitcherUI();
       renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
       renderMonthlyHistory();
       renderActivityLogs();
@@ -3314,7 +3408,7 @@
 
     function exportBackupJSON() {
       const backupData = {
-        version: '1.5',
+        version: '1.6',
         exportedAt: new Date().toISOString(),
         teamName: savedTeamName,
         currency: getCurrency(),
@@ -3397,13 +3491,16 @@
       reader.readAsText(file);
     }
 
+    var toastTimerId = null;
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toastMsg');
       if (toast && toastMsg) {
         toastMsg.innerText = msg;
         toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        if (toastTimerId) clearTimeout(toastTimerId);
+        toastTimerId = setTimeout(() => { toast.style.display = 'none'; }, 2500);
       }
     }
 
@@ -3644,69 +3741,326 @@
       const yesPct = voterEntries.length > 0 ? Math.round((yesCount / voterEntries.length) * 100) : 0;
       const noPct = voterEntries.length > 0 ? (100 - yesPct) : 0;
 
+      const targetMember = members.find(m => m.id === activeProp.memberId);
+      const extraAmt = parseFloat(activeProp.extraAmount) || 0;
+      const prevLoan = targetMember
+        ? (parseFloat(targetMember.loan) || 0)
+        : Math.max(0, (parseFloat(activeProp.newTotalLoan) || 0) - extraAmt);
+      const nextLoan = prevLoan + extraAmt;
+      const liveCalc = targetMember
+        ? calculateSplitInterestDetails(targetMember.savings || 0, targetMember.interestShare || 0, nextLoan)
+        : null;
+      const totalExcessLoan = liveCalc ? liveCalc.excess5Amount : (parseFloat(activeProp.excess5Amount) || 0);
+
+      const selectorHtml = pendingList.length > 1
+        ? `
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            ${pendingList.map((p, i) => `
+              <button type="button" onclick="selectVotingProposal('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 cursor-pointer ${
+                p.id === activeProp.id
+                  ? 'bg-indigo-600 text-white border border-indigo-400'
+                  : 'bg-slate-900 text-slate-300 border border-slate-700'
+              }">#${i + 1} ${p.memberName}</button>
+            `).join('')}
+          </div>
+        `
+        : '';
+
       const badgesHtml = voterEntries.length > 0
         ? voterEntries.map(([name, v]) => {
             const isYes = v && v.choice === 'yes';
-            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold ${
+            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
               isYes
-                ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40'
-                : 'bg-rose-950 text-rose-300 border border-rose-500/40'
+                ? 'bg-emerald-950 border-emerald-500/50 text-emerald-300'
+                : 'bg-rose-950 border-rose-500/50 text-rose-300'
             }">${isYes ? '👍' : '👎'} ${name}</span>`;
           }).join('')
         : `<span class="text-[11px] text-slate-500">-</span>`;
 
-      const adminActionHtml = (isAdminAuthenticated && !isReadOnlyMode)
+      const voterOptions = members.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+      const adminActionsHtml = (isAdminAuthenticated && !isReadOnlyMode)
         ? `
-          <div class="flex gap-2 pt-2 border-t border-slate-800">
-            <button type="button" onclick="approveLoanProposal('${activeProp.id}')" class="w-1/2 py-2 px-3 bg-emerald-600 text-white text-xs font-bold rounded-xl shadow-sm cursor-pointer">${t.approveLoanBtn}</button>
-            <button type="button" onclick="rejectLoanProposal('${activeProp.id}')" class="w-1/2 py-2 px-3 bg-rose-950 border border-rose-500/50 text-rose-300 text-xs font-bold rounded-xl cursor-pointer">${t.rejectProposalBtn}</button>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+            <button type="button" onclick="approveLoanProposal('${activeProp.id}')" class="py-2 px-3 bg-emerald-600 text-white text-xs font-bold rounded-xl cursor-pointer">${t.approveLoanBtn}</button>
+            <button type="button" onclick="rejectLoanProposal('${activeProp.id}')" class="py-2 px-3 bg-rose-600 text-white text-xs font-bold rounded-xl cursor-pointer">${t.rejectProposalBtn}</button>
           </div>
         `
         : '';
 
       container.innerHTML = `
+        ${selectorHtml}
         <div class="bg-darkBg border border-slate-800 rounded-2xl p-3.5 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-sm font-black text-amber-300">👤 ${activeProp.memberName}</div>
-              <div class="text-[11px] text-slate-400">${activeProp.createdAt}</div>
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <span class="text-sm font-black text-white break-words">👤 ${activeProp.memberName}</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-0.5 min-w-0">
+              <span class="block text-[10px] text-slate-400 leading-snug break-words">${t.prevLoanCardLbl}</span>
+              <span class="block font-bold text-slate-100 leading-snug break-words">${formatNumber(prevLoan)} ${curr}</span>
             </div>
-            <div class="text-right">
-              <div class="text-xs font-black text-rose-400">${formatNumber(activeProp.excess5Amount)} ${curr}</div>
-              <div class="text-[10px] text-slate-400">${t.excessLoanCardLbl}</div>
+            <div class="bg-amber-950/50 border border-amber-500/30 rounded-xl p-2 space-y-0.5 min-w-0">
+              <span class="block text-[10px] text-amber-300 leading-snug break-words">${t.extraReqInlineLbl}</span>
+              <span class="block font-bold text-amber-300 leading-snug break-words">+${formatNumber(extraAmt)} ${curr}</span>
+            </div>
+            <div class="bg-rose-950/50 border border-rose-500/30 rounded-xl p-2 space-y-0.5 min-w-0">
+              <span class="block text-[10px] text-rose-300 leading-snug break-words">${t.excessTotalCardLbl}</span>
+              <span class="block font-black text-rose-400 leading-snug break-words">${formatNumber(totalExcessLoan)} ${curr}</span>
             </div>
           </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-            <span class="text-slate-300 font-bold">${t.extraReqInlineLbl} <span class="text-amber-300">+${formatNumber(activeProp.extraAmount)} ${curr}</span></span>
-            <span class="text-slate-300 font-bold">${t.lrPrevNewLoanLbl} <span class="text-indigo-300">${formatNumber(activeProp.newTotalLoan)} ${curr}</span></span>
-          </div>
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <div>${t.voteQuorumNote(yesCount, noCount, voterEntries.length, totalMembersCount)}</div>
-              <span class="text-slate-400 text-[11px]">${voterEntries.length}/${totalMembersCount}</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex">
-              <div style="width: ${yesPct}%; background-color: #10b981;" class="h-full"></div>
-              <div style="width: ${noPct}%; background-color: #f43f5e;" class="h-full"></div>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-1.5">${badgesHtml}</div>
+
           <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <select id="voterSelect_${activeProp.id}" class="w-full px-3 py-2 text-xs font-bold bg-darkBg border border-slate-700 rounded-xl">
-                <option value="">${t.voteSelectVoter}</option>
-                ${members.map(m => `<option value="${m.name}">${m.name}</option>`).join('')}
-              </select>
-              <input type="password" id="voterPin_${activeProp.id}" name="voter_pin_${activeProp.id}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" oninput="sanitizeNumericPinInput(this)" placeholder="${t.votePinPlaceholder}" class="w-full px-3 py-2 text-xs font-bold tracking-widest text-amber-400 bg-darkBg border border-slate-700 rounded-xl" />
+            <div class="space-y-1.5 text-[11px] font-bold">
+              <div class="flex items-center gap-2">
+                <span class="min-w-[5.25rem] text-emerald-300 leading-snug break-words shrink-0">${t.voteYesLabel}</span>
+                <div class="flex-1 h-2.5 rounded-full bg-darkBg overflow-hidden border border-slate-800">
+                  <div style="width: ${yesPct}%;" class="bg-emerald-500 h-full"></div>
+                </div>
+                <span class="text-right text-emerald-400 whitespace-nowrap shrink-0">${yesPct}% (${yesCount})</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="min-w-[5.25rem] text-rose-300 leading-snug break-words shrink-0">${t.voteNoLabel}</span>
+                <div class="flex-1 h-2.5 rounded-full bg-darkBg overflow-hidden border border-slate-800">
+                  <div style="width: ${noPct}%;" class="bg-rose-500 h-full"></div>
+                </div>
+                <span class="text-right text-rose-400 whitespace-nowrap shrink-0">${noPct}% (${noCount})</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">${badgesHtml}</div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="min-w-0">
+                <select id="voterSelect_${activeProp.id}" class="w-full px-2.5 py-2 text-xs font-bold bg-darkBg border border-slate-700 rounded-xl">
+                  <option value="">${t.voteSelectVoter}</option>
+                  ${voterOptions}
+                </select>
+              </div>
+              <div class="min-w-0">
+                <input type="password" id="voterPin_${activeProp.id}" inputmode="numeric" pattern="[0-9]*" oninput="sanitizeNumericPinInput(this)" placeholder="${t.votePinPlaceholder}" class="w-full px-2.5 py-2 text-xs font-bold bg-darkBg border border-slate-700 rounded-xl text-amber-400" />
+              </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" onclick="castMemberVote('${activeProp.id}', 'yes')" class="py-2 px-3 bg-emerald-600/20 border border-emerald-500/50 text-emerald-300 text-xs font-bold rounded-xl cursor-pointer">${t.voteApproveBtn}</button>
-              <button type="button" onclick="castMemberVote('${activeProp.id}', 'no')" class="py-2 px-3 bg-rose-950/80 border border-rose-500/50 text-rose-300 text-xs font-bold rounded-xl cursor-pointer">${t.voteRejectBtn}</button>
+              <button type="button" onclick="castMemberVote('${activeProp.id}', 'no')" class="py-2 px-3 bg-rose-600/20 border border-rose-500/50 text-rose-300 text-xs font-bold rounded-xl cursor-pointer">${t.voteRejectBtn}</button>
             </div>
           </div>
-          ${adminActionHtml}
+
+          ${adminActionsHtml}
         </div>
       `;
+    }
+
+    function switchView(viewName) {
+      document.getElementById('menuView').style.display = 'none';
+      document.getElementById('membersView').style.display = 'none';
+      if (viewName === 'menu') {
+        document.getElementById('menuView').style.display = 'block';
+        renderLoanProposals();
+      } else if (viewName === 'members') {
+        document.getElementById('membersView').style.display = 'block';
+        renderMembersList();
+      }
+    }
+
+    function renderMembersList(filterText = '') {
+      const container = document.getElementById('membersContainer');
+      const countTitle = document.getElementById('memberCountTitle');
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
+
+      const filtered = members.filter(m => m.name.toLowerCase().includes(filterText.toLowerCase()));
+      if (countTitle) countTitle.innerText = t.memberCount(filtered.length);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-cardBg border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-sm col-span-full">${t.memberNotFound}</div>`;
+        return;
+      }
+
+      const showAdminActions = isAdminAuthenticated && !isReadOnlyMode;
+
+      container.innerHTML = filtered.map(m => {
+        const savings = parseFloat(m.savings) || 0;
+        const interestShare = parseFloat(m.interestShare) || 0;
+        const totalSavingsEquity = savings + interestShare;
+        const loan = parseFloat(m.loan) || 0;
+        const calc = calculateSplitInterestDetails(savings, interestShare, loan);
+        const interest = calc.totalInterest;
+        const totalPayable = loan + interest;
+        const netBalance = totalSavingsEquity - totalPayable;
+        const isPositiveNet = netBalance >= 0;
+        const netBadgeLabel = isPositiveNet
+          ? (t.netReceivableLabel || 'ရရန်ငွေစုစုပေါင်း')
+          : (t.netPayableLabel || 'ငွေသွင်းရန်ကျန်ရှိငွေစုစုပေါင်း');
+        const netBadgeAmount = `${isPositiveNet ? '+' : '-'}${formatNumber(Math.abs(netBalance))} ${curr}`;
+        const loanBoxLabel = currentLang === 'my' ? 'ချေးငွေအရင်း' : t.shortPrincipal;
+        const totalInterestBoxLabel = t.totalInterestLabel || 'စုစုပေါင်းအတိုး';
+
+        return `
+          <div class="bg-cardBg border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-5 space-y-3 shadow-sm flex flex-col justify-between min-w-0">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                <h3 class="font-bold text-slate-100 text-sm sm:text-base break-words">👤 ${m.name}</h3>
+                <span class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1 rounded-2xl border break-words ${
+                  isPositiveNet
+                    ? 'text-emerald-300 bg-emerald-950 border-emerald-500/40'
+                    : 'text-rose-300 bg-rose-950 border-rose-500/40'
+                }">
+                  <span class="text-[10px] sm:text-[11px] font-bold opacity-90">${netBadgeLabel}</span>
+                  <span class="text-xs sm:text-sm font-black tracking-tight">${netBadgeAmount}</span>
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-emerald-950/70 border border-emerald-500/30 rounded-xl p-2.5 space-y-0.5">
+                  <span class="text-[10px] text-emerald-300 block">${t.shortSavings} (${t.shortPrincipal})</span>
+                  <span class="font-bold text-emerald-400">${formatNumber(savings)} ${curr}</span>
+                </div>
+                <div class="bg-emerald-950/70 border border-emerald-500/30 rounded-xl p-2.5 space-y-0.5">
+                  <span class="text-[10px] text-emerald-300 block">${t.sIntShareLbl}</span>
+                  <span class="font-bold text-emerald-400">${formatNumber(interestShare)} ${curr}</span>
+                </div>
+                <div class="bg-amber-950/90 border border-amber-500/30 rounded-xl p-2.5 flex flex-col items-center justify-center text-center space-y-1">
+                  <span class="text-[11px] text-amber-300 font-bold block">${loanBoxLabel}</span>
+                  <span class="text-sm sm:text-base font-black text-amber-400">${formatNumber(loan)} ${curr}</span>
+                </div>
+                <div class="bg-rose-950/70 border border-rose-500/30 rounded-xl p-2.5 space-y-1">
+                  <div class="flex items-center justify-between gap-1 text-[10px] text-emerald-300">
+                    <span>2%</span>
+                    <span class="font-bold">${formatNumber(calc.interest2)} ${curr}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-1 text-[10px] text-amber-300">
+                    <span>5%</span>
+                    <span class="font-bold">${formatNumber(calc.interest5)} ${curr}</span>
+                  </div>
+                  <div class="border-t border-rose-500/30 pt-1">
+                    <span class="text-[10px] text-rose-200 block">${totalInterestBoxLabel}</span>
+                    <span class="font-bold text-rose-400">${formatNumber(interest)} ${curr}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex ${showAdminActions ? 'grid grid-cols-3' : 'grid grid-cols-1'} gap-1.5 pt-2 border-t border-slate-800">
+              ${showAdminActions ? `<button type="button" onclick="openMemberModal('edit', '${m.id}')" class="py-2 bg-slate-800 border border-slate-700 text-slate-200 rounded-xl text-[11px] font-bold cursor-pointer">${t.editMember}</button>` : ''}
+              <button type="button" onclick="openStatementModal('${m.id}')" class="py-2 bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 rounded-xl text-[11px] font-bold cursor-pointer">${t.viewSlip}</button>
+              ${showAdminActions ? `<button type="button" onclick="deleteMember('${m.id}')" class="py-2 bg-rose-600/20 border border-rose-500/40 text-rose-300 rounded-xl text-[11px] font-bold cursor-pointer">${t.delete}</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterMembers() {
+      const val = document.getElementById('searchInput').value;
+      renderMembersList(val);
+    }
+
+    function openMemberModal(mode, id = null) {
+      if (!requireAdminPermission()) return;
+      const t = translations[currentLang] || translations.my;
+      document.getElementById('memberForm').reset();
+      if (mode === 'add') {
+        document.getElementById('editMemberId').value = '';
+        document.getElementById('t_modalTitle').innerText = t.addMemberQuick;
+        document.getElementById('mSavings').value = '0';
+        document.getElementById('mInterestShare').value = '0';
+        document.getElementById('mLoan').value = '0';
+        document.getElementById('mInterest').value = '0';
+      } else {
+        const m = members.find(item => item.id === id);
+        if (!m) return;
+        document.getElementById('editMemberId').value = m.id;
+        document.getElementById('t_modalTitle').innerText = t.modalTitle;
+        document.getElementById('mName').value = m.name;
+        document.getElementById('mSavings').value = formatNumber(m.savings || 0);
+        document.getElementById('mInterestShare').value = formatNumber(m.interestShare || 0);
+        document.getElementById('mLoan').value = formatNumber(m.loan || 0);
+        autoCalculateSplitInterest();
+      }
+      document.getElementById('memberModal').style.display = 'flex';
+    }
+
+    function closeMemberModal() {
+      document.getElementById('memberModal').style.display = 'none';
+    }
+
+    function saveMember(e) {
+      if (e) e.preventDefault();
+      if (!requireAdminPermission()) return false;
+      const t = translations[currentLang] || translations.my;
+      const id = document.getElementById('editMemberId').value;
+      const name = (document.getElementById('mName').value || '').trim();
+      const savings = parseFormattedNumber(document.getElementById('mSavings').value);
+      const interestShare = parseFormattedNumber(document.getElementById('mInterestShare').value);
+      const loan = parseFormattedNumber(document.getElementById('mLoan').value);
+      const calc = calculateSplitInterestDetails(savings, interestShare, loan);
+      const interest = calc.totalInterest;
+
+      if (!name) return false;
+
+      if (id) {
+        const idx = members.findIndex(m => m.id === id);
+        if (idx !== -1) {
+          members[idx] = { ...members[idx], name, savings, interestShare, loan, interest };
+          recordActivityLog(`အဖွဲ့ဝင် ပြင်ဆင်ခြင်း: ${name}`, `စုကြေး ${formatNumber(savings)}, ချေးငွေ ${formatNumber(loan)}`);
+        }
+      } else {
+        const newId = 'M_' + Date.now();
+        members.push({ id: newId, name, savings, interestShare, loan, interest });
+        recordActivityLog(`အဖွဲ့ဝင် အသစ်ထည့်ခြင်း: ${name}`, `စုကြေး ${formatNumber(savings)}, ချေးငွေ ${formatNumber(loan)}`);
+      }
+
+      localStorage.setItem('app_members', JSON.stringify(members));
+      syncAfterLocalWrite();
+      closeMemberModal();
+      renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
+      renderLoanProposals();
+      showToast(t.toastSaved);
+      return false;
+    }
+
+    var pendingDeleteAction = null;
+
+    function openDeleteConfirmModal(message, actionFn) {
+      const t = translations[currentLang] || translations.my;
+      document.getElementById('t_delConfirmTitle').innerText = t.delConfirmTitle;
+      document.getElementById('delConfirmMessage').innerText = message;
+      document.getElementById('t_delCancelBtn').innerText = t.delCancelBtn;
+      document.getElementById('t_delProceedBtn').innerText = t.delProceedBtn;
+      pendingDeleteAction = actionFn;
+      document.getElementById('deleteConfirmModal').style.display = 'flex';
+    }
+
+    function closeDeleteConfirmModal() {
+      pendingDeleteAction = null;
+      document.getElementById('deleteConfirmModal').style.display = 'none';
+    }
+
+    function confirmPendingDelete() {
+      const fn = pendingDeleteAction;
+      closeDeleteConfirmModal();
+      if (typeof fn === 'function') fn();
+    }
+
+    function deleteMember(id) {
+      if (!requireAdminPermission()) return;
+      const t = translations[currentLang] || translations.my;
+      const target = members.find(m => m.id === id);
+      const msg = t.delConfirmMemberMsg ? t.delConfirmMemberMsg(target ? target.name : '') : 'Delete member?';
+      openDeleteConfirmModal(msg, () => {
+        members = members.filter(m => m.id !== id);
+        if (memberPins && memberPins[id]) {
+          delete memberPins[id];
+          localStorage.setItem('app_member_pins', JSON.stringify(memberPins));
+        }
+        localStorage.setItem('app_members', JSON.stringify(members));
+        recordActivityLog(`အဖွဲ့ဝင် ဖျက်သိမ်းခြင်း: ${target ? target.name : id}`, 'စာရင်းမှ ဖယ်ရှားပြီးပါပြီ');
+        syncAfterLocalWrite();
+        renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
+        renderLoanProposals();
+        showToast(t.toastDeleted);
+      });
     }
 
     function openMonthlyModal() {
@@ -3723,428 +4077,48 @@
       document.getElementById('monthlyModal').style.display = 'none';
     }
 
-    function renderActivityLogs() {
-      const container = document.getElementById('activityLogContainer');
-      if (!container) return;
-      const t = translations[currentLang] || translations.my;
-      if (!Array.isArray(activityLogs) || activityLogs.length === 0) {
-        container.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-2">${t.noActivityLog}</p>`;
-        return;
-      }
-      container.innerHTML = activityLogs.map(log => `
-        <div class="bg-darkBg border border-slate-800 rounded-xl px-3 py-2 text-[11px] space-y-0.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold text-amber-300 truncate">${log.title || '-'}</span>
-            <span class="text-[10px] text-slate-500 shrink-0">${log.time || ''}</span>
-          </div>
-          <div class="text-slate-300 break-words">${log.detail || ''}</div>
-        </div>
-      `).join('');
-    }
-
-    function toggleActivityLogView() {
-      const wrapper = document.getElementById('activityLogWrapper');
-      const icon = document.getElementById('activityLogToggleIcon');
-      if (!wrapper) return;
-      const isHidden = wrapper.style.display === 'none';
-      wrapper.style.display = isHidden ? 'block' : 'none';
-      if (icon) icon.innerText = isHidden ? '▲' : '▼';
-      if (isHidden) renderActivityLogs();
-    }
-    function deleteMonthlyHistory(id) {
-      if (!requireAdminPermission()) return;
-      const t = translations[currentLang] || translations.my;
-      const idx = monthlyHistory.findIndex(h => h.id === id);
-      if (idx === -1) return;
-      const h = monthlyHistory[idx];
-      const label = h.monthName || h.month || h.label || '-';
-      openDeleteConfirmModal(t.delConfirmHistoryMsg(label), () => {
-        // Delete only the history log entry without deducting from members or pool
-        monthlyHistory.splice(idx, 1);
-        localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
-        recordActivityLog(`လစဉ်မှတ်တမ်း ဖျက်ခြင်း: ${label}`, `မှတ်တမ်းကိုသာ ဖျက်သိမ်းပြီး စာရင်းများ မပြောင်းလဲပါ`);
-        syncAfterLocalWrite();
-        renderMonthlyHistory();
-        renderActivityLogs();
-        showToast(t.toastDeleted);
-      });
-    }
-
-    var pendingDeleteCallback = null;
-
-    function openDeleteConfirmModal(messageText, onConfirm) {
-      pendingDeleteCallback = typeof onConfirm === 'function' ? onConfirm : null;
-      const msgEl = document.getElementById('delConfirmMessage');
-      if (msgEl) msgEl.innerText = messageText || '';
-      const modal = document.getElementById('deleteConfirmModal');
-      if (modal) modal.style.display = 'flex';
-    }
-
-    function closeDeleteConfirmModal() {
-      pendingDeleteCallback = null;
-      const modal = document.getElementById('deleteConfirmModal');
-      if (modal) modal.style.display = 'none';
-    }
-
-    function confirmPendingDelete() {
-      const cb = pendingDeleteCallback;
-      closeDeleteConfirmModal();
-      if (typeof cb === 'function') cb();
-    }
-
-    function switchView(viewName) {
-      const menuView = document.getElementById('menuView');
-      const membersView = document.getElementById('membersView');
-      if (viewName === 'members') {
-        if (menuView) menuView.style.display = 'none';
-        if (membersView) membersView.style.display = 'block';
-        renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
-      } else {
-        if (membersView) membersView.style.display = 'none';
-        if (menuView) menuView.style.display = 'block';
-      }
-    }
-
-    function filterMembers() {
-      const q = document.getElementById('searchInput') ? document.getElementById('searchInput').value : '';
-      renderMembersList(q);
-    }
-
-    function renderMembersList(queryText) {
-      const container = document.getElementById('membersContainer');
-      const titleEl = document.getElementById('memberCountTitle');
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-      const q = String(queryText || '').trim().toLowerCase();
-
-      if (titleEl && typeof t.memberCount === 'function') {
-        titleEl.innerText = t.memberCount(members.length);
-      }
-      if (!container) return;
-
-      const list = q
-        ? members.filter(m => String(m.name || '').toLowerCase().includes(q))
-        : members;
-
-      if (!Array.isArray(list) || list.length === 0) {
-        container.innerHTML = `<div class="col-span-full bg-cardBg border border-slate-800 rounded-2xl p-6 text-center text-xs sm:text-sm text-slate-400">${t.memberNotFound}</div>`;
-        return;
-      }
-
-      const canEdit = isAdminAuthenticated && !isReadOnlyMode;
-      container.innerHTML = list.map(m => {
-        const sav = parseFloat(m.savings) || 0;
-        const intShare = parseFloat(m.interestShare) || 0;
-        const savPlusShare = Number((sav + intShare).toFixed(2));
-        const loan = parseFloat(m.loan) || 0;
-        const calc = calculateSplitInterestDetails(sav, intShare, loan);
-        const loanPlusInt = Number((loan + calc.totalInterest).toFixed(2));
-
-        const adminButtonsHtml = canEdit
-          ? `
-            <button type="button" onclick="openMemberModal('edit', '${m.id}')" class="flex-1 py-2 px-2 bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold rounded-xl cursor-pointer">${t.editMember}</button>
-            <button type="button" onclick="deleteMember('${m.id}')" class="py-2 px-2.5 bg-rose-950 border border-rose-500/50 text-rose-300 text-xs font-bold rounded-xl cursor-pointer">${t.delete}</button>
-          `
-          : '';
-
-        return `
-          <div class="bg-cardBg border border-slate-800 rounded-2xl p-4 space-y-3 shadow-sm">
-            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
-              <div class="font-bold text-sm text-slate-100 truncate">👤 ${m.name}</div>
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-950 border border-rose-500/40 text-rose-300 text-[11px] font-bold shrink-0">${t.shortInterest}: ${formatNumber(calc.totalInterest)} ${curr}</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="bg-darkBg border border-slate-800 rounded-xl p-2.5">
-                <div class="text-[10px] text-slate-400">${t.labelSavings}</div>
-                <div class="font-bold text-emerald-400">${formatNumber(sav)} ${curr}</div>
-              </div>
-              <div class="bg-darkBg border border-slate-800 rounded-xl p-2.5">
-                <div class="text-[10px] text-slate-400">${t.labelInterestShare}</div>
-                <div class="font-bold text-emerald-300">${formatNumber(intShare)} ${curr}</div>
-              </div>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-              <span class="text-slate-300">${t.riSavingsEquityLbl}</span>
-              <span class="font-bold text-emerald-400">${formatNumber(savPlusShare)} ${curr}</span>
-            </div>
-            <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-              <span class="text-slate-300">${t.blGrandLabel} (${t.shortPrincipal})</span>
-              <span class="font-bold text-amber-400">${formatNumber(loanPlusInt)} ${curr}</span>
-            </div>
-            <div class="flex gap-2 pt-1">
-              <button type="button" onclick="openStatementModal('${m.id}')" class="flex-1 py-2 px-2 bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold rounded-xl cursor-pointer">${t.viewSlip}</button>
-              ${adminButtonsHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openMemberModal(mode, memberId) {
-      if (!requireAdminPermission()) return;
-      const t = translations[currentLang] || translations.my;
-      const form = document.getElementById('memberForm');
-      if (form) form.reset();
-
-      if (mode === 'edit' && memberId) {
-        const m = members.find(item => item.id === memberId);
-        if (!m) return;
-        setTextById('t_modalTitle', t.modalTitle);
-        document.getElementById('editMemberId').value = m.id;
-        document.getElementById('mName').value = m.name || '';
-        document.getElementById('mSavings').value = formatNumber(m.savings || 0);
-        document.getElementById('mInterestShare').value = formatNumber(m.interestShare || 0);
-        document.getElementById('mLoan').value = formatNumber(m.loan || 0);
-        autoCalculateSplitInterest();
-      } else {
-        setTextById('t_modalTitle', t.addMemberQuick);
-        document.getElementById('editMemberId').value = '';
-        document.getElementById('mName').value = '';
-        document.getElementById('mSavings').value = '0';
-        document.getElementById('mInterestShare').value = '0';
-        document.getElementById('mLoan').value = '0';
-        document.getElementById('mInterest').value = '0';
-      }
-      document.getElementById('memberModal').style.display = 'flex';
-    }
-
-    function closeMemberModal() {
-      document.getElementById('memberModal').style.display = 'none';
-    }
-
-    function saveMember(e) {
-      if (e) e.preventDefault();
-      if (!requireAdminPermission()) return false;
-      const t = translations[currentLang] || translations.my;
-      const editId = (document.getElementById('editMemberId').value || '').trim();
-      const name = (document.getElementById('mName').value || '').trim();
-      if (!name) return false;
-
-      const savings = parseFormattedNumber(document.getElementById('mSavings').value);
-      const interestShare = parseFormattedNumber(document.getElementById('mInterestShare').value);
-      const loan = parseFormattedNumber(document.getElementById('mLoan').value);
-      const calc = calculateSplitInterestDetails(savings, interestShare, loan);
-
-      if (editId) {
-        const idx = members.findIndex(m => m.id === editId);
-        if (idx !== -1) {
-          members[idx] = { ...members[idx], name, savings, interestShare, loan, interest: calc.totalInterest };
-          recordActivityLog(`အဖွဲ့ဝင် ပြင်ဆင်ခြင်း: ${name}`, `စုကြေး ${formatNumber(savings)}, ချေးငွေ ${formatNumber(loan)}`);
-        }
-      } else {
-        const newId = 'M_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-        members.push({ id: newId, name, savings, interestShare, loan, interest: calc.totalInterest });
-        recordActivityLog(`အဖွဲ့ဝင် အသစ်ထည့်ခြင်း: ${name}`, `စုကြေး ${formatNumber(savings)}, ချေးငွေ ${formatNumber(loan)}`);
-      }
-
-      localStorage.setItem('app_members', JSON.stringify(members));
-      syncAfterLocalWrite();
-      closeMemberModal();
-      renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
-      showToast(t.toastSaved);
-      return false;
-    }
-
-    function deleteMember(memberId) {
-      if (!requireAdminPermission()) return;
-      const t = translations[currentLang] || translations.my;
-      const idx = members.findIndex(m => m.id === memberId);
-      if (idx === -1) return;
-      const target = members[idx];
-      openDeleteConfirmModal(t.delConfirmMemberMsg(target.name), () => {
-        members.splice(idx, 1);
-        delete memberPins[target.id];
-        localStorage.setItem('app_members', JSON.stringify(members));
-        localStorage.setItem('app_member_pins', JSON.stringify(memberPins));
-        recordActivityLog(`အဖွဲ့ဝင် ဖျက်ခြင်း: ${target.name}`, `စာရင်းမှ ဖယ်ရှားပြီးပါပြီ`);
-        syncAfterLocalWrite();
-        renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
-        showToast(t.toastDeleted);
-      });
-    }
-
-    function openBorrowersListModal() {
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-      const borrowers = members
-        .filter(m => (parseFloat(m.loan) || 0) > 0)
-        .map(m => {
-          const principal = parseFloat(m.loan) || 0;
-          const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, principal);
-          const interest = calc.totalInterest;
-          const total = Number((principal + interest).toFixed(2));
-          return { name: m.name, principal, interest, total };
-        });
-
-      const sumP = borrowers.reduce((acc, b) => acc + b.principal, 0);
-      const sumI = borrowers.reduce((acc, b) => acc + b.interest, 0);
-      const sumGrand = Number((sumP + sumI).toFixed(2));
-
-      setTextById('blTotalCount', `${formatNumber(borrowers.length)} ${t.unitPerson}`);
-      setTextById('blTotalPrincipal', `${formatNumber(sumP)} ${curr}`);
-      setTextById('blTotalInterest', `${formatNumber(sumI)} ${curr}`);
-      setTextById('blGrandTotal', `${formatNumber(sumGrand)} ${curr}`);
-
-      const container = document.getElementById('blContainer');
-      if (container) {
-        if (borrowers.length === 0) {
-          container.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-4 bg-darkBg border border-slate-800 rounded-xl">${t.blNoData}</div>`;
-        } else {
-          container.innerHTML = borrowers.map(b => `
-            <div class="bg-darkBg border border-slate-800 rounded-xl p-3 space-y-1 text-xs">
-              <div class="font-bold text-slate-100">👤 ${b.name}</div>
-              <div class="flex justify-between text-slate-300"><span>${t.shortPrincipal}</span><span class="font-bold text-amber-400">${formatNumber(b.principal)} ${curr}</span></div>
-              <div class="flex justify-between text-slate-300"><span>${t.shortInterest}</span><span class="font-bold text-rose-400">${formatNumber(b.interest)} ${curr}</span></div>
-              <div class="flex justify-between border-t border-slate-800 pt-1 font-bold text-emerald-400"><span>အရင်း+အတိုး စုစုပေါင်း</span><span>${formatNumber(b.total)} ${curr}</span></div>
-            </div>
-          `).join('');
-        }
-      }
-      document.getElementById('borrowersListModal').style.display = 'flex';
-    }
-
-    function closeBorrowersListModal() {
-      document.getElementById('borrowersListModal').style.display = 'none';
-    }
-
-    function openReceivableInterestModal() {
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-      const rows = members
-        .map(m => {
-          const sav = parseFloat(m.savings) || 0;
-          const intShare = parseFloat(m.interestShare) || 0;
-          const loan = parseFloat(m.loan) || 0;
-          const calc = calculateSplitInterestDetails(sav, intShare, loan);
-          return {
-            name: m.name,
-            equity: calc.totalEquity,
-            loan,
-            interest2: calc.interest2,
-            interest5: calc.interest5,
-            interest: calc.totalInterest
-          };
-        })
-        .filter(r => r.loan > 0 || r.interest > 0);
-
-      const grandTotal = Number(rows.reduce((sum, r) => sum + r.interest, 0).toFixed(2));
-      setTextById('riGrandTotalDisplay', `${formatNumber(grandTotal)} ${curr}`);
-
-      const container = document.getElementById('riBreakdownContainer');
-      if (container) {
-        if (rows.length === 0) {
-          container.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-4 bg-darkBg border border-slate-800 rounded-xl">${t.riNoBorrowers}</div>`;
-        } else {
-          container.innerHTML = rows.map(r => `
-            <div class="bg-darkBg border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs">
-              <div class="font-bold text-slate-100 border-b border-slate-800 pb-1">👤 ${r.name}</div>
-              <div class="flex justify-between text-slate-300">
-                <span>${t.riSavingsEquityLbl}</span>
-                <span class="font-bold text-emerald-400">${formatNumber(r.equity)} ${curr}</span>
-              </div>
-              <div class="flex justify-between text-slate-300">
-                <span>${t.riLoanPrincipalLbl}</span>
-                <span class="font-bold text-amber-400">${formatNumber(r.loan)} ${curr}</span>
-              </div>
-              <div class="flex justify-between text-slate-300">
-                <span>2% ${t.shortInterest}</span>
-                <span class="font-bold text-emerald-300">${formatNumber(r.interest2)} ${curr}</span>
-              </div>
-              <div class="flex justify-between text-slate-300">
-                <span>5% ${t.shortInterest}</span>
-                <span class="font-bold text-rose-400">${formatNumber(r.interest5)} ${curr}</span>
-              </div>
-              <div class="flex justify-between border-t border-slate-800 pt-1.5 font-bold text-amber-400">
-                <span>စုစုပေါင်းအတိုး</span>
-                <span>${formatNumber(r.interest)} ${curr}</span>
-              </div>
-            </div>
-          `).join('');
-        }
-      }
-      document.getElementById('receivableInterestModal').style.display = 'flex';
-    }
-
-    function closeReceivableInterestModal() {
-      document.getElementById('receivableInterestModal').style.display = 'none';
-    }
-
-    function renderMonthlyHistory() {
-      const container = document.getElementById('monthlyHistoryContainer');
-      if (!container) return;
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-
-      if (!Array.isArray(monthlyHistory) || monthlyHistory.length === 0) {
-        container.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-2">${t.noHistory}</p>`;
-        return;
-      }
-
-      const canEdit = isAdminAuthenticated && !isReadOnlyMode;
-      container.innerHTML = monthlyHistory.map(h => {
-        const label = h.monthName || h.month || h.label || '-';
-        const sav = parseFloat(h.addSavings ?? h.savings ?? 0) || 0;
-        const intAmt = parseFloat(h.addInterest ?? h.interest ?? 0) || 0;
-        const dateStr = h.date || '';
-        const delBtn = canEdit
-          ? `<button type="button" onclick="deleteMonthlyHistory('${h.id}')" class="px-2.5 py-1 bg-rose-950 border border-rose-500/50 text-rose-300 text-[11px] font-bold rounded-lg cursor-pointer shrink-0">${t.delete}</button>`
-          : '';
-        return `
-          <div class="bg-darkBg border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-bold text-slate-100 truncate">${label} ${dateStr ? `<span class="text-[10px] text-slate-400">(${dateStr})</span>` : ''}</div>
-              <div class="text-[11px] text-emerald-400">${t.shortSavings}: +${formatNumber(sav)} ${curr} • ${t.shortInterest}: +${formatNumber(intAmt)} ${curr}</div>
-            </div>
-            ${delBtn}
-          </div>
-        `;
-      }).join('');
-    }
-
     function saveMonthlyEntry(e) {
       if (e) e.preventDefault();
       if (!requireAdminPermission()) return false;
       const t = translations[currentLang] || translations.my;
       const monthName = (document.getElementById('mMonthName').value || '').trim();
-      if (!monthName) return false;
+      const addSavings = parseFormattedNumber(document.getElementById('mAddSavings').value);
+      const addInterest = parseFormattedNumber(document.getElementById('mAddInterest').value);
 
-      if (!Array.isArray(members) || members.length === 0) {
+      if (!monthName) return false;
+      if (members.length === 0) {
         showToast(t.noMembersErr);
         return false;
       }
 
-      const addSavings = parseFormattedNumber(document.getElementById('mAddSavings').value);
-      const addInterest = parseFormattedNumber(document.getElementById('mAddInterest').value);
       const count = members.length;
-      const shareSavings = addSavings / count;
-      const shareInterest = addInterest / count;
+      const perSavings = addSavings / count;
+      const perInterest = addInterest / count;
 
       members = members.map(m => {
-        const nextSav = Number(((parseFloat(m.savings) || 0) + shareSavings).toFixed(2));
-        const nextIntShare = Number(((parseFloat(m.interestShare) || 0) + shareInterest).toFixed(2));
-        const loan = parseFloat(m.loan) || 0;
-        const calc = calculateSplitInterestDetails(nextSav, nextIntShare, loan);
-        return { ...m, savings: nextSav, interestShare: nextIntShare, interest: calc.totalInterest };
+        const nextSavings = (parseFloat(m.savings) || 0) + perSavings;
+        const nextShare = (parseFloat(m.interestShare) || 0) + perInterest;
+        const calc = calculateSplitInterestDetails(nextSavings, nextShare, m.loan || 0);
+        return { ...m, savings: nextSavings, interestShare: nextShare, interest: calc.totalInterest };
       });
 
-      manualTotalSavings = Number(((parseFloat(manualTotalSavings) || 0) + addSavings + addInterest).toFixed(2));
+      manualTotalSavings = (parseFloat(manualTotalSavings) || 0) + addSavings + addInterest;
 
-      const entry = {
-        id: 'MH_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        monthName,
-        addSavings,
-        addInterest,
+      monthlyHistory.unshift({
+        id: 'MH_' + Date.now(),
+        month: monthName,
+        savings: addSavings,
+        interest: addInterest,
+        memberCount: count,
         date: new Date().toLocaleDateString()
-      };
-      if (!Array.isArray(monthlyHistory)) monthlyHistory = [];
-      monthlyHistory.unshift(entry);
+      });
 
       localStorage.setItem('app_members', JSON.stringify(members));
       localStorage.setItem('app_manual_savings', manualTotalSavings);
       localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
-
-      recordActivityLog(`လစဉ်ခွဲဝေမှု: ${monthName}`, `စုကြေး +${formatNumber(addSavings)}, အတိုး +${formatNumber(addInterest)}`);
+      recordActivityLog(`လစဉ် ခွဲဝေမှု: ${monthName}`, `စုကြေး ${formatNumber(addSavings)}, အတိုး ${formatNumber(addInterest)} (${count} ဦး)`);
       syncAfterLocalWrite();
+
       renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
       renderMonthlyHistory();
       renderActivityLogs();
@@ -4153,12 +4127,95 @@
       return false;
     }
 
-    function openDashboardModal() {
+    function renderMonthlyHistory() {
+      const container = document.getElementById('monthlyHistoryContainer');
+      if (!container) return;
+      const t = translations[currentLang] || translations.my;
       const curr = getCurrency();
-      const totalLoanPrincipal = members.reduce((sum, m) => sum + (parseFloat(m.loan) || 0), 0);
+      const showAdminActions = isAdminAuthenticated && !isReadOnlyMode;
+
+      if (!monthlyHistory || monthlyHistory.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">${t.noHistory}</p>`;
+        return;
+      }
+
+      container.innerHTML = monthlyHistory.map(h => `
+        <div class="bg-darkBg border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-200 truncate">📅 ${h.month} <span class="text-[10px] text-slate-500">(${h.date || ''})</span></div>
+            <div class="text-[10px] text-emerald-400">${t.shortSavings}: ${formatNumber(h.savings)} ${curr} • ${t.shortInterest}: ${formatNumber(h.interest)} ${curr}</div>
+          </div>
+          ${showAdminActions ? `<button type="button" onclick="deleteMonthlyHistory('${h.id}')" class="px-2 py-1 bg-rose-600/20 border border-rose-500/40 text-rose-300 rounded-lg text-[10px] font-bold shrink-0 cursor-pointer">🗑️</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function deleteMonthlyHistory(id) {
+      if (!requireAdminPermission()) return;
+      const t = translations[currentLang] || translations.my;
+      const target = monthlyHistory.find(h => h.id === id);
+      if (!target) return;
+      const msg = t.delConfirmHistoryMsg ? t.delConfirmHistoryMsg(target.month) : 'Delete monthly history?';
+      openDeleteConfirmModal(msg, () => {
+        const count = target.memberCount || members.length || 1;
+        const perSavings = (parseFloat(target.savings) || 0) / count;
+        const perInterest = (parseFloat(target.interest) || 0) / count;
+
+        members = members.map(m => {
+          const nextSavings = Math.max(0, (parseFloat(m.savings) || 0) - perSavings);
+          const nextShare = Math.max(0, (parseFloat(m.interestShare) || 0) - perInterest);
+          const calc = calculateSplitInterestDetails(nextSavings, nextShare, m.loan || 0);
+          return { ...m, savings: nextSavings, interestShare: nextShare, interest: calc.totalInterest };
+        });
+
+        manualTotalSavings = Math.max(0, (parseFloat(manualTotalSavings) || 0) - ((parseFloat(target.savings) || 0) + (parseFloat(target.interest) || 0)));
+        monthlyHistory = monthlyHistory.filter(h => h.id !== id);
+
+        localStorage.setItem('app_members', JSON.stringify(members));
+        localStorage.setItem('app_manual_savings', manualTotalSavings);
+        localStorage.setItem('app_monthly_history', JSON.stringify(monthlyHistory));
+        recordActivityLog(`လစဉ် မှတ်တမ်း ပြန်ဖျက်ခြင်း: ${target.month}`, 'စာရင်းများ ပြန်လည်ညှိပြီးပါပြီ');
+        syncAfterLocalWrite();
+
+        renderMembersList(document.getElementById('searchInput') ? document.getElementById('searchInput').value : '');
+        renderMonthlyHistory();
+        renderActivityLogs();
+        showToast(t.toastHistoryDeleted);
+      });
+    }
+
+    function toggleActivityLogView() {
+      const wrap = document.getElementById('activityLogWrapper');
+      const icon = document.getElementById('activityLogToggleIcon');
+      if (!wrap) return;
+      const isHidden = wrap.style.display === 'none';
+      wrap.style.display = isHidden ? 'block' : 'none';
+      if (icon) icon.innerText = isHidden ? '▲' : '▼';
+    }
+
+    function renderActivityLogs() {
+      const container = document.getElementById('activityLogContainer');
+      if (!container) return;
+      const t = translations[currentLang] || translations.my;
+      if (!activityLogs || activityLogs.length === 0) {
+        container.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-2">${t.noActivityLog}</p>`;
+        return;
+      }
+      container.innerHTML = activityLogs.slice(0, 25).map(log => `
+        <div class="bg-darkBg border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px]">
+          <div class="flex justify-between gap-2">
+            <span class="font-bold text-slate-200 truncate">${log.title}</span>
+            <span class="text-[10px] text-slate-500 shrink-0">${log.time || ''}</span>
+          </div>
+          <div class="text-[10px] text-slate-400 truncate">${log.detail || ''}</div>
+        </div>
+      `).join('');
+    }
+
+    function openDashboardModal() {
+      const totalLoan = members.reduce((sum, m) => sum + (parseFloat(m.loan) || 0), 0);
       document.getElementById('dashTotalSavingsInput').value = formatNumber(manualTotalSavings);
-      document.getElementById('dashTotalLoanInput').value = `${formatNumber(totalLoanPrincipal)} ${curr}`;
-      document.querySelectorAll('.currency-label').forEach(el => { el.innerText = curr; });
+      document.getElementById('dashTotalLoanInput').value = formatNumber(totalLoan);
       calculateDashboardNet();
       document.getElementById('dashboardModal').style.display = 'flex';
     }
@@ -4169,46 +4226,167 @@
 
     function calculateDashboardNet() {
       const curr = getCurrency();
-      const totalFunds = parseFormattedNumber(document.getElementById('dashTotalSavingsInput').value);
-      const totalLoanPrincipal = members.reduce((sum, m) => sum + (parseFloat(m.loan) || 0), 0);
+      const totalSavings = parseFormattedNumber(document.getElementById('dashTotalSavingsInput').value);
+      const totalLoan = parseFormattedNumber(document.getElementById('dashTotalLoanInput').value);
       if (isAdminAuthenticated && !isReadOnlyMode) {
-        manualTotalSavings = totalFunds;
+        manualTotalSavings = totalSavings;
         localStorage.setItem('app_manual_savings', manualTotalSavings);
+        syncAfterLocalWrite();
       }
-      const net = Number((totalFunds - totalLoanPrincipal).toFixed(2));
+      const net = totalSavings - totalLoan;
+      const sign = net >= 0 ? '+' : '';
       const el = document.getElementById('dashNetBalanceDisplay');
-      el.innerText = `${net >= 0 ? '+' : ''}${formatNumber(net)} ${curr}`;
-      el.className = `font-black text-sm sm:text-base ${net >= 0 ? 'text-indigo-400' : 'text-rose-400'}`;
+      el.innerText = `${sign}${formatNumber(net)} ${curr}`;
+      el.className = net >= 0 ? 'font-black text-sm sm:text-base text-emerald-400' : 'font-black text-sm sm:text-base text-rose-400';
     }
+
+    function openReceivableInterestModal() {
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
+      const container = document.getElementById('riBreakdownContainer');
+      let grandTotal = 0;
+
+      const items = members.map(m => {
+        const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, m.loan || 0);
+        grandTotal += calc.totalInterest;
+        return { name: m.name, loan: parseFloat(m.loan) || 0, calc };
+      }).filter(item => item.loan > 0 || item.calc.totalInterest > 0);
+
+      document.getElementById('riGrandTotalDisplay').innerText = `${formatNumber(grandTotal)} ${curr}`;
+
+      if (items.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4 col-span-full">${t.riNoBorrowers}</p>`;
+      } else {
+        container.innerHTML = items.map(item => `
+          <div class="bg-darkBg border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between font-bold text-slate-100 border-b border-slate-800 pb-1">
+              <span>👤 ${item.name}</span>
+              <span class="text-amber-400">${formatNumber(item.calc.totalInterest)} ${curr}</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>${t.riSavingsEquityLbl}</span>
+              <span class="text-emerald-400">${formatNumber(item.calc.totalEquity)} ${curr}</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>${t.riLoanPrincipalLbl}</span>
+              <span class="text-slate-200">${formatNumber(item.loan)} ${curr}</span>
+            </div>
+            <div class="flex justify-between text-[10px] text-emerald-300">
+              <span>${t.tier2Fmt(formatNumber(item.calc.base2Amount), curr)}</span>
+              <span>${formatNumber(item.calc.interest2)} ${curr}</span>
+            </div>
+            <div class="flex justify-between text-[10px] text-rose-300">
+              <span>${t.tier5Fmt(formatNumber(item.calc.excess5Amount), curr)}</span>
+              <span>${formatNumber(item.calc.interest5)} ${curr}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('receivableInterestModal').style.display = 'flex';
+    }
+
+    function closeReceivableInterestModal() {
+      document.getElementById('receivableInterestModal').style.display = 'none';
+    }
+
+    function openBorrowersListModal() {
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
+      const container = document.getElementById('blContainer');
+
+      const borrowers = members.filter(m => (parseFloat(m.loan) || 0) > 0).map(m => {
+        const principal = parseFloat(m.loan) || 0;
+        const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, principal);
+        const interest = calc.totalInterest;
+        return { name: m.name, principal, interest, total: principal + interest };
+      });
+
+      const totalPrincipal = borrowers.reduce((s, b) => s + b.principal, 0);
+      const totalInterest = borrowers.reduce((s, b) => s + b.interest, 0);
+      const grandTotal = totalPrincipal + totalInterest;
+
+      document.getElementById('blTotalCount').innerText = `${formatNumber(borrowers.length)} ${t.unitPerson}`;
+      document.getElementById('blTotalPrincipal').innerText = `${formatNumber(totalPrincipal)} ${curr}`;
+      document.getElementById('blTotalInterest').innerText = `${formatNumber(totalInterest)} ${curr}`;
+      document.getElementById('blGrandTotal').innerText = `${formatNumber(grandTotal)} ${curr}`;
+
+      if (borrowers.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4 col-span-full">${t.blNoData}</p>`;
+      } else {
+        container.innerHTML = borrowers.map(b => `
+          <div class="bg-darkBg border border-slate-800 rounded-xl p-3 space-y-1 text-xs">
+            <div class="flex justify-between font-bold text-slate-100 border-b border-slate-800 pb-1">
+              <span>👤 ${b.name}</span>
+              <span class="text-emerald-400">${formatNumber(b.total)} ${curr}</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-amber-300">
+              <span>${t.shortPrincipal}</span>
+              <span>${formatNumber(b.principal)} ${curr}</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-rose-300">
+              <span>${t.shortInterest}</span>
+              <span>${formatNumber(b.interest)} ${curr}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('borrowersListModal').style.display = 'flex';
+    }
+
+    function closeBorrowersListModal() {
+      document.getElementById('borrowersListModal').style.display = 'none';
+    }
+
+    var currentStatementMemberId = null;
 
     function openStatementModal(id) {
       const m = members.find(item => item.id === id);
       if (!m) return;
+      currentStatementMemberId = id;
       const t = translations[currentLang] || translations.my;
       const curr = getCurrency();
-      const sav = parseFloat(m.savings) || 0;
-      const intShare = parseFloat(m.interestShare) || 0;
-      const totSav = Number((sav + intShare).toFixed(2));
+
+      const savings = parseFloat(m.savings) || 0;
+      const interestShare = parseFloat(m.interestShare) || 0;
+      const totalSavingsEquity = savings + interestShare;
       const loan = parseFloat(m.loan) || 0;
-      const calc = calculateSplitInterestDetails(sav, intShare, loan);
-      const totPayable = Number((loan + calc.totalInterest).toFixed(2));
-      const net = Number((totSav - totPayable).toFixed(2));
+      const calc = calculateSplitInterestDetails(savings, interestShare, loan);
+      const interest = calc.totalInterest;
+      const totalPayable = loan + interest;
+      const net = totalSavingsEquity - totalPayable;
+
       document.getElementById('stmtName').innerText = m.name;
-      document.getElementById('stmtSavings').innerText = `${formatNumber(sav)} ${curr}`;
-      document.getElementById('stmtInterestShare').innerText = `${formatNumber(intShare)} ${curr}`;
-      document.getElementById('stmtTotalSavingsVal').innerText = `${formatNumber(totSav)} ${curr}`;
+      document.getElementById('stmtDate').innerText = new Date().toLocaleDateString();
+      document.getElementById('stmtSavings').innerText = `${formatNumber(savings)} ${curr}`;
+      document.getElementById('stmtInterestShare').innerText = `${formatNumber(interestShare)} ${curr}`;
+      document.getElementById('stmtTotalSavingsVal').innerText = `${formatNumber(totalSavingsEquity)} ${curr}`;
       document.getElementById('stmtLoan').innerText = `${formatNumber(loan)} ${curr}`;
       document.getElementById('stmtTier2Label').innerText = t.tier2Fmt(formatNumber(calc.base2Amount), curr);
       document.getElementById('stmtTier2Val').innerText = `${formatNumber(calc.interest2)} ${curr}`;
       document.getElementById('stmtTier5Label').innerText = t.tier5Fmt(formatNumber(calc.excess5Amount), curr);
       document.getElementById('stmtTier5Val').innerText = `${formatNumber(calc.interest5)} ${curr}`;
-      document.getElementById('stmtMonthlyInterest').innerText = `${formatNumber(calc.totalInterest)} ${curr}`;
-      document.getElementById('stmtTotalPayable').innerText = `${formatNumber(totPayable)} ${curr}`;
-      document.getElementById('calcPlus').innerText = `${formatNumber(totSav)} ${curr}`;
-      document.getElementById('calcMinus').innerText = `${formatNumber(totPayable)} ${curr}`;
-      const netEl = document.getElementById('calcNetFinal');
-      netEl.innerText = `${net >= 0 ? '+' : ''}${formatNumber(net)} ${curr}`;
-      document.getElementById('statementModal').dataset.memberId = id;
+      document.getElementById('stmtMonthlyInterest').innerText = `${formatNumber(interest)} ${curr}`;
+      document.getElementById('stmtTotalPayable').innerText = `${formatNumber(totalPayable)} ${curr}`;
+      document.getElementById('calcPlus').innerText = `${formatNumber(totalSavingsEquity)} ${curr}`;
+      document.getElementById('calcMinus').innerText = `${formatNumber(totalPayable)} ${curr}`;
+
+      const finalBox = document.getElementById('calcFinalBox');
+      const finalLbl = document.getElementById('t_calcFinalLbl');
+      const finalNet = document.getElementById('calcNetFinal');
+      if (net >= 0) {
+        finalBox.className = 'bg-emerald-950 border border-emerald-500/60 rounded-lg p-2 text-center mt-1';
+        finalLbl.className = 'block text-[10px] text-emerald-300 font-bold';
+        finalLbl.innerText = t.calcFinalLbl;
+        finalNet.className = 'text-sm font-black text-emerald-300';
+        finalNet.innerText = `+${formatNumber(net)} ${curr}`;
+      } else {
+        finalBox.className = 'bg-rose-950 border border-rose-500/60 rounded-lg p-2 text-center mt-1';
+        finalLbl.className = 'block text-[10px] text-rose-300 font-bold';
+        finalLbl.innerText = t.calcFinalPayableLbl;
+        finalNet.className = 'text-sm font-black text-rose-300';
+        finalNet.innerText = `${formatNumber(net)} ${curr}`;
+      }
+
       document.getElementById('statementModal').style.display = 'flex';
     }
 
@@ -4216,13 +4394,141 @@
       document.getElementById('statementModal').style.display = 'none';
     }
 
+    async function renderElementToPDF(templateEl, fileName) {
+      const t = translations[currentLang] || translations.my;
+      try {
+        if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
+          showToast(t.pdfError);
+          return;
+        }
+        const logoImg = templateEl.querySelector('img');
+        if (logoImg) {
+          await prepareReceiptLogoForRender(logoImg);
+        }
+        const canvas = await window.html2canvas(templateEl, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff'
+        });
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'pt',
+          format: 'a4'
+        });
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const margin = 24;
+        const usableWidth = pageWidth - margin * 2;
+        const usableHeight = (canvas.height * usableWidth) / canvas.width;
+        pdf.addImage(imgData, 'PNG', margin, margin, usableWidth, usableHeight);
+        pdf.save(fileName);
+        showToast(t.pdfDownloadedOk);
+      } catch (err) {
+        showToast(t.pdfError);
+      }
+    }
+
+    async function shareBorrowersPDF() {
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
+      const borrowers = members.filter(m => (parseFloat(m.loan) || 0) > 0).map(m => {
+        const principal = parseFloat(m.loan) || 0;
+        const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, principal);
+        return { name: m.name, principal, interest: calc.totalInterest, total: principal + calc.totalInterest };
+      });
+      const totalPrincipal = borrowers.reduce((s, b) => s + b.principal, 0);
+      const totalInterest = borrowers.reduce((s, b) => s + b.interest, 0);
+      const grandTotal = totalPrincipal + totalInterest;
+
+      document.getElementById('pdfBlDate').innerText = `Date: ${new Date().toLocaleDateString()}`;
+      document.getElementById('pdfBlCount').innerText = `${formatNumber(borrowers.length)} ${t.unitPerson}`;
+      document.getElementById('pdfBlPrincipal').innerText = `${formatNumber(totalPrincipal)} ${curr}`;
+      document.getElementById('pdfBlInterest').innerText = `${formatNumber(totalInterest)} ${curr}`;
+      document.getElementById('pdfBlTableBody').innerHTML = borrowers.map((b, i) => `
+        <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-slate-50'}">
+          <td class="py-2 px-2 text-center border border-slate-300 font-bold">${i + 1}</td>
+          <td class="py-2 px-3 text-left border border-slate-300 font-bold">${b.name}</td>
+          <td class="py-2 px-3 text-right border border-slate-300">${formatNumber(b.principal)}</td>
+          <td class="py-2 px-3 text-right border border-slate-300">${formatNumber(b.interest)}</td>
+          <td class="py-2 px-3 text-right border border-slate-300 font-bold">${formatNumber(b.total)}</td>
+        </tr>
+      `).join('');
+      document.getElementById('pdfBlFootPrincipal').innerText = formatNumber(totalPrincipal);
+      document.getElementById('pdfBlFootInterest').innerText = formatNumber(totalInterest);
+      document.getElementById('pdfBlFootGrand').innerText = `${formatNumber(grandTotal)} ${curr}`;
+
+      await renderElementToPDF(document.getElementById('pdfBorrowersTemplate'), `Borrowers_Summary_${new Date().toISOString().slice(0, 10)}.pdf`);
+    }
+
+    async function shareDashboardPDF() {
+      const curr = getCurrency();
+      const totalSavings = parseFormattedNumber(document.getElementById('dashTotalSavingsInput').value);
+      const totalLoan = parseFormattedNumber(document.getElementById('dashTotalLoanInput').value);
+      const net = totalSavings - totalLoan;
+      const sign = net >= 0 ? '+' : '';
+
+      document.getElementById('pdfDashDate').innerText = `Date: ${new Date().toLocaleDateString()}`;
+      document.getElementById('pdfDashSavingsVal').innerText = formatNumber(totalSavings);
+      document.getElementById('pdfDashLoanVal').innerText = formatNumber(totalLoan);
+      document.getElementById('pdfDashNetVal').innerText = `${sign}${formatNumber(net)} ${curr}`;
+
+      await renderElementToPDF(document.getElementById('pdfDashboardTemplate'), `Net_Balance_${new Date().toISOString().slice(0, 10)}.pdf`);
+    }
+
+    async function shareMemberPDF() {
+      const m = members.find(item => item.id === currentStatementMemberId);
+      if (!m) return;
+      const t = translations[currentLang] || translations.my;
+      const curr = getCurrency();
+      const savings = parseFloat(m.savings) || 0;
+      const interestShare = parseFloat(m.interestShare) || 0;
+      const totalSavingsEquity = savings + interestShare;
+      const loan = parseFloat(m.loan) || 0;
+      const calc = calculateSplitInterestDetails(savings, interestShare, loan);
+      const totalPayable = loan + calc.totalInterest;
+      const net = totalSavingsEquity - totalPayable;
+
+      document.getElementById('pdfStmtDate').innerText = `Date: ${new Date().toLocaleDateString()}`;
+      document.getElementById('pdfStmtName').innerText = m.name;
+      document.getElementById('pdfStmtSavings').innerText = `${formatNumber(savings)} ${curr}`;
+      document.getElementById('pdfStmtInterestShare').innerText = `${formatNumber(interestShare)} ${curr}`;
+      document.getElementById('pdfStmtTotalSavings').innerText = `${formatNumber(totalSavingsEquity)} ${curr}`;
+      document.getElementById('pdfStmtLoan').innerText = `${formatNumber(loan)} ${curr}`;
+      document.getElementById('pdfStmtTier2Lbl').innerText = t.tier2Fmt(formatNumber(calc.base2Amount), curr);
+      document.getElementById('pdfStmtTier2Val').innerText = `${formatNumber(calc.interest2)} ${curr}`;
+      document.getElementById('pdfStmtTier5Lbl').innerText = t.tier5Fmt(formatNumber(calc.excess5Amount), curr);
+      document.getElementById('pdfStmtTier5Val').innerText = `${formatNumber(calc.interest5)} ${curr}`;
+      document.getElementById('pdfStmtInterest').innerText = `${formatNumber(calc.totalInterest)} ${curr}`;
+      document.getElementById('pdfStmtTotalPayable').innerText = `${formatNumber(totalPayable)} ${curr}`;
+      document.getElementById('pdfStmtCalcPlus').innerText = `${formatNumber(totalSavingsEquity)} ${curr}`;
+      document.getElementById('pdfStmtCalcMinus').innerText = `${formatNumber(totalPayable)} ${curr}`;
+
+      const finalBox = document.getElementById('pdfStmtFinalBox');
+      const finalLbl = document.getElementById('pdfStmtCalcFinalLbl');
+      const finalNet = document.getElementById('pdfStmtCalcNet');
+      if (net >= 0) {
+        finalBox.className = 'bg-emerald-950 border border-emerald-500/60 rounded-xl p-3 text-center mt-2';
+        finalLbl.innerText = t.calcFinalLbl;
+        finalNet.className = 'text-base font-black text-emerald-300';
+        finalNet.innerText = `+${formatNumber(net)} ${curr}`;
+      } else {
+        finalBox.className = 'bg-rose-950 border border-rose-500/60 rounded-xl p-3 text-center mt-2';
+        finalLbl.innerText = t.calcFinalPayableLbl;
+        finalNet.className = 'text-base font-black text-rose-300';
+        finalNet.innerText = `${formatNumber(net)} ${curr}`;
+      }
+
+      await renderElementToPDF(document.getElementById('pdfStatementTemplate'), `Statement_${m.name}_${new Date().toISOString().slice(0, 10)}.pdf`);
+    }
+
     function openChangePasswordModal() {
       if (!requireAdminPermission()) return;
       document.getElementById('newTeamName').value = savedTeamName;
       document.getElementById('newUsername').value = currentUsername;
       document.getElementById('newPassword').value = currentPassword;
-      generateAppIcon();
       renderMemberPinSettingsList();
+      generateAppIcon();
       document.getElementById('passwordModal').style.display = 'flex';
     }
 
@@ -4233,145 +4539,45 @@
     function saveSettings() {
       if (!requireAdminPermission()) return;
       const t = translations[currentLang] || translations.my;
-      savedTeamName = document.getElementById('newTeamName').value.trim() || savedTeamName;
-      currentUsername = document.getElementById('newUsername').value.trim() || currentUsername;
-      currentPassword = document.getElementById('newPassword').value.trim() || currentPassword;
+      const newName = (document.getElementById('newTeamName').value || '').trim();
+      const newUser = (document.getElementById('newUsername').value || '').trim();
+      const newPass = (document.getElementById('newPassword').value || '').trim();
+
+      if (newName) savedTeamName = newName;
+      if (newUser) currentUsername = newUser;
+      if (newPass) currentPassword = newPass;
+
+      const pinInputs = document.querySelectorAll('#memberPinListContainer [data-pin-member-id]');
+      pinInputs.forEach(inp => {
+        const memId = inp.getAttribute('data-pin-member-id');
+        const cleaned = normalizePinNumber(inp.value);
+        if (memId) {
+          if (cleaned) memberPins[memId] = cleaned;
+          else delete memberPins[memId];
+        }
+      });
+
+      const modeSel = document.getElementById('logoModeSelect');
+      const urlInp = document.getElementById('customLogoUrlInput');
+      if (modeSel) {
+        logoConfig.mode = modeSel.value || 'preset_png';
+        if (logoConfig.mode === 'url' && urlInp) {
+          logoConfig.url = (urlInp.value || '').trim();
+        }
+      }
+
       localStorage.setItem('app_team_name', savedTeamName);
       localStorage.setItem('app_username', currentUsername);
       localStorage.setItem('app_password', currentPassword);
-      const pinInputs = document.querySelectorAll('#memberPinListContainer input[data-pin-member-id]');
-      pinInputs.forEach(inp => {
-        const mid = inp.getAttribute('data-pin-member-id');
-        const cleanPin = normalizePinNumber(inp.value);
-        if (mid) {
-          if (cleanPin) memberPins[mid] = cleanPin;
-          else delete memberPins[mid];
-        }
-      });
       localStorage.setItem('app_member_pins', JSON.stringify(memberPins));
+      localStorage.setItem('app_logo_config', JSON.stringify(logoConfig));
+
+      recordActivityLog('Settings ပြင်ဆင်ခြင်း', `အဖွဲ့အမည်: ${savedTeamName}`);
       syncAfterLocalWrite();
       generateAppIcon();
       translateUI();
       closeChangePasswordModal();
       showToast(t.toastSaved);
-    }
-
-    async function exportCanvasToPDFFile(canvas, fileName) {
-      const t = translations[currentLang] || translations.my;
-      const jsPDFCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
-      if (!jsPDFCtor || !canvas) return showToast(t.pdfError);
-      const pdf = new jsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const renderWidth = pageWidth - 20;
-      let renderHeight = renderWidth * (canvas.height / canvas.width);
-      if (renderHeight > pageHeight - 20) renderHeight = pageHeight - 20;
-      pdf.addImage(canvas.toDataURL('image/png', 1.0), 'PNG', 10, 10, renderWidth, renderHeight);
-      pdf.save(fileName);
-      showToast(t.pdfDownloadedOk);
-    }
-
-    async function shareBorrowersPDF() {
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-      const borrowers = members
-        .filter(m => (parseFloat(m.loan) || 0) > 0)
-        .map(m => {
-          const principal = parseFloat(m.loan) || 0;
-          const calc = calculateSplitInterestDetails(m.savings || 0, m.interestShare || 0, principal);
-          const interest = calc.totalInterest;
-          const total = Number((principal + interest).toFixed(2));
-          return { name: m.name, principal, interest, total };
-        });
-
-      const sumP = borrowers.reduce((acc, b) => acc + b.principal, 0);
-      const sumI = borrowers.reduce((acc, b) => acc + b.interest, 0);
-      const sumGrand = Number((sumP + sumI).toFixed(2));
-
-      setTextById('pdfBlTeamName', savedTeamName);
-      setTextById('pdfBlDate', `Date: ${new Date().toLocaleDateString()}`);
-      setTextById('pdfBlCount', `${formatNumber(borrowers.length)} ${t.unitPerson}`);
-      setTextById('pdfBlPrincipal', `${formatNumber(sumP)} ${curr}`);
-      setTextById('pdfBlInterest', `${formatNumber(sumI)} ${curr}`);
-
-      const tbody = document.getElementById('pdfBlTableBody');
-      if (tbody) {
-        if (borrowers.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" class="py-3 px-2 text-center text-slate-500 border border-slate-700">${t.blNoData}</td></tr>`;
-        } else {
-          tbody.innerHTML = borrowers.map((b, i) => `
-            <tr class="bg-white text-slate-900">
-              <td class="py-2 px-2 text-center border border-slate-700 font-bold">${i + 1}</td>
-              <td class="py-2 px-3 text-left border border-slate-700 font-bold">${b.name}</td>
-              <td class="py-2 px-3 text-right border border-slate-700 font-bold text-amber-700">${formatNumber(b.principal)}</td>
-              <td class="py-2 px-3 text-right border border-slate-700 font-bold text-rose-700">${formatNumber(b.interest)}</td>
-              <td class="py-2 px-3 text-right border border-slate-700 font-black text-emerald-800">${formatNumber(b.total)} ${curr}</td>
-            </tr>
-          `).join('');
-        }
-      }
-
-      setTextById('pdfBlFootPrincipal', formatNumber(sumP));
-      setTextById('pdfBlFootInterest', formatNumber(sumI));
-      setTextById('pdfBlFootGrand', `${formatNumber(sumGrand)} ${curr}`);
-
-      await prepareReceiptLogoForRender(document.getElementById('pdfBlLogoImg'));
-      const canvas = await html2canvas(document.getElementById('pdfBorrowersTemplate'), { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-      await exportCanvasToPDFFile(canvas, `Borrowers_Summary_${new Date().toISOString().slice(0, 10)}.pdf`);
-    }
-
-    async function shareDashboardPDF() {
-      const curr = getCurrency();
-      const totalLoanPrincipal = members.reduce((sum, m) => sum + (parseFloat(m.loan) || 0), 0);
-      const totalFunds = parseFloat(manualTotalSavings) || 0;
-      const net = Number((totalFunds - totalLoanPrincipal).toFixed(2));
-
-      setTextById('pdfDashTeamName', savedTeamName);
-      setTextById('pdfDashDate', `Date: ${new Date().toLocaleDateString()}`);
-      setTextById('pdfDashSavingsVal', formatNumber(totalFunds));
-      setTextById('pdfDashLoanVal', formatNumber(totalLoanPrincipal));
-      setTextById('pdfDashNetVal', `${net >= 0 ? '+' : ''}${formatNumber(net)} ${curr}`);
-      document.querySelectorAll('#pdfDashboardTemplate .currency-label').forEach(el => { el.innerText = curr; });
-
-      await prepareReceiptLogoForRender(document.getElementById('pdfDashLogoImg'));
-      const canvas = await html2canvas(document.getElementById('pdfDashboardTemplate'), { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-      await exportCanvasToPDFFile(canvas, `Dashboard_Summary_${new Date().toISOString().slice(0, 10)}.pdf`);
-    }
-
-    async function shareMemberPDF() {
-      const id = document.getElementById('statementModal').dataset.memberId;
-      const m = members.find(item => item.id === id);
-      if (!m) return;
-      const t = translations[currentLang] || translations.my;
-      const curr = getCurrency();
-      const sav = parseFloat(m.savings) || 0;
-      const intShare = parseFloat(m.interestShare) || 0;
-      const totSav = Number((sav + intShare).toFixed(2));
-      const loan = parseFloat(m.loan) || 0;
-      const calc = calculateSplitInterestDetails(sav, intShare, loan);
-      const totPayable = Number((loan + calc.totalInterest).toFixed(2));
-      const net = Number((totSav - totPayable).toFixed(2));
-
-      setTextById('pdfStmtTeamName', savedTeamName);
-      setTextById('pdfStmtDate', `Date: ${new Date().toLocaleDateString()}`);
-      setTextById('pdfStmtName', m.name);
-      setTextById('pdfStmtSavings', `${formatNumber(sav)} ${curr}`);
-      setTextById('pdfStmtInterestShare', `${formatNumber(intShare)} ${curr}`);
-      setTextById('pdfStmtTotalSavings', `${formatNumber(totSav)} ${curr}`);
-      setTextById('pdfStmtLoan', `${formatNumber(loan)} ${curr}`);
-      setTextById('pdfStmtTier2Lbl', t.tier2Fmt(formatNumber(calc.base2Amount), curr));
-      setTextById('pdfStmtTier2Val', `${formatNumber(calc.interest2)} ${curr}`);
-      setTextById('pdfStmtTier5Lbl', t.tier5Fmt(formatNumber(calc.excess5Amount), curr));
-      setTextById('pdfStmtTier5Val', `${formatNumber(calc.interest5)} ${curr}`);
-      setTextById('pdfStmtInterest', `${formatNumber(calc.totalInterest)} ${curr}`);
-      setTextById('pdfStmtTotalPayable', `${formatNumber(totPayable)} ${curr}`);
-      setTextById('pdfStmtCalcPlus', `${formatNumber(totSav)} ${curr}`);
-      setTextById('pdfStmtCalcMinus', `${formatNumber(totPayable)} ${curr}`);
-      setTextById('pdfStmtCalcNet', `${net >= 0 ? '+' : ''}${formatNumber(net)} ${curr}`);
-
-      await prepareReceiptLogoForRender(document.getElementById('pdfStmtLogoImg'));
-      const canvas = await html2canvas(document.getElementById('pdfStatementTemplate'), { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-      await exportCanvasToPDFFile(canvas, `${m.name}_Statement_${new Date().toISOString().slice(0, 10)}.pdf`);
     }
   </script>
 </body>

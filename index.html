@@ -917,7 +917,14 @@
       <form onsubmit="return submitLoanProposal(event)" class="space-y-3.5">
         <div>
           <label id="t_lrMemberLabel" for="lrMemberSelect" class="block text-xs font-bold text-slate-300 mb-1.5">ချေးယူမည့် အဖွဲ့ဝင်</label>
-          <select id="lrMemberSelect" onchange="updateLoanProposalPreview()" class="w-full px-3 py-2.5 text-xs sm:text-sm font-bold"></select>
+          <select id="lrMemberSelect" onchange="updateLoanProposalPreview()" class="hidden"></select>
+          <div id="lrCustomSelectWrapper" class="custom-select-wrapper">
+            <button type="button" id="lrCustomSelectTrigger" onclick="toggleLrCustomDropdown()" class="custom-select-trigger">
+              <span id="lrCustomSelectLabel" class="truncate">---</span>
+              <span id="lrCustomSelectArrow" class="text-xs text-amber-400 shrink-0">▼</span>
+            </button>
+            <div id="lrCustomSelectMenu" class="custom-select-menu"></div>
+          </div>
         </div>
 
         <div>
@@ -1975,6 +1982,10 @@
       if (wrap && !wrap.contains(e.target)) {
         closeMvCustomDropdown();
       }
+      const lrWrap = document.getElementById('lrCustomSelectWrapper');
+      if (lrWrap && !lrWrap.contains(e.target)) {
+        closeLrCustomDropdown();
+      }
       document.querySelectorAll('.voter-custom-select-wrapper').forEach(vWrap => {
         if (!vWrap.contains(e.target)) {
           const menu = vWrap.querySelector('.custom-select-menu');
@@ -1984,6 +1995,34 @@
         }
       });
     });
+
+    function toggleLrCustomDropdown() {
+      const menu = document.getElementById('lrCustomSelectMenu');
+      const arrow = document.getElementById('lrCustomSelectArrow');
+      if (!menu) return;
+      const isOpen = menu.classList.toggle('open');
+      menu.classList.toggle('open-up', isOpen);
+      if (arrow) arrow.innerText = isOpen ? '▲' : '▼';
+    }
+
+    function closeLrCustomDropdown() {
+      const menu = document.getElementById('lrCustomSelectMenu');
+      const arrow = document.getElementById('lrCustomSelectArrow');
+      if (menu) menu.classList.remove('open', 'open-up');
+      if (arrow) arrow.innerText = '▼';
+    }
+
+    function selectLrCustomOption(memberId, memberName) {
+      const sel = document.getElementById('lrMemberSelect');
+      const lbl = document.getElementById('lrCustomSelectLabel');
+      if (sel) sel.value = memberId;
+      if (lbl) lbl.innerText = memberName;
+      document.querySelectorAll('#lrCustomSelectMenu .custom-select-option').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-member-id') === memberId);
+      });
+      closeLrCustomDropdown();
+      updateLoanProposalPreview();
+    }
 
     function toggleVoterCustomDropdown(proposalId) {
       const menu = document.getElementById(`voterCustomMenu_${proposalId}`);
@@ -3772,18 +3811,32 @@
     function openLoanRequestModal() {
       if (!requireAdminPermission()) return;
       const sel = document.getElementById('lrMemberSelect');
+      const lbl = document.getElementById('lrCustomSelectLabel');
+      const menu = document.getElementById('lrCustomSelectMenu');
       if (!sel) return;
       if (members.length === 0) {
         showToast((translations[currentLang] || translations.my).noMembersErr);
         return;
       }
+      closeLrCustomDropdown();
       sel.innerHTML = members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+      const firstMember = members[0];
+      sel.value = firstMember.id;
+      if (lbl) lbl.innerText = firstMember.name;
+      if (menu) {
+        menu.innerHTML = members.map((m, idx) => `
+          <button type="button" data-member-id="${m.id}" onclick="selectLrCustomOption('${m.id}', '${String(m.name).replace(/'/g, "\\'")}')" class="custom-select-option ${idx === 0 ? 'selected' : ''}">
+            <span>👤 ${m.name}</span>
+          </button>
+        `).join('');
+      }
       document.getElementById('lrExtraAmount').value = '0';
       updateLoanProposalPreview();
       document.getElementById('loanRequestModal').style.display = 'flex';
     }
 
     function closeLoanRequestModal() {
+      closeLrCustomDropdown();
       document.getElementById('loanRequestModal').style.display = 'none';
     }
 

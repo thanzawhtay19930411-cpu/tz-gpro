@@ -495,11 +495,16 @@
     .custom-select-menu.open {
       display: block;
     }
+    .custom-select-menu.open-up {
+      top: auto;
+      bottom: calc(100% + 0.375rem);
+      box-shadow: 0 -18px 36px -8px rgba(0, 0, 0, 0.85);
+    }
     .custom-select-option {
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       padding: 0.6rem 0.75rem;
       margin-bottom: 0.2rem;
       border-radius: 0.65rem;
@@ -510,6 +515,9 @@
       border: 1px solid transparent;
       cursor: pointer;
       text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
       transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .custom-select-option:last-child {
@@ -1967,24 +1975,52 @@
       if (wrap && !wrap.contains(e.target)) {
         closeMvCustomDropdown();
       }
+      document.querySelectorAll('.voter-custom-select-wrapper').forEach(vWrap => {
+        if (!vWrap.contains(e.target)) {
+          const menu = vWrap.querySelector('.custom-select-menu');
+          const arrow = vWrap.querySelector('.voter-custom-arrow');
+          if (menu) menu.classList.remove('open', 'open-up');
+          if (arrow) arrow.innerText = '▼';
+        }
+      });
     });
+
+    function toggleVoterCustomDropdown(proposalId) {
+      const menu = document.getElementById(`voterCustomMenu_${proposalId}`);
+      const arrow = document.getElementById(`voterCustomArrow_${proposalId}`);
+      if (!menu) return;
+      const isOpen = menu.classList.toggle('open');
+      menu.classList.toggle('open-up', isOpen);
+      if (arrow) arrow.innerText = isOpen ? '▲' : '▼';
+    }
+
+    function selectVoterCustomOption(proposalId, memberName) {
+      const sel = document.getElementById(`voterSelect_${proposalId}`);
+      const lbl = document.getElementById(`voterCustomLabel_${proposalId}`);
+      const menu = document.getElementById(`voterCustomMenu_${proposalId}`);
+      const arrow = document.getElementById(`voterCustomArrow_${proposalId}`);
+      if (sel) sel.value = memberName;
+      if (lbl) lbl.innerText = memberName;
+      if (menu) {
+        menu.querySelectorAll('.custom-select-option').forEach(btn => {
+          btn.classList.toggle('selected', btn.getAttribute('data-voter-name') === memberName);
+        });
+        menu.classList.remove('open');
+      }
+      if (arrow) arrow.innerText = '▼';
+    }
 
     function openMemberPinModal() {
       const t = translations[currentLang] || translations.my;
       const sel = document.getElementById('mvMemberSelect');
-      const menu = document.getElementById('mvCustomSelectMenu');
       const lbl = document.getElementById('mvCustomSelectLabel');
+      const menu = document.getElementById('mvCustomSelectMenu');
       const pinIn = document.getElementById('mvPinInput');
+      if (!sel || !pinIn) return;
       clearMemberPinError();
       closeMvCustomDropdown();
-      if (!sel || !pinIn) return;
       if (!Array.isArray(members) || members.length === 0) {
-        sel.innerHTML = `<option value="">${t.memberNotFound || 'အဖွဲ့ဝင် စာရင်း မရှိသေးပါ'}</option>`;
-        if (menu) menu.innerHTML = '';
-        if (lbl) lbl.innerText = t.memberNotFound || 'အဖွဲ့ဝင် စာရင်း မရှိသေးပါ';
-        pinIn.value = '';
-        showMemberPinError('❌ ' + (t.memberNotFound || 'အဖွဲ့ဝင် အမည်/စာရင်း မှားယွင်းနေပါသည်'));
-        document.getElementById('memberPinModal').style.display = 'flex';
+        showToast(t.noMembersErr || 'အဖွဲ့ဝင် အနည်းဆုံး ၁ ဦး ရှိရန် လိုအပ်ပါသည်။');
         return;
       }
       sel.innerHTML = members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
@@ -4017,10 +4053,23 @@
           <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
             <div class="grid grid-cols-2 gap-2">
               <div class="min-w-0">
-                <select id="voterSelect_${activeProp.id}" class="w-full px-2.5 py-2 text-xs font-bold bg-darkBg border border-slate-700 rounded-xl">
+                <select id="voterSelect_${activeProp.id}" class="hidden">
                   <option value="">${t.voteSelectVoter}</option>
                   ${voterOptions}
                 </select>
+                <div class="custom-select-wrapper voter-custom-select-wrapper">
+                  <button type="button" onclick="toggleVoterCustomDropdown('${activeProp.id}')" class="custom-select-trigger">
+                    <span id="voterCustomLabel_${activeProp.id}" class="truncate">${t.voteSelectVoter}</span>
+                    <span id="voterCustomArrow_${activeProp.id}" class="voter-custom-arrow text-xs text-amber-400 shrink-0">▼</span>
+                  </button>
+                  <div id="voterCustomMenu_${activeProp.id}" class="custom-select-menu">
+                    ${members.map(m => `
+                      <button type="button" data-voter-name="${String(m.name).replace(/"/g, '&quot;')}" onclick="selectVoterCustomOption('${activeProp.id}', '${String(m.name).replace(/'/g, "\\'")}')" class="custom-select-option">
+                        <span>👤 ${m.name}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
               </div>
               <div class="min-w-0">
                 <input type="password" id="voterPin_${activeProp.id}" inputmode="numeric" pattern="[0-9]*" oninput="sanitizeNumericPinInput(this)" placeholder="${t.votePinPlaceholder}" class="w-full px-2.5 py-2 text-xs font-bold bg-darkBg border border-slate-700 rounded-xl text-amber-400" />
